@@ -1,0 +1,95 @@
+# ============================================================
+# D3-UCT .gitignore
+# Files listed here stay on your machine and are never committed.
+# Note: this only affects UNTRACKED files. To stop tracking a file
+# that is already committed, run:  git rm --cached <file>
+# ============================================================
+
+# ---------- Python bytecode / caches ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# ---------- Virtual environments ----------
+.venv/
+venv/
+env/
+ENV/
+__pypackages__/
+
+# ---------- Build / packaging output ----------
+build/
+dist/
+*.egg
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+*.app/
+*.exe
+*.dmg
+
+# ---------- Test / type-check / lint caches ----------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.tox/
+.nox/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# ---------- Jupyter ----------
+.ipynb_checkpoints/
+
+# ---------- Editors / IDEs ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------- macOS / Windows noise ----------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Icon?
+Thumbs.db
+desktop.ini
+
+# ---------- Logs, temp, backups ----------
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+.cache/
+
+# ---------- Secrets and local config (NEVER commit) ----------
+.env
+.env.*
+!.env.example
+secrets.py
+local_settings.py
+*.key
+*.pem
+*.p12
+*.pfx
+
+# ---------- Local save data / databases ----------
+# Your real save lives in ~/.config/Ride-The-Duck-v2, outside the repo.
+# These cover test saves and SQLite files created inside the project.
+*.sav
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+save.json
+saves/
