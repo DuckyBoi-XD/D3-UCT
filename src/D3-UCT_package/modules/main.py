@@ -40,11 +40,14 @@ class pygame_function:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 GV._running = False
+            if event.type == pygame.KEYDOWN:
+                print(pygame.mouse.get_pos())
         index.game_option_buttons_hover()
 
     def on_render(self):
         GV.display.fill(setting.table_colour)
         index.game_option_buttons(GV.display)
+        index.page_display(GV.display)
         pygame.display.flip()
 
     def on_cleanup(self):
