@@ -15,7 +15,7 @@ game_button_colour3 = setting.table_accent_colour
 casino_font = pygame.font.Font(Path(__file__).resolve().parent.parent / "assets"/ "fonts" / "CinzelDecorative-Black.ttf", 20)
 h1_casino_font = pygame.font.Font(Path(__file__).resolve().parent.parent / "assets"/ "fonts" / "CinzelDecorative-Black.ttf", 120)
 p1_casino_font = pygame.font.Font(Path(__file__).resolve().parent.parent / "assets"/ "fonts" / "CinzelDecorative-Black.ttf", 15)
-p2_casino_font = pygame.font.Font(Path(__file__).resolve().parent.parent / "assets"/ "fonts" / "CinzelDecorative-Black.ttf", 10)
+p2_casino_font = pygame.font.Font(Path(__file__).resolve().parent.parent / "assets"/ "fonts" / "CinzelDecorative-Black.ttf", 25)
 
 
 game_button_colours = [game_button_colour1, game_button_colour2, game_button_colour3]
@@ -69,7 +69,7 @@ def game_option_buttons(surface):
     pygame.draw.rect(surface, setting.white, (825, -5, 300, 55), 3, 0, 0, 0, 5, 5)
 
 def page_display(surface):
-    h1_text = h1_casino_font.render("D3 - UCT", True, setting.white)
+    h1_text = h1_casino_font.render("D3 - UCT", True, setting.gold_white)
     h1_text_box = h1_text.get_rect(center=(600, 250))
     surface.blit(h1_text, h1_text_box)
 
@@ -84,3 +84,12 @@ def page_display(surface):
     p1_text = p1_casino_font.render("Tower", True, setting.white)
     p1_text_box = p1_text.get_rect(center=(852, 305))
     surface.blit(p1_text, p1_text_box)
+
+    p2_text = p2_casino_font.render("A  3 in 1 gambling game", True, setting.white)
+    p2_text_box = p2_text.get_rect(center=(740, 329))
+    surface.blit(p2_text, p2_text_box)
+
+    casino_text = casino_font.render("By DuckyBoi_XD", True, setting.gold_white)
+    casino_text = pygame.transform.rotozoom(casino_text, -5, 1.0)
+    casino_text_box = casino_text.get_rect(center=(432, 315))
+    surface.blit(casino_text, casino_text_box)
