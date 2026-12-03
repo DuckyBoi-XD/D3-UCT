@@ -91,5 +91,5 @@ def page_display(surface):
 
     casino_text = casino_font.render("By DuckyBoi_XD", True, setting.gold_white)
     casino_text = pygame.transform.rotozoom(casino_text, -5, 1.0)
-    casino_text_box = casino_text.get_rect(center=(432, 315))
+    casino_text_box = casino_text.get_rect(center=(432, 330))
     surface.blit(casino_text, casino_text_box)
