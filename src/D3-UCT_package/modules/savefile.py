@@ -66,4 +66,4 @@ def save_game(chips = None, settings = None, global_stats = None, uncrossable_st
     with open(save_path, "wb") as f:
         f.write(encoded_bytes)
 
-CHIPS, SETTINGS, GLOBAL_STATS, UNCROSSABLE_STATS, CRASH_STATS, TOWER_STATS= load_game()
+CHIPS, SETTINGS, GLOBAL_STATS, UNCROSSABLE_STATS, CRASH_STATS, TOWER_STATS = load_game()

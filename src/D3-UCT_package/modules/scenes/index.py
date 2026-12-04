@@ -68,7 +68,7 @@ def game_option_buttons(surface):
     pygame.draw.rect(surface, setting.white, (450, -5, 300, 55), 3, 0, 0, 0, 5, 5)
     pygame.draw.rect(surface, setting.white, (825, -5, 300, 55), 3, 0, 0, 0, 5, 5)
 
-def page_display(surface):
+def page_display_title(surface):
     h1_text = h1_casino_font.render("D3 - UCT", True, setting.gold_white)
     h1_text_box = h1_text.get_rect(center=(600, 250))
     surface.blit(h1_text, h1_text_box)
@@ -93,3 +93,21 @@ def page_display(surface):
     casino_text = pygame.transform.rotozoom(casino_text, -5, 1.0)
     casino_text_box = casino_text.get_rect(center=(432, 330))
     surface.blit(casino_text, casino_text_box)
+
+def page_display_stats(surface):
+    p2_text = casino_font.render("Uncrossable Stats", True, setting.white)
+    p2_text_box = p2_text.get_rect(center=(225, 450))
+    surface.blit(p2_text, p2_text_box)
+
+    p2_text = casino_font.render("Crash Stats", True, setting.white)
+    p2_text_box = p2_text.get_rect(center=(600, 450))
+    surface.blit(p2_text, p2_text_box)
+
+    p2_text = casino_font.render("Tower Stats", True, setting.white)
+    p2_text_box = p2_text.get_rect(center=(975, 450))
+    surface.blit(p2_text, p2_text_box)
+
+def page_display(surface):
+    game_option_buttons(surface)
+    page_display_title(surface)
+    page_display_stats(surface)

@@ -6,7 +6,7 @@ from pathlib import Path
 from pygame.locals import *
 
 import setting
-import crypto
+import savefile
 from scenes import index
 
 class game_variable:
@@ -44,7 +44,6 @@ class pygame_function:
 
     def on_render(self):
         GV.display.fill(setting.table_colour)
-        index.game_option_buttons(GV.display)
         index.page_display(GV.display)
         pygame.display.flip()
 
