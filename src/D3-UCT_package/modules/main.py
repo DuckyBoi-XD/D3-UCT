@@ -1,8 +1,6 @@
 import pygame
 import platform
 import random
-import json
-import os
 import math
 from pathlib import Path
 from pygame.locals import *

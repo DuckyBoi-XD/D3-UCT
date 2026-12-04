@@ -1,6 +1,6 @@
 import pygame
 import setting
-import math
+import savefile
 from pathlib import Path
 
 class chip_function:
@@ -69,7 +69,7 @@ class chip_function:
             startingx = index * 100 + (index+1)*(200/11) + 50
             self.chipStartPositions[i] = (startingx, 650)
 
-        for index, i in enumerate(CHIPS):
+        for index, i in enumerate(savefile.CHIPS):
             if i != 0:
                 self.offset = 5
                 self.offsetreal = 0
@@ -89,5 +89,5 @@ class chip_function:
                     self.offsetreal += 10
 
         for indexa, lista in enumerate(self.chipData):
-            for indexb, value in enumerate(lista):
+            for indexb, _ in enumerate(lista):
                 self.chipDisplayPriority.append((indexa, indexb))
