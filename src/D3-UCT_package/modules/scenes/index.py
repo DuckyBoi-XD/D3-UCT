@@ -156,7 +156,6 @@ def page_display_stats(surface):
 
 
 
-
     text = casino_font.render("Tower Stats", True, setting.gold_white)
     text_box = text.get_rect(center=(975, 450))
     surface.blit(text, text_box)
@@ -183,6 +182,19 @@ def page_display_stats(surface):
 
     text = p1_casino_font.render(f"Profit: {savefile.TOWER_STATS["money profit"]}", True, setting.white)
     text_box = text.get_rect(midleft=(905, 580))
+    surface.blit(text, text_box)
+
+
+    text = casino_font.render(f"Total Money: {savefile.GLOBAL_STATS["money"]}", True, setting.gold_white)
+    text_box = text.get_rect(center=(225, 645))
+    surface.blit(text, text_box)
+
+    text = casino_font.render(f"Total Rounds Played: {savefile.GLOBAL_STATS["rounds"]}", True, setting.gold_white)
+    text_box = text.get_rect(center=(600, 645))
+    surface.blit(text, text_box)
+
+    text = casino_font.render(f"Money Peak: {savefile.GLOBAL_STATS["money peak"]}", True, setting.gold_white)
+    text_box = text.get_rect(center=(975, 645))
     surface.blit(text, text_box)
 
 def page_display(surface):
