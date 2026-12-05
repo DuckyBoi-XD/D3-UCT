@@ -51,6 +51,8 @@ class pygame_function:
             elif event.type == pygame.KEYDOWN:
                 if event.key == K_SPACE:
                     print(pygame.mouse.get_pos())
+                elif event.key == K_ESCAPE:
+                    GV.gamemode = "index"
 
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 if event.button == 1:

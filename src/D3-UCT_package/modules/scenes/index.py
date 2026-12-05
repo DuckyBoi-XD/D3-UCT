@@ -80,10 +80,10 @@ def game_option_buttons(surface):
 def page_display_title(surface):
 
     rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
-    rect_surface.set_alpha(100)
+    rect_surface.set_alpha(75)
     pygame.draw.rect(rect_surface, (0, 0, 0), (10, 10, 1180, 680))
     surface.blit(rect_surface, (0, 0))
-    
+
     text = h1_casino_font.render("D3 - UCT", True, setting.gold_white)
     text_box = text.get_rect(center=(600, 250))
     surface.blit(text, text_box)
