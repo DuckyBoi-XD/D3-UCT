@@ -7,7 +7,7 @@ from pygame.locals import *
 
 import setting
 import savefile
-from scenes import uncrossable, index
+from scenes import uncrossable, index, crash, tower
 
 class game_variable:
     def __init__(self):
@@ -63,8 +63,17 @@ class pygame_function:
         GV.display.fill(setting.table_colour)
         if GV.gamemode == "index":
             self.index_page_display()
+
         elif GV.gamemode == "uncrossable":
             uncrossable.page_display(GV.display)
+            index.game_option_buttons(GV.display)
+
+        elif GV.gamemode == "crash":
+            crash.page_display(GV.display)
+            index.game_option_buttons(GV.display)
+            
+        elif GV.gamemode == "tower":
+            tower.page_display(GV.display)
             index.game_option_buttons(GV.display)
 
         pygame.display.flip()
