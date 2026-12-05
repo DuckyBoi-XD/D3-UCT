@@ -38,8 +38,8 @@ class pygame_function:
         GV._running = True
 
     def index_page_display(self):
-        index.page_display_stats(GV.display)
         index.page_display_title(GV.display)
+        index.page_display_stats(GV.display)
         index.game_option_buttons(GV.display)
 
     def event_handler(self):
