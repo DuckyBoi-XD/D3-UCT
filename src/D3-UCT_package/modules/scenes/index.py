@@ -12,6 +12,8 @@ game_button_colour1 = setting.table_accent_colour
 game_button_colour2 = setting.table_accent_colour
 game_button_colour3 = setting.table_accent_colour
 
+game_button_values = [False, False, False, False]
+
 
 casino_font = pygame.font.Font(Path(__file__).resolve().parent.parent / "assets"/ "fonts" / "CinzelDecorative-Black.ttf", 20)
 h1_casino_font = pygame.font.Font(Path(__file__).resolve().parent.parent / "assets"/ "fonts" / "CinzelDecorative-Black.ttf", 120)
@@ -29,24 +31,30 @@ def game_option_buttons_hover():
             pass
         else:
             game_button_colour1 = setting.table_hover_colour
+            game_button_values[0] = True
     else:
         game_button_colour1 = setting.table_accent_colour
+        game_button_values[0] = False
             
     if 450 < mousePos_x < 750 and 0 < mousePos_y < 50:
         if game_button_colour2 == setting.table_hover_colour:
             pass
         else:
             game_button_colour2 = setting.table_hover_colour
+            game_button_values[1] = True
     else:
         game_button_colour2 = setting.table_accent_colour
+        game_button_values[1] = False
 
     if 825 < mousePos_x < 1125 and 0 < mousePos_y < 50:
         if game_button_colour3 == setting.table_hover_colour:
             pass
         else:
             game_button_colour3 = setting.table_hover_colour
+            game_button_values[2] = True
     else:
         game_button_colour3 = setting.table_accent_colour
+        game_button_values[2] = False
 
 def game_option_buttons(surface):
     pygame.draw.rect(surface, game_button_colour1, (75, 0, 300, 50), 0, 0, 0, 0, 5, 5)
@@ -196,8 +204,3 @@ def page_display_stats(surface):
     text = casino_font.render(f"Money Peak: {savefile.GLOBAL_STATS["money peak"]}", True, setting.gold_white)
     text_box = text.get_rect(center=(975, 645))
     surface.blit(text, text_box)
-
-def page_display(surface):
-    game_option_buttons(surface)
-    page_display_title(surface)
-    page_display_stats(surface)

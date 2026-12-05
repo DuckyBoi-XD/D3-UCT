@@ -7,13 +7,16 @@ from pygame.locals import *
 
 import setting
 import savefile
-from scenes import index
+from scenes import uncrossable, index
 
 class game_variable:
     def __init__(self):
         pygame.init()
         self.display = pygame.display.set_mode((setting.displaywidth, setting.displayheight), pygame.HWSURFACE | pygame.DOUBLEBUF)
         self._running = False
+
+        self.gamemode_options = ["uncrossable", "crash", "tower", "index"]
+        self.gamemode = "index"
 
 GV = game_variable()
 
@@ -34,17 +37,36 @@ class pygame_function:
     def on_init(self):
         GV._running = True
 
+    def index_page_display(self):
+        index.page_display_stats(GV.display)
+        index.page_display_title(GV.display)
+        index.game_option_buttons(GV.display)
+
     def event_handler(self):
-        for event in pygame.event.get():
+        for event in pygame.event.get(): 
+            index.game_option_buttons_hover()
             if event.type == pygame.QUIT:
                 GV._running = False
-            if event.type == pygame.KEYDOWN:
-                print(pygame.mouse.get_pos())
-        index.game_option_buttons_hover()
+
+            elif event.type == pygame.KEYDOWN:
+                if event.key == K_SPACE:
+                    print(pygame.mouse.get_pos())
+
+            elif event.type == pygame.MOUSEBUTTONDOWN:
+                if event.button == 1:
+                    for i, value in enumerate(index.game_button_values):
+                        if value:
+                            GV.gamemode = GV.gamemode_options[i]
+                    
 
     def on_render(self):
         GV.display.fill(setting.table_colour)
-        index.page_display(GV.display)
+        if GV.gamemode == "index":
+            self.index_page_display()
+        elif GV.gamemode == "uncrossable":
+            uncrossable.page_display(GV.display)
+            index.game_option_buttons(GV.display)
+
         pygame.display.flip()
 
     def on_cleanup(self):
