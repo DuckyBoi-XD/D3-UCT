@@ -9,6 +9,9 @@ table_hover_colour = (26, 117, 89)
 # Colours
 white = (255, 255, 255)
 gold_white = (255, 221, 107)
+dirty_white = (240, 232, 218)
+
+soft_black = (10, 10, 10)
 
 #Chip Colours
 red_colour = (159, 27, 39)
