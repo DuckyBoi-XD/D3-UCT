@@ -13,6 +13,20 @@ dirty_white = (240, 232, 218)
 
 soft_black = (10, 10, 10)
 
+sea_mist = (166, 220, 239)
+tropical_blue = (120, 200, 232)
+ocean_blue = (74, 174, 219)
+azure = (40, 143, 203)
+deep_azure = (22, 120, 181)
+ocean_depth = (16, 102, 159)
+atlantic_blue = (12, 84, 136)
+deep_sea = (8, 68, 115)
+midnight_ocean = (6, 52, 94)
+abyss = (3, 36, 72)
+
+pale_sky = (190, 224, 242)
+golden_sky = (153, 207, 237)
+
 #Chip Colours
 red_colour = (159, 27, 39)
 blue_colour = (21, 38, 110)

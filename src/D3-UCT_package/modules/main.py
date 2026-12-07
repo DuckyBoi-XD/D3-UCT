@@ -68,6 +68,7 @@ class pygame_function:
 
         elif GV.gamemode == "uncrossable":
             uncrossable.page_display(GV.display)
+            uncrossable.page_display_ocean(GV.display)
             index.game_option_buttons(GV.display)
 
         elif GV.gamemode == "crash":
