@@ -3,6 +3,8 @@ import setting
 import savefile
 from pathlib import Path
 
+from PIL import Image
+
 pygame.font.init()
 
 def page_display(surface):
@@ -45,4 +47,3 @@ def page_display_ocean(surface):
     pygame.draw.rect(ocean_surface, setting.abyss, (1040, 360, 110, 310), 0, 0, 0, 0, 0, 25)
 
     surface.blit(ocean_surface, (0, 0))
-    
