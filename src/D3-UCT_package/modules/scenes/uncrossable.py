@@ -8,7 +8,7 @@ from PIL import Image
 pygame.font.init()
 
 class duck_animation:
-    def __init__(self):
+    def __init__(self, scale=3):
         self.duck_FPS = 12
         self.duck_frames_ms = 1000 / self.duck_FPS
         self.duck_timer = 0.0
@@ -22,6 +22,11 @@ class duck_animation:
                 self.frames.append(pygame.image.frombytes(frame.tobytes(), frame.size, "RGBA"))
                 self.duration.append(duck_image.info.get("duration", self.duck_frames_ms) or self.duck_frames_ms)
 
+        if scale != 1:
+            self.frames = [pygame.transform.scale(f, (f.get_width() * scale, f.get_height() * scale))
+            for f in self.frames]
+
+
     def duck_animtion_update(self, dt_ms):
         self.duck_timer += dt_ms
         while self.duck_timer >= self.duck_frames_ms:
@@ -29,9 +34,10 @@ class duck_animation:
             self.duck_index = (self.duck_index+1) % len(self.frames)
 
     def duck_draw(self, surface, pos):
-        surface.blit(self.frames[self.duck_index], pos)
+        rect = self.frames[self.duck_index].get_rect(center=(pos))
+        surface.blit(self.frames[self.duck_index], rect)
 
-DA = duck_animation()
+DA = duck_animation(scale=2.5)
 
 def page_display(surface):
     rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
