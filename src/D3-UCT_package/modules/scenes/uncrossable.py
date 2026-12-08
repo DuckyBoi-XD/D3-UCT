@@ -7,6 +7,32 @@ from PIL import Image
 
 pygame.font.init()
 
+class duck_animation:
+    def __init__(self):
+        self.duck_FPS = 12
+        self.duck_frames_ms = 1000 / self.duck_FPS
+        self.duck_timer = 0.0
+        self.duck_index = 0
+
+        self.frames, self.duration = [], []
+        with Image.open(Path(__file__).resolve().parent.parent / "assets"/ "animation" / "uncrossable" / "float.gif") as duck_image:
+            for i in range(getattr(duck_image, "n_frames", 1)):
+                duck_image.seek(i)
+                frame = duck_image.convert("RGBA")
+                self.frames.append(pygame.image.frombytes(frame.tobytes(), frame.size, "RGBA"))
+                self.duration.append(duck_image.info.get("duration", self.duck_frames_ms) or self.duck_frames_ms)
+
+    def duck_animtion_update(self, dt_ms):
+        self.duck_timer += dt_ms
+        while self.duck_timer >= self.duck_frames_ms:
+            self.duck_timer -= self.duck_frames_ms
+            self.duck_index = (self.duck_index+1) % len(self.frames)
+
+    def duck_draw(self, surface, pos):
+        surface.blit(self.frames[self.duck_index], pos)
+
+DA = duck_animation()
+
 def page_display(surface):
     rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
     rect_surface.set_alpha(75)
@@ -47,3 +73,5 @@ def page_display_ocean(surface):
     pygame.draw.rect(ocean_surface, setting.abyss, (1040, 360, 110, 310), 0, 0, 0, 0, 0, 25)
 
     surface.blit(ocean_surface, (0, 0))
+    
+            

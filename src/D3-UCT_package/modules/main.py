@@ -68,6 +68,8 @@ class pygame_function:
 
         elif GV.gamemode == "uncrossable":
             uncrossable.page_display(GV.display)
+            uncrossable.DA.duck_animtion_update(self.dt)
+            uncrossable.DA.duck_draw(GV.display, (100, 360))
             uncrossable.page_display_ocean(GV.display)
             index.game_option_buttons(GV.display)
 
@@ -87,7 +89,7 @@ class pygame_function:
     def on_execute(self):
         self.on_init()
         while(GV._running):
-            self.FPS.tick(setting.fps)
+            self.dt = self.FPS.tick(setting.fps)
             self.event_handler()
             self.on_render()
         self.on_cleanup()
