@@ -51,6 +51,8 @@ class pygame_function:
             elif event.type == pygame.KEYDOWN:
                 if event.key == K_SPACE:
                     print(pygame.mouse.get_pos())
+                    uncrossable.DA.current_animation = uncrossable.DA.lose_frames
+                    uncrossable.DA.loop = False
                 elif event.key == K_ESCAPE:
                     GV.gamemode = "index"
 
@@ -68,8 +70,7 @@ class pygame_function:
 
         elif GV.gamemode == "uncrossable":
             uncrossable.page_display(GV.display)
-            uncrossable.DA.duck_animtion_update(self.dt)
-            uncrossable.DA.duck_draw(GV.display, (110, 340))
+            uncrossable.DA.duck_animation_render(GV.display, self.dt, (110, 340), uncrossable.DA.current_animation)
             uncrossable.page_display_ocean(GV.display)
             index.game_option_buttons(GV.display)
 
