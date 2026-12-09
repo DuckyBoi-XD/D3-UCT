@@ -1,6 +1,5 @@
-import pygame
-import setting
-import savefile
+import pygame, savefile, setting, animation
+
 from pathlib import Path
 
 from PIL import Image
@@ -9,24 +8,13 @@ pygame.font.init()
 
 class duck_animation:
     def __init__(self, scale=3):
-        self.duck_FPS = 12
-        self.duck_frames_ms = 1000 / self.duck_FPS
-        self.duck_timer = 0.0
-        self.duck_index = 0
-
-        self.duration = []
-
         self.float_frames, self.falling_frames, self.lose_frames = [], [], []
-
-        self.finished = False
-        self.loop = True
 
         with Image.open(Path(__file__).resolve().parent.parent / "assets"/ "animation" / "uncrossable" / "float.gif") as duck_image:
             for i in range(getattr(duck_image, "n_frames", 1)):
                 duck_image.seek(i)
                 frame = duck_image.convert("RGBA")
                 self.float_frames.append(pygame.image.frombytes(frame.tobytes(), frame.size, "RGBA"))
-                self.duration.append(duck_image.info.get("duration", self.duck_frames_ms) or self.duck_frames_ms)
 
         with Image.open(Path(__file__).resolve().parent.parent / "assets"/ "animation" / "uncrossable" / "falling.gif") as duck_image:
             for i in range(getattr(duck_image, "n_frames", 1)):
@@ -48,24 +36,6 @@ class duck_animation:
         self.animation_list = [self.float_frames, self.falling_frames, self.lose_frames]
         self.current_animation = self.float_frames
 
-    def duck_animation_render(self, surface, dt_ms, pos, animation):
-        self.duck_timer += dt_ms
-        while self.duck_timer >= self.duck_frames_ms:
-            self.duck_timer -= self.duck_frames_ms
-
-            if self.duck_index < len(animation) - 1:
-                self.duck_index += 1
-            elif self.loop:
-                self.duck_index = 0
-            else:
-                if animation == self.lose_frames:
-                    self.current_animation = self.falling_frames
-                    self.loop = True
-                break
-
-
-        rect = animation[self.duck_index].get_rect(center=(pos))
-        surface.blit(animation[self.duck_index], rect)
 
 DA = duck_animation(scale=2.5)
 

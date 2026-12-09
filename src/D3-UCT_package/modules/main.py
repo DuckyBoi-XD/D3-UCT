@@ -1,12 +1,8 @@
-import pygame
-import platform
-import random
-import math
+import pygame, math, platform, random
 from pathlib import Path
 from pygame.locals import *
 
-import setting
-import savefile
+import setting, savefile, animation
 from scenes import uncrossable, index, crash, tower
 
 class game_variable:
@@ -52,7 +48,7 @@ class pygame_function:
                 if event.key == K_SPACE:
                     print(pygame.mouse.get_pos())
                     uncrossable.DA.current_animation = uncrossable.DA.lose_frames
-                    uncrossable.DA.loop = False
+                    animation.GA.loop = False
                 elif event.key == K_ESCAPE:
                     GV.gamemode = "index"
 
@@ -70,7 +66,7 @@ class pygame_function:
 
         elif GV.gamemode == "uncrossable":
             uncrossable.page_display(GV.display)
-            uncrossable.DA.duck_animation_render(GV.display, self.dt, (110, 340), uncrossable.DA.current_animation)
+            animation.GA.animation_render(GV.display, self.dt, (110, 340), uncrossable.DA.current_animation)
             uncrossable.page_display_ocean(GV.display)
             index.game_option_buttons(GV.display)
 
