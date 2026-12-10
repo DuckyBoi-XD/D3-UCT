@@ -48,6 +48,7 @@ class pygame_function:
                 if event.key == K_SPACE:
                     print(pygame.mouse.get_pos())
                     uncrossable.DA.current_animation = uncrossable.DA.lose_frames
+                    animation.GA.duck_index = 0
                     animation.GA.loop = False
                 elif event.key == K_ESCAPE:
                     GV.gamemode = "index"
