@@ -1,47 +1,11 @@
 import pygame, savefile, setting, animation
 from scenes import index
 
-from pathlib import Path
-
-from PIL import Image
 
 pygame.font.init()
 
 multiplyer = [1, 1.2, 1.5, 2.0, 3.0, 5.0, 10.0, 25.0, 75.0, 100.0]
 chance = [19/24, 19/30, 19/40, 19/60, 19/100, 19/200, 19/500, 19/1500, 19/5000]
-
-class duck_animation:
-    def __init__(self, scale=3):
-        self.float_frames, self.falling_frames, self.lose_frames = [], [], []
-
-        with Image.open(Path(__file__).resolve().parent.parent / "assets"/ "animation" / "uncrossable" / "float.gif") as duck_image:
-            for i in range(getattr(duck_image, "n_frames", 1)):
-                duck_image.seek(i)
-                frame = duck_image.convert("RGBA")
-                self.float_frames.append(pygame.image.frombytes(frame.tobytes(), frame.size, "RGBA"))
-
-        with Image.open(Path(__file__).resolve().parent.parent / "assets"/ "animation" / "uncrossable" / "falling.gif") as duck_image:
-            for i in range(getattr(duck_image, "n_frames", 1)):
-                duck_image.seek(i)
-                frame = duck_image.convert("RGBA")
-                self.falling_frames.append(pygame.image.frombytes(frame.tobytes(), frame.size, "RGBA"))
-
-        with Image.open(Path(__file__).resolve().parent.parent / "assets"/ "animation" / "uncrossable" / "lose.gif") as duck_image:
-            for i in range(getattr(duck_image, "n_frames", 1)):
-                duck_image.seek(i)
-                frame = duck_image.convert("RGBA")
-                self.lose_frames.append(pygame.image.frombytes(frame.tobytes(), frame.size, "RGBA"))
-
-        if scale != 1:
-            self.float_frames = [pygame.transform.scale(f, (f.get_width() * scale, f.get_height() * scale)) for f in self.float_frames]
-            self.falling_frames = [pygame.transform.scale(f, (f.get_width() * scale, f.get_height() * scale)) for f in self.falling_frames]
-            self.lose_frames = [pygame.transform.scale(f, (f.get_width() * scale, f.get_height() * scale)) for f in self.lose_frames]
-
-        self.animation_list = [self.float_frames, self.falling_frames, self.lose_frames]
-        self.current_animation = self.float_frames
-
-
-DA = duck_animation(scale=2.5)
 
 def page_display(surface):
     rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
@@ -65,7 +29,7 @@ def page_display(surface):
 
     # simplifed_original_bet = code that simplifies the whole number of bet into abreviation verion
 
-    game_text = ["Bet", f"{str(index.original_bet)} x {i}", f"{str(index.outcome_bet)}"]
+    game_text = ["Bet", f"{str(index.original_bet)} x 10", f"{str(index.outcome_bet)}"]
 
     text = setting.p2_game_font.render(f"Original Bet: {str(index.original_bet)}", True, setting.soft_black)
     text_rect = text.get_rect(center=(600, 150))

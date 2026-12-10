@@ -1,8 +1,6 @@
-import pygame, math, platform, random
+import pygame, math, platform, random, setting, savefile, animation
 from pathlib import Path
 from pygame.locals import *
-
-import setting, savefile, animation
 from scenes import uncrossable, index, crash, tower
 
 class game_variable:
@@ -13,6 +11,8 @@ class game_variable:
 
         self.gamemode_options = ["uncrossable", "crash", "tower", "index"]
         self.gamemode = "index"
+
+        self.gamemode_animations = [animation.GA.uncrossable_animation, animation.GA.crash_animation, animation.GA.tower_animation]
 
 GV = game_variable()
 
@@ -47,7 +47,7 @@ class pygame_function:
             elif event.type == pygame.KEYDOWN:
                 if event.key == K_SPACE:
                     print(pygame.mouse.get_pos())
-                    uncrossable.DA.current_animation = uncrossable.DA.lose_frames
+                    animation.GA.current_animation = animation.GA.lose_frames
                     animation.GA.duck_index = 0
                     animation.GA.loop = False
                 elif event.key == K_ESCAPE:
@@ -58,6 +58,7 @@ class pygame_function:
                     for i, value in enumerate(index.game_button_values):
                         if value:
                             GV.gamemode = GV.gamemode_options[i]
+                            GV.gamemode_animations[i]()
                     
 
     def on_render(self):
@@ -67,7 +68,7 @@ class pygame_function:
 
         elif GV.gamemode == "uncrossable":
             uncrossable.page_display(GV.display)
-            animation.GA.animation_render(GV.display, self.dt, (110, 340), uncrossable.DA.current_animation)
+            animation.GA.animation_render(GV.display, self.dt, (110, 340), animation.GA.current_animation)
             uncrossable.page_display_ocean(GV.display)
             index.game_option_buttons(GV.display)
 
