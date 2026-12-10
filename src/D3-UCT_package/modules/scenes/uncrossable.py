@@ -63,11 +63,25 @@ def page_display(surface):
     pygame.draw.rect(surface, setting.midnight_ocean, (930, 360, 110, 300))
     pygame.draw.rect(surface, setting.abyss, (1040, 360, 110, 300), 0, 0, 0, 0, 0, 25)
 
+    # simplifed_original_bet = code that simplifies the whole number of bet into abreviation verion
+
+    game_text = ["Bet", f"{str(index.original_bet)} x {i}", f"{str(index.outcome_bet)}"]
+
+    text = setting.p2_game_font.render(f"Original Bet: {str(index.original_bet)}", True, setting.soft_black)
+    text_rect = text.get_rect(center=(600, 150))
+    surface.blit(text, text_rect)
+
+    text = setting.p2_game_font.render(f"{str(index.outcome_bet)}", True, setting.bright_green)
+    text_rect = text.get_rect(center=(600, 180))
+    surface.blit(text, text_rect)
+
     multiplyer_txt = ["1.0x", "1.2x", "1.5x", "2.0x", "3.0x", "5.0x", "10.0x", "25.0x", "75.0x", "250.0x"]
     multiplyer_pos = [105, 215, 325, 435, 545, 655, 765, 875, 985, 1095]
+    multiplyer_colour = [(64, 64, 64), (56, 56, 56,), (48, 48, 48), (255, 255, 255), (255, 255, 255), 
+                         (255, 255, 255), (255, 255, 255), (255, 255, 255), (255, 255, 255), (255, 255, 255)]
 
     for i, _ in enumerate(multiplyer_txt):
-        text = index.p2_casino_font.render(multiplyer_txt[i], True, setting.dirty_white)
+        text = setting.p1_game_font.render(multiplyer_txt[i], True, multiplyer_colour[i])
         text_rect = text.get_rect(center=(multiplyer_pos[i], 450))
         surface.blit(text, text_rect)
 

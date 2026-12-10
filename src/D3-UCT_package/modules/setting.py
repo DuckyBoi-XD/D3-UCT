@@ -1,3 +1,8 @@
+import pygame
+from pathlib import Path
+
+pygame.font.init()
+
 displaywidth = 1200
 displayheight = 700
 fps = 60
@@ -45,3 +50,13 @@ bright_orange = (255, 127, 14)
 semi_black_colour = (60, 60, 60)
 semi_red_colour = (215, 49, 64)
 semi_bright_green = (30, 180, 30)
+
+
+casino_font = pygame.font.Font(Path(__file__).resolve().parent / "assets"/ "fonts" / "CinzelDecorative-Black.ttf", 20)
+h1_casino_font = pygame.font.Font(Path(__file__).resolve().parent / "assets"/ "fonts" / "CinzelDecorative-Black.ttf", 120)
+p1_casino_font = pygame.font.Font(Path(__file__).resolve().parent / "assets"/ "fonts" / "CinzelDecorative-Black.ttf", 15)
+p2_casino_font = pygame.font.Font(Path(__file__).resolve().parent / "assets"/ "fonts" / "CinzelDecorative-Black.ttf", 25)
+
+p1_game_font = pygame.font.Font(Path(__file__).resolve().parent / "assets"/ "fonts" / "GeistPixel-Regular.ttf", 20)
+p2_game_font = pygame.font.Font(Path(__file__).resolve().parent / "assets"/ "fonts" / "GeistPixel-Regular.ttf", 25)
+
