@@ -107,102 +107,23 @@ def page_display_title(surface):
 
 def page_display_stats(surface):
 
-    text = setting.casino_font.render("Uncrossable Stats", True, setting.gold_white)
-    text_box = text.get_rect(center=(225, 450))
-    surface.blit(text, text_box)
+    stats_list = ('rounds', 'wins', 'loses', 'money won', 'money spent', 'money profit')
+    stats_names = ("Rounds Played: ", "Rounds Won: ", "Rounds Lost: ", "Money Gained: ", "Money Spent: ", "Profit: ")
 
-    text = setting.p1_casino_font.render(f"Rounds Played: {savefile.UNCROSSABLE_STATS['rounds']}", True, setting.white)
-    text_box = text.get_rect(midleft=(110, 480))
-    surface.blit(text, text_box)
+    display_text = (("Uncrossable Stats", savefile.UNCROSSABLE_STATS),
+                    ("Crash Stats", savefile.CRASH_STATS),
+                    ("Tower Stats", savefile.TOWER_STATS))
 
-    text = setting.p1_casino_font.render(f"Rounds Won: {savefile.UNCROSSABLE_STATS['wins']}", True, setting.white)
-    text_box = text.get_rect(midleft=(110, 500))
-    surface.blit(text, text_box)
+    display_pos = (((225, 450), (110, 480), (110, 500), (110, 520), (110, 540), (110, 560), (110, 580)),
+                   ((600, 450), (530, 480), (530, 500), (530, 520), (530, 540), (530, 560), (530, 580)),
+                   ((950, 450), (905, 480), (905, 500), (905, 520), (905, 540), (905, 560), (905, 580)))
+                    
+    for indexa, ia in enumerate(display_text):
+        text = setting.casino_font.render(ia[0], True, setting.gold_white)
+        text_box = text.get_rect(center=display_pos[indexa][0])
+        surface.blit(text, text_box)
 
-    text = setting.p1_casino_font.render(f"Rounds Lost: {savefile.UNCROSSABLE_STATS['loses']}", True, setting.white)
-    text_box = text.get_rect(midleft=(110, 520))
-    surface.blit(text, text_box)
-
-    text = setting.p1_casino_font.render(f"Money Gained: {savefile.UNCROSSABLE_STATS['money won']}", True, setting.white)
-    text_box = text.get_rect(midleft=(110, 540))
-    surface.blit(text, text_box)
-    text = setting.p1_casino_font.render(f"Money Spent: {savefile.UNCROSSABLE_STATS['money spent']}", True, setting.white)
-    text_box = text.get_rect(midleft=(110, 560))
-    surface.blit(text, text_box)
-
-    text = setting.p1_casino_font.render(f"Profit: {savefile.UNCROSSABLE_STATS['money profit']}", True, setting.white)
-    text_box = text.get_rect(midleft=(110, 580))
-    surface.blit(text, text_box)
-
-
-
-    text = setting.casino_font.render("Crash Stats", True, setting.gold_white)
-    text_box = text.get_rect(center=(600, 450))
-    surface.blit(text, text_box)
-
-    text = setting.p1_casino_font.render(f"Rounds Played: {savefile.CRASH_STATS['rounds']}", True, setting.white)
-    text_box = text.get_rect(midleft=(530, 480))
-    surface.blit(text, text_box)
-
-    text = setting.p1_casino_font.render(f"Rounds Won: {savefile.CRASH_STATS['wins']}", True, setting.white)
-    text_box = text.get_rect(midleft=(530, 500))
-    surface.blit(text, text_box)
-
-    text = setting.p1_casino_font.render(f"Rounds Lost: {savefile.CRASH_STATS['loses']}", True, setting.white)
-    text_box = text.get_rect(midleft=(530, 520))
-    surface.blit(text, text_box)
-
-    text = setting.p1_casino_font.render(f"Money Gained: {savefile.CRASH_STATS['money won']}", True, setting.white)
-    text_box = text.get_rect(midleft=(530, 540))
-    surface.blit(text, text_box)
-
-    text = setting.p1_casino_font.render(f"Money Spent: {savefile.CRASH_STATS['money spent']}", True, setting.white)
-    text_box = text.get_rect(midleft=(530, 560))
-    surface.blit(text, text_box)
-
-    text = setting.p1_casino_font.render(f"Profit: {savefile.CRASH_STATS['money profit']}", True, setting.white)
-    text_box = text.get_rect(midleft=(530, 580))
-    surface.blit(text, text_box)
-
-
-
-    text = setting.casino_font.render("Tower Stats", True, setting.gold_white)
-    text_box = text.get_rect(center=(975, 450))
-    surface.blit(text, text_box)
-
-    text = setting.p1_casino_font.render(f"Rounds Played: {savefile.TOWER_STATS['rounds']}", True, setting.white)
-    text_box = text.get_rect(midleft=(905, 480))
-    surface.blit(text, text_box)
-
-    text = setting.p1_casino_font.render(f"Rounds Won: {savefile.TOWER_STATS['wins']}", True, setting.white)
-    text_box = text.get_rect(midleft=(905, 500))
-    surface.blit(text, text_box)
-
-    text = setting.p1_casino_font.render(f"Rounds Lost: {savefile.TOWER_STATS['loses']}", True, setting.white)
-    text_box = text.get_rect(midleft=(905, 520))
-    surface.blit(text, text_box)
-
-    text = setting.p1_casino_font.render(f"Money Gained: {savefile.TOWER_STATS['money won']}", True, setting.white)
-    text_box = text.get_rect(midleft=(905, 540))
-    surface.blit(text, text_box)
-
-    text = setting.p1_casino_font.render(f"Money Spent: {savefile.TOWER_STATS['money spent']}", True, setting.white)
-    text_box = text.get_rect(midleft=(905, 560))
-    surface.blit(text, text_box)
-
-    text = setting.p1_casino_font.render(f"Profit: {savefile.TOWER_STATS['money profit']}", True, setting.white)
-    text_box = text.get_rect(midleft=(905, 580))
-    surface.blit(text, text_box)
-
-
-    text = setting.casino_font.render(f"Total Money: {savefile.GLOBAL_STATS['money']}", True, setting.gold_white)
-    text_box = text.get_rect(center=(225, 645))
-    surface.blit(text, text_box)
-
-    text = setting.casino_font.render(f"Total Rounds Played: {savefile.GLOBAL_STATS['rounds']}", True, setting.gold_white)
-    text_box = text.get_rect(center=(600, 645))
-    surface.blit(text, text_box)
-
-    text = setting.casino_font.render(f"Money Peak: {savefile.GLOBAL_STATS['money peak']}", True, setting.gold_white)
-    text_box = text.get_rect(center=(975, 645))
-    surface.blit(text, text_box)
+        for indexb, ib in enumerate(stats_list):
+            text = setting.p1_casino_font.render(stats_names[indexb] + str(ia[1][ib]), True, setting.white)
+            text_box = text.get_rect(midleft=display_pos[indexa][indexb+1])
+            surface.blit(text, text_box)
