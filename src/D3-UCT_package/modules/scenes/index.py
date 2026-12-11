@@ -13,11 +13,22 @@ game_button_colour3 = setting.table_accent_colour
 
 game_button_values = [False, False, False, False]
 
-original_bet = 0
-outcome_bet = 0
-
-
 game_button_colours = [game_button_colour1, game_button_colour2, game_button_colour3]
+
+number_acronym = ("", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No")
+
+def bet_simplificator(ob):
+        if "." in ob:
+            value, decimal_value = ob.split(".")
+        else:
+            value = ob
+            decimal_value = "00"
+        if len(value)/3 == len(value)//3:
+            edit_value = value[:((len(value)-(3*((len(value)//3)-1))))]
+            return edit_value + "." + decimal_value + number_acronym[(len(value) // 3) -1]
+        else:
+            edit_value = value[:((len(value)-(3*(len(value)//3))))]
+            return edit_value + "." + decimal_value + number_acronym[len(value) // 3]
 
 def game_option_buttons_hover():
     global game_button_colour1, game_button_colour2, game_button_colour3, game_button_colours

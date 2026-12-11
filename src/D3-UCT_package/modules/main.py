@@ -52,6 +52,8 @@ class pygame_function:
                     animation.GA.loop = False
                 elif event.key == K_ESCAPE:
                     GV.gamemode = "index"
+                elif event.key == K_q:
+                    print(index.bet_simplificator("100000000000"))
 
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 if event.button == 1:
