@@ -4,15 +4,16 @@ from scenes import index
 
 pygame.font.init()
 
-multiplyer = [1, 1.2, 1.5, 2.0, 3.0, 5.0, 10.0, 25.0, 75.0, 100.0]
+multiplyer = [1.0, 1.2, 1.5, 2.0, 3.0, 5.0, 10.0, 25.0, 75.0, 100.0]
 chance = [19/24, 19/30, 19/40, 19/60, 19/100, 19/200, 19/500, 19/1500, 19/5000]
 
 class uncrossable_game:
     def __init__(self):
-        self.original_bet = 0
-        self.outcome_bet = 0
+        self.game_stage = 0
+        self.game_multipler = str(multiplyer[self.game_stage]) + "x"
+        self.outcome_bet = multiplyer[self.game_stage] * float(index.original_bet)
         
-    def page_display(surface):
+    def page_display(self, surface):
         rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
         rect_surface.set_alpha(75)
         pygame.draw.rect(rect_surface, (0, 0, 0), (10, 10, 1180, 680))
@@ -32,14 +33,18 @@ class uncrossable_game:
         pygame.draw.rect(surface, setting.midnight_ocean, (930, 360, 110, 300))
         pygame.draw.rect(surface, setting.abyss, (1040, 360, 110, 300), 0, 0, 0, 0, 0, 25)
 
-        game_text = ["Bet", f"{str(index.original_bet)} x 10", f"{str(index.outcome_bet)}"]
+        game_text = ["Bet", f"{index.original_bet} x {self.game_multipler}", self.outcome_bet]
 
-        text = setting.p2_game_font.render(f"Original Bet: {str(index.original_bet)}", True, setting.soft_black)
+        text = setting.p2_game_font.render(f"Bet", True, setting.soft_black)
         text_rect = text.get_rect(center=(600, 150))
         surface.blit(text, text_rect)
 
-        text = setting.p2_game_font.render(f"{str(index.outcome_bet)}", True, setting.bright_green)
+        text = setting.p2_game_font.render(f"{index.original_bet} x {self.game_multipler}", True, setting.bright_green)
         text_rect = text.get_rect(center=(600, 180))
+        surface.blit(text, text_rect)
+
+        text = setting.p2_game_font.render(f"{str(self.outcome_bet)}", True, setting.bright_green)
+        text_rect = text.get_rect(center=(600, 200))
         surface.blit(text, text_rect)
 
         multiplyer_txt = ["1.0x", "1.2x", "1.5x", "2.0x", "3.0x", "5.0x", "10.0x", "25.0x", "75.0x", "250.0x"]
@@ -54,7 +59,7 @@ class uncrossable_game:
 
         pygame.draw.rect(surface, setting.dirty_white, (45, 85, 1110, 575), 10, 25)
 
-    def page_display_ocean(surface):
+    def page_display_ocean(self, surface):
 
         ocean_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
         ocean_surface.set_alpha(75)
@@ -72,4 +77,6 @@ class uncrossable_game:
         pygame.draw.rect(ocean_surface, setting.abyss, (1040, 360, 110, 310), 0, 0, 0, 0, 0, 25)
 
         surface.blit(ocean_surface, (0, 0))
+
+UG = uncrossable_game()
             

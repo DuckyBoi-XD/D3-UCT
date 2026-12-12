@@ -17,6 +17,10 @@ game_button_colours = [game_button_colour1, game_button_colour2, game_button_col
 
 number_acronym = ("", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No")
 
+original_bet = "100"
+betting = False
+bet_outcome = ""
+
 def bet_simplificator(ob):
         if "." in ob:
             value, decimal_value = ob.split(".")

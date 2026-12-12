@@ -54,6 +54,20 @@ class pygame_function:
                     GV.gamemode = "index"
                 elif event.key == K_q:
                     print(index.bet_simplificator("100000000000"))
+                elif event.key == K_BACKSPACE:
+                    index.original_bet = index.original_bet[:-1]
+                    print(index.original_bet)
+
+            elif event.type == pygame.TEXTINPUT and index.betting:
+                for ch in event.text:
+                    if ch.isdigit():
+                        index.original_bet += ch
+                        for i in index.original_bet:
+                            if i == "0":
+                                index.original_bet = index.original_bet[1:]
+                            else:
+                                break
+                    print(index.original_bet)
 
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 if event.button == 1:
@@ -61,6 +75,7 @@ class pygame_function:
                         if value:
                             GV.gamemode = GV.gamemode_options[i]
                             GV.gamemode_animations[i]()
+                            index.betting = True
                     
 
     def on_render(self):
@@ -69,9 +84,9 @@ class pygame_function:
             self.index_page_display()
 
         elif GV.gamemode == "uncrossable":
-            uncrossable.page_display(GV.display)
+            uncrossable.UG.page_display(GV.display)
             animation.GA.animation_render(GV.display, self.dt, (110, 340), animation.GA.current_animation)
-            uncrossable.page_display_ocean(GV.display)
+            uncrossable.UG.page_display_ocean(GV.display)
             index.game_option_buttons(GV.display)
 
         elif GV.gamemode == "crash":
