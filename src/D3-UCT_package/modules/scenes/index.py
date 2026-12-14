@@ -20,7 +20,8 @@ number_acronym = ("", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No")
 original_bet = ""
 simplified_bet = "___"
 betting = True
-bet_outcome = ""
+bet_confirmation = False
+outcome_bet = "___"
 
 def bet_simplificator(ob):
         if "." not in ob:

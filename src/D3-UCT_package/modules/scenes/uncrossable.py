@@ -12,7 +12,8 @@ class uncrossable_game:
         self.game_stage = 0
         self.game_multipler = str(multiplyer[self.game_stage])
 
-        self.outcome_bet = ""
+        self.outcome_bet = "___"
+        self.game_running = False
 
         
     def page_display(self, surface):
@@ -61,7 +62,7 @@ class uncrossable_game:
         surface.blit(text, text_rect)
 
 
-        text = setting.p1_game_font.render(f"{self.outcome_bet}", True, setting.bright_green)
+        text = setting.p1_game_font.render(f"{index.outcome_bet}", True, setting.bright_green)
         text_rect = text.get_rect(center=(600, 230))
         surface.blit(text, text_rect)
 
