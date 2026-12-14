@@ -17,22 +17,64 @@ game_button_colours = [game_button_colour1, game_button_colour2, game_button_col
 
 number_acronym = ("", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No")
 
-original_bet = "100"
-betting = False
+original_bet = ""
+simplified_bet = "___"
+betting = True
 bet_outcome = ""
 
 def bet_simplificator(ob):
+        if "." not in ob:
+            ob += ".00"
+        value, _ = ob.split(".")
+        if len(value) > 3:
+            if (len(value)-1) % 3 == 0: #3n+1
+                simple_value = value[:3]
+                edit_value = simple_value[:1]
+                decimal_value = simple_value [1:]
+            elif (len(value)-2) % 3 == 0: #3n+2
+                simple_value = value[:4]
+                edit_value = simple_value[:2]
+                decimal_value = simple_value [2:]
+            elif (len(value)-3) % 3 == 0: #3n+3
+                simple_value = value[:5]
+                edit_value = simple_value[:3]
+                decimal_value = simple_value [3:]
+            
+            if len(value)/3 == len(value)//3:
+                edit_value = value[:((len(value)-(3*((len(value)//3)-1))))]
+                return edit_value + "." + decimal_value + number_acronym[(len(value) // 3) -1]
+            else:
+                edit_value = value[:((len(value)-(3*(len(value)//3))))]
+                return edit_value + "." + decimal_value + number_acronym[len(value) // 3]
+        else:
+            if len(value) == 3 or len(value) == 2 or len(value) == 1:
+                return ob
+        '''
+        simplified_value = ob.replace(".", "")
+        if len(simplified_value) >= 6:
+            
         if "." in ob:
-            value, decimal_value = ob.split(".")
+            if len(value) <= 3:
+                if len(decimal_value) != 2:
+                    amount_decimal_factor = len(decimal_value) - 2
+                    if amount_decimal_factor > 0:
+                        pass #remove
+                    elif amount_decimal_factor < 0:
+                        for i in range(abs(amount_decimal_factor)):
+                            pass #add
+                    
+                    if adding_decimal_point > 0:
+                        decimal_value = decimal_value[:2]
+                    elif adding_decimal_point < 0:
+                        for i in range(abs(adding_decimal_point)):
+                            decimal_value += "0"
+                    
+            return 
         else:
             value = ob
             decimal_value = "00"
-        if len(value)/3 == len(value)//3:
-            edit_value = value[:((len(value)-(3*((len(value)//3)-1))))]
-            return edit_value + "." + decimal_value + number_acronym[(len(value) // 3) -1]
-        else:
-            edit_value = value[:((len(value)-(3*(len(value)//3))))]
-            return edit_value + "." + decimal_value + number_acronym[len(value) // 3]
+
+        '''
 
 def game_option_buttons_hover():
     global game_button_colour1, game_button_colour2, game_button_colour3, game_button_colours

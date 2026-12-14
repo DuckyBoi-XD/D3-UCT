@@ -50,17 +50,48 @@ class pygame_function:
                     animation.GA.current_animation = animation.GA.lose_frames
                     animation.GA.duck_index = 0
                     animation.GA.loop = False
+
                 elif event.key == K_ESCAPE:
                     GV.gamemode = "index"
-                elif event.key == K_q:
-                    print(index.bet_simplificator("100000000000"))
+
+                elif event.key == K_RETURN and index.betting:
+                    index.betting = False
+                    index.simplified_bet = index.bet_simplificator(index.original_bet)
+                    print("test", index.simplified_bet)
+
+                    if GV.gamemode == "uncrossable":
+                        uncrossable.UG.outcome_bet = str(uncrossable.multiplyer[uncrossable.UG.game_stage] * float(index.original_bet))
+                        if "." in uncrossable.UG.outcome_bet:
+                            reg_value, decimal_value = str(uncrossable.UG.outcome_bet).split(".")
+                            if len(decimal_value) != 2:
+                                adding_decimal_point = len(decimal_value) - 2
+                                if adding_decimal_point > 0:
+                                    decimal_value = decimal_value[:2]
+                                elif adding_decimal_point < 0:
+                                    for i in range(abs(adding_decimal_point)):
+                                        decimal_value += "0"
+                                uncrossable.UG.outcome_bet = reg_value + "." + decimal_value
+                        else:
+                            uncrossable.UG.outcome_bet += ".00"
+                        print(uncrossable.UG.outcome_bet)
+                        uncrossable.UG.outcome_bet = index.bet_simplificator(uncrossable.UG.outcome_bet)
+
+
                 elif event.key == K_BACKSPACE:
                     index.original_bet = index.original_bet[:-1]
                     print(index.original_bet)
 
             elif event.type == pygame.TEXTINPUT and index.betting:
                 for ch in event.text:
-                    if ch.isdigit():
+                    if ch.isdigit() or ch == ".":
+                        if "." in index.original_bet:
+                            if ch == ".":
+                                break
+                            _, ob_last = index.original_bet.split(".")
+                            if len(ob_last) == 2:
+                                break
+                        if len(index.original_bet) == 0 and ch == ".":
+                            index.original_bet += "0"
                         index.original_bet += ch
                         for i in index.original_bet:
                             if i == "0":
@@ -76,6 +107,7 @@ class pygame_function:
                             GV.gamemode = GV.gamemode_options[i]
                             GV.gamemode_animations[i]()
                             index.betting = True
+                            index.simplified_bet = "___"
                     
 
     def on_render(self):

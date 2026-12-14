@@ -10,8 +10,10 @@ chance = [19/24, 19/30, 19/40, 19/60, 19/100, 19/200, 19/500, 19/1500, 19/5000]
 class uncrossable_game:
     def __init__(self):
         self.game_stage = 0
-        self.game_multipler = str(multiplyer[self.game_stage]) + "x"
-        self.outcome_bet = multiplyer[self.game_stage] * float(index.original_bet)
+        self.game_multipler = str(multiplyer[self.game_stage])
+
+        self.outcome_bet = ""
+
         
     def page_display(self, surface):
         rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
@@ -33,18 +35,34 @@ class uncrossable_game:
         pygame.draw.rect(surface, setting.midnight_ocean, (930, 360, 110, 300))
         pygame.draw.rect(surface, setting.abyss, (1040, 360, 110, 300), 0, 0, 0, 0, 0, 25)
 
+        pygame.draw.rect(surface, setting.soft_black, (250, 110, 700, 150), 0, 20)
+        pygame.draw.rect(surface, setting.dirty_white, (250, 110, 700, 150), 5, 20)
+
         game_text = ["Bet", f"{index.original_bet} x {self.game_multipler}", self.outcome_bet]
 
-        text = setting.p2_game_font.render(f"Bet", True, setting.soft_black)
-        text_rect = text.get_rect(center=(600, 150))
+        text = setting.p2_game_font.render(f"Betting:", True, setting.dirty_white)
+        text_rect = text.get_rect(center=(600, 140))
         surface.blit(text, text_rect)
 
-        text = setting.p2_game_font.render(f"{index.original_bet} x {self.game_multipler}", True, setting.bright_green)
+        text = setting.p1_game_font.render(f"{index.original_bet}", True, setting.dirty_white)
         text_rect = text.get_rect(center=(600, 180))
         surface.blit(text, text_rect)
 
-        text = setting.p2_game_font.render(f"{str(self.outcome_bet)}", True, setting.bright_green)
-        text_rect = text.get_rect(center=(600, 200))
+        text = setting.p1_game_font.render(f"{index.simplified_bet}", True, setting.dirty_white)
+        text_rect = text.get_rect(midright=(600, 205))
+        surface.blit(text, text_rect)
+
+        text = setting.p1_game_font.render(f" x", True, setting.dirty_white)
+        text_rect = text.get_rect(center=(606, 205))
+        surface.blit(text, text_rect)
+
+        text = setting.p1_game_font.render(f"{self.game_multipler}", True, setting.dirty_white)
+        text_rect = text.get_rect(midleft=(618, 205))
+        surface.blit(text, text_rect)
+
+
+        text = setting.p1_game_font.render(f"{self.outcome_bet}", True, setting.bright_green)
+        text_rect = text.get_rect(center=(600, 230))
         surface.blit(text, text_rect)
 
         multiplyer_txt = ["1.0x", "1.2x", "1.5x", "2.0x", "3.0x", "5.0x", "10.0x", "25.0x", "75.0x", "250.0x"]
