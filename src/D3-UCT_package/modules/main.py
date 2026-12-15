@@ -122,6 +122,7 @@ class pygame_function:
             uncrossable.UG.page_display(GV.display)
             animation.GA.animation_render(GV.display, self.dt, (110, 340), animation.GA.current_animation)
             uncrossable.UG.page_display_ocean(GV.display)
+            uncrossable.UG.page_border(GV.display)
             index.game_option_buttons(GV.display)
 
         elif GV.gamemode == "crash":

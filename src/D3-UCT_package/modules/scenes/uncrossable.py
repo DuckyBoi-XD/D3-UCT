@@ -39,7 +39,7 @@ class uncrossable_game:
         pygame.draw.rect(surface, setting.soft_black, (250, 110, 700, 150), 0, 20)
         pygame.draw.rect(surface, setting.dirty_white, (250, 110, 700, 150), 5, 20)
 
-        game_text = ["Bet", f"{index.original_bet} x {self.game_multipler}", self.outcome_bet]
+
 
         text = setting.p2_game_font.render(f"Betting:", True, setting.dirty_white)
         text_rect = text.get_rect(center=(600, 140))
@@ -69,10 +69,41 @@ class uncrossable_game:
         text_rect = text.get_rect(midleft=(618, 205))
         surface.blit(text, text_rect)
 
-
         text = setting.p1_game_font.render(f"{index.outcome_bet}", True, setting.bright_green)
         text_rect = text.get_rect(center=(600, 230))
         surface.blit(text, text_rect)
+
+
+        pygame.draw.rect(surface, setting.green_colour, (970, 112, 158, 74), 0, 0, 10, 10, 0, 0)
+        pygame.draw.rect(surface, setting.dirty_white, (970, 112, 158, 74), 2, 0, 10, 10, 0, 0)
+        text = setting.p2_game_font.render("FLOAT", True, setting.dirty_white)
+        text_rect = text.get_rect(center=(1049, 149))
+        surface.blit(text, text_rect)
+
+        pygame.draw.rect(surface, setting.red_colour, (970, 184, 158, 74), 0, 0, 0, 0, 10, 10)
+        pygame.draw.rect(surface, setting.dirty_white, (970, 184, 158, 74), 2, 0, 0, 0, 10, 10)
+        text = setting.p2_game_font.render("CASHOUT", True, setting.dirty_white)
+        text_rect = text.get_rect(center=(1049, 221))
+        surface.blit(text, text_rect)
+
+        pygame.draw.rect(surface, setting.gold, (70, 112, 79, 74), 0, 0, 10, 0, 0, 0)
+        pygame.draw.rect(surface, setting.gold, (70, 184, 79, 74), 0, 0, 0, 0, 10, 0)
+        pygame.draw.rect(surface, setting.gold, (147, 112, 79, 74), 0, 0, 0, 10, 0, 0)
+        pygame.draw.rect(surface, setting.gold, (147, 184, 79, 74), 0, 0, 0, 0, 0, 10)
+
+        pygame.draw.rect(surface, setting.dirty_white, (70, 112, 79, 74), 2, 0, 10, 0, 0, 0)
+        pygame.draw.rect(surface, setting.dirty_white, (70, 184, 79, 74), 2, 0, 0, 0, 10, 0)
+        pygame.draw.rect(surface, setting.dirty_white, (147, 112, 79, 74), 2, 0, 0, 10, 0, 0)
+        pygame.draw.rect(surface, setting.dirty_white, (147, 184, 79, 74), 2, 0, 0, 0, 0, 10)
+
+        quick_bet_text = ("ALL-IN", "1/4", "1/10", "1/50")
+        quick_bet_text_pos = ((109.5, 149), (109.5, 221), (186.5, 149), (186.5, 221))
+
+        for i, value in enumerate(quick_bet_text):
+            text = setting.p1_game_font.render(value, True, setting.dirty_white)
+            text_rect = text.get_rect(center=quick_bet_text_pos[i])
+            surface.blit(text, text_rect)
+        
 
         multiplyer_txt = ["1.0x", "1.2x", "1.5x", "2.0x", "3.0x", "5.0x", "10.0x", "25.0x", "75.0x", "250.0x"]
         multiplyer_pos = [105, 215, 325, 435, 545, 655, 765, 875, 985, 1095]
@@ -83,8 +114,6 @@ class uncrossable_game:
             text = setting.p1_game_font.render(multiplyer_txt[i], True, multiplyer_colour[i])
             text_rect = text.get_rect(center=(multiplyer_pos[i], 450))
             surface.blit(text, text_rect)
-
-        pygame.draw.rect(surface, setting.dirty_white, (45, 85, 1110, 575), 10, 25)
 
     def page_display_ocean(self, surface):
 
@@ -101,9 +130,12 @@ class uncrossable_game:
         pygame.draw.rect(ocean_surface, setting.atlantic_blue, (710, 360, 110, 300))
         pygame.draw.rect(ocean_surface, setting.deep_sea, (820, 360, 110, 300))
         pygame.draw.rect(ocean_surface, setting.midnight_ocean, (930, 360, 110, 300))
-        pygame.draw.rect(ocean_surface, setting.abyss, (1040, 360, 110, 310), 0, 0, 0, 0, 0, 25)
+        pygame.draw.rect(ocean_surface, setting.abyss, (1040, 360, 110, 300), 0, 0, 0, 0, 0, 25)
 
         surface.blit(ocean_surface, (0, 0))
+
+    def page_border(self, surface):
+        pygame.draw.rect(surface, setting.dirty_white, (45, 85, 1110, 575), 10, 25)
 
 UG = uncrossable_game()
             

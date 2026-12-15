@@ -15,6 +15,7 @@ table_hover_colour = (26, 117, 89)
 white = (255, 255, 255)
 gold_white = (255, 221, 107)
 dirty_white = (240, 232, 218)
+gold = (255, 195, 0)
 
 soft_black = (10, 10, 10)
 
@@ -59,4 +60,5 @@ p2_casino_font = pygame.font.Font(Path(__file__).resolve().parent / "assets"/ "f
 
 p1_game_font = pygame.font.Font(Path(__file__).resolve().parent / "assets"/ "fonts" / "GeistPixel-Regular.ttf", 20)
 p2_game_font = pygame.font.Font(Path(__file__).resolve().parent / "assets"/ "fonts" / "GeistPixel-Regular.ttf", 25)
+p3_game_font = pygame.font.Font(Path(__file__).resolve().parent / "assets"/ "fonts" / "GeistPixel-Regular.ttf", 30)
 
