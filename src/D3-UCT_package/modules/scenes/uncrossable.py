@@ -118,10 +118,10 @@ class uncrossable_game:
         text_rect = text.get_rect(center=(1049, 221))
         surface.blit(text, text_rect)
 
-        pygame.draw.rect(surface, setting.gold, (70, 112, 79, 74), 0, 0, 10, 0, 0, 0)
-        pygame.draw.rect(surface, setting.gold, (70, 184, 79, 74), 0, 0, 0, 0, 10, 0)
-        pygame.draw.rect(surface, setting.gold, (147, 112, 79, 74), 0, 0, 0, 10, 0, 0)
-        pygame.draw.rect(surface, setting.gold, (147, 184, 79, 74), 0, 0, 0, 0, 0, 10)
+        pygame.draw.rect(surface, self.bet_control_colours[2], (70, 112, 79, 74), 0, 0, 10, 0, 0, 0)
+        pygame.draw.rect(surface, self.bet_control_colours[3], (70, 184, 79, 74), 0, 0, 0, 0, 10, 0)
+        pygame.draw.rect(surface, self.bet_control_colours[4], (147, 112, 79, 74), 0, 0, 0, 10, 0, 0)
+        pygame.draw.rect(surface, self.bet_control_colours[5], (147, 184, 79, 74), 0, 0, 0, 0, 0, 10)
 
         pygame.draw.rect(surface, setting.dirty_white, (70, 112, 79, 74), 2, 0, 10, 0, 0, 0)
         pygame.draw.rect(surface, setting.dirty_white, (70, 184, 79, 74), 2, 0, 0, 0, 10, 0)
@@ -141,7 +141,7 @@ class uncrossable_game:
 
     def betting_control_trigger(self):
         mousePos_x, mousePos_y = pygame.mouse.get_pos()
-        if 970 < mousePos_x < 1028 and 112 < mousePos_y < 186:
+        if 970 < mousePos_x < 1128 and 112 < mousePos_y < 185:
             if self.bet_control_colours[0] == setting.bright_green: pass
             else:
                 self.bet_control_colours[0] = setting.bright_green
@@ -150,7 +150,7 @@ class uncrossable_game:
             self.bet_control_colours[0] = setting.green_colour
             self.bet_control[0] = False
                 
-        if 970 < mousePos_x < 1028 and 184 < mousePos_y < 258:
+        if 970 < mousePos_x < 1128 and 185 < mousePos_y < 258:
             if self.bet_control_colours[1] == setting.bright_red: pass
             else:
                 self.bet_control_colours[1] = setting.bright_red
@@ -158,6 +158,42 @@ class uncrossable_game:
         else:
             self.bet_control_colours[1] = setting.red_colour
             self.bet_control[1] = False
+
+        if 70 < mousePos_x < 148 and 112 < mousePos_y < 185:
+            if self.bet_control_colours[2] == setting.yellow_colour: pass
+            else:
+                self.bet_control_colours[2] = setting.yellow_colour
+                self.bet_control[2] = True
+        else:
+            self.bet_control_colours[2] = setting.gold
+            self.bet_control[2] = False
+
+        if 70 < mousePos_x < 148 and 185 < mousePos_y < 258:
+            if self.bet_control_colours[3] == setting.yellow_colour: pass
+            else:
+                self.bet_control_colours[3] = setting.yellow_colour
+                self.bet_control[3] = True
+        else:
+            self.bet_control_colours[3] = setting.gold
+            self.bet_control[3] = False
+
+        if 148 < mousePos_x < 226 and 112 < mousePos_y < 185:
+            if self.bet_control_colours[4] == setting.yellow_colour: pass
+            else:
+                self.bet_control_colours[4] = setting.yellow_colour
+                self.bet_control[4] = True
+        else:
+            self.bet_control_colours[4] = setting.gold
+            self.bet_control[4] = False
+
+        if 148 < mousePos_x < 226 and 185 < mousePos_y < 258:
+            if self.bet_control_colours[5] == setting.yellow_colour: pass
+            else:
+                self.bet_control_colours[5] = setting.yellow_colour
+                self.bet_control[5] = True
+        else:
+            self.bet_control_colours[5] = setting.gold
+            self.bet_control[5] = False
 
 UG = uncrossable_game()
             
