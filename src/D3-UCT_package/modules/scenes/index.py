@@ -18,6 +18,7 @@ game_button_colours = [game_button_colour1, game_button_colour2, game_button_col
 number_acronym = ("", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No")
 
 original_bet = ""
+original_bet_modified = 0.0
 simplified_bet = "___"
 betting = True
 bet_confirmation = False

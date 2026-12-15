@@ -45,7 +45,15 @@ class uncrossable_game:
         text_rect = text.get_rect(center=(600, 140))
         surface.blit(text, text_rect)
 
-        text = setting.p1_game_font.render(f"{index.original_bet}", True, setting.dirty_white)
+        if index.original_bet == "":
+            index.original_bet_modified = "0"
+        else:
+            if "." in index.original_bet:
+                value, decimal_value = index.original_bet.split(".")
+                index.original_bet_modified = f"{float(value):,.0f}" + "." + decimal_value
+            else:
+                index.original_bet_modified = f"{float(index.original_bet):,.0f}"
+        text = setting.p1_game_font.render(index.original_bet_modified, True, setting.dirty_white)
         text_rect = text.get_rect(center=(600, 180))
         surface.blit(text, text_rect)
 
