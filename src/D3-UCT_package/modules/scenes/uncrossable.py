@@ -15,7 +15,7 @@ class uncrossable_game:
         self.outcome_bet = "___"
         self.game_running = False
 
-        self.bet_control_colours = [setting.green_colour, setting.red_colour, setting.gold, setting.gold, setting.gold, setting.gold]
+        self.bet_control_colours = [setting.green_colour, setting.gold, setting.gold, setting.gold, setting.gold, setting.gold]
         self.bet_control = [False, False, False, False, False, False]
         
     def page_display(self, surface):
@@ -132,7 +132,7 @@ class uncrossable_game:
         quick_bet_text_pos = ((109.5, 149), (109.5, 221), (186.5, 149), (186.5, 221))
 
         for i, value in enumerate(quick_bet_text):
-            text = setting.p1_game_font.render(value, True, setting.dirty_white)
+            text = setting.p1_game_font.render(value, True, setting.soft_black)
             text_rect = text.get_rect(center=quick_bet_text_pos[i])
             surface.blit(text, text_rect)
 
@@ -151,13 +151,20 @@ class uncrossable_game:
             self.bet_control[0] = False
                 
         if 970 < mousePos_x < 1128 and 185 < mousePos_y < 258:
-            if self.bet_control_colours[1] == setting.bright_red: pass
+            if self.bet_control_colours[1] == setting.highlight_yellow: pass
             else:
-                self.bet_control_colours[1] = setting.bright_red
+                self.bet_control_colours[1] = setting.highlight_yellow
                 self.bet_control[1] = True
         else:
-            self.bet_control_colours[1] = setting.red_colour
+            self.bet_control_colours[1] = setting.gold
             self.bet_control[1] = False
+
+        if not index.betting:
+            self.bet_control_colours[2] = setting.red_colour
+            self.bet_control_colours[3] = setting.red_colour
+            self.bet_control_colours[4] = setting.red_colour
+            self.bet_control_colours[5] = setting.red_colour
+            return
 
         if 70 < mousePos_x < 148 and 112 < mousePos_y < 185:
             if self.bet_control_colours[2] == setting.yellow_colour: pass

@@ -111,6 +111,51 @@ class pygame_function:
                             GV.gamemode_animations[i]()
                             index.betting = True
                             index.simplified_bet = "___"
+                    for i, value in enumerate(uncrossable.UG.bet_control):
+                        if value:
+                            if i == 0 or i == 1:
+                                if i == 0:
+                                    pass
+                                elif i == 1:
+                                    pass
+
+                            elif i == 2 or i == 3 or i == 4 or i == 5:
+                                if i == 2:
+                                    index.original_bet = str(savefile.GLOBAL_STATS["money"])
+                                    index.betting = False
+                                    index.bet_confirmation = True
+                                    index.simplified_bet = index.bet_simplificator(index.original_bet)
+                                elif i == 3:
+                                    index.original_bet = str(savefile.GLOBAL_STATS["money"]/4)
+                                    index.betting = False
+                                    index.bet_confirmation = True
+                                    index.simplified_bet = index.bet_simplificator(index.original_bet)
+                                elif i == 4:
+                                    index.original_bet = str(savefile.GLOBAL_STATS["money"]/10)
+                                    index.betting = False
+                                    index.bet_confirmation = True
+                                    index.simplified_bet = index.bet_simplificator(index.original_bet)
+                                elif i == 5:
+                                    index.original_bet = str(savefile.GLOBAL_STATS["money"]/50)
+                                    index.betting = False
+                                    index.bet_confirmation = True
+                                    index.simplified_bet = index.bet_simplificator(index.original_bet)
+                                if GV.gamemode == "uncrossable":
+                                    index.outcome_bet = str(uncrossable.multiplyer[uncrossable.UG.game_stage] * float(index.original_bet))
+                                    if "." in index.outcome_bet:
+                                        reg_value, decimal_value = str(index.outcome_bet).split(".")
+                                        if len(decimal_value) != 2:
+                                            adding_decimal_point = len(decimal_value) - 2
+                                            if adding_decimal_point > 0:
+                                                decimal_value = decimal_value[:2]
+                                            elif adding_decimal_point < 0:
+                                                for i in range(abs(adding_decimal_point)):
+                                                    decimal_value += "0"
+                                            index.outcome_bet = reg_value + "." + decimal_value
+                                    else:
+                                        index.outcome_bet += ".00"
+                                    index.outcome_bet = index.bet_simplificator(index.outcome_bet)
+                                
                     
 
     def on_render(self):
