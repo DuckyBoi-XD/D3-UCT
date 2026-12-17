@@ -54,26 +54,32 @@ class pygame_function:
                 elif event.key == K_ESCAPE:
                     GV.gamemode = "index"
 
-                elif event.key == K_RETURN and index.betting:
-                    index.betting = False
-                    index.bet_confirmation = True
-                    index.simplified_bet = index.bet_simplificator(index.original_bet)
+                elif event.key == K_RETURN:
+                    if index.betting:
+                        index.betting = False
+                        index.bet_confirmation = True
+                        index.simplified_bet = index.bet_simplificator(index.original_bet)
 
-                    if GV.gamemode == "uncrossable":
-                        index.outcome_bet = str(uncrossable.multiplyer[uncrossable.UG.game_stage] * float(index.original_bet))
-                        if "." in index.outcome_bet:
-                            reg_value, decimal_value = str(index.outcome_bet).split(".")
-                            if len(decimal_value) != 2:
-                                adding_decimal_point = len(decimal_value) - 2
-                                if adding_decimal_point > 0:
-                                    decimal_value = decimal_value[:2]
-                                elif adding_decimal_point < 0:
-                                    for i in range(abs(adding_decimal_point)):
-                                        decimal_value += "0"
-                                index.outcome_bet = reg_value + "." + decimal_value
-                        else:
-                            index.outcome_bet += ".00"
-                        index.outcome_bet = index.bet_simplificator(index.outcome_bet)
+                        if GV.gamemode == "uncrossable":
+                            uncrossable.UG.confimation_colour = setting.gold
+                            index.outcome_bet = str(uncrossable.multiplyer[uncrossable.UG.game_stage] * float(index.original_bet))
+                            if "." in index.outcome_bet:
+                                reg_value, decimal_value = str(index.outcome_bet).split(".")
+                                if len(decimal_value) != 2:
+                                    adding_decimal_point = len(decimal_value) - 2
+                                    if adding_decimal_point > 0:
+                                        decimal_value = decimal_value[:2]
+                                    elif adding_decimal_point < 0:
+                                        for i in range(abs(adding_decimal_point)):
+                                            decimal_value += "0"
+                                    index.outcome_bet = reg_value + "." + decimal_value
+                            else:
+                                index.outcome_bet += ".00"
+                            index.outcome_bet = index.bet_simplificator(index.outcome_bet)
+                    elif index.bet_confirmation:
+                        if GV.gamemode == "uncrossable":
+                            uncrossable.UG.confimation_colour = setting.bright_green
+                            uncrossable.UG.game_running = True
 
 
                 elif event.key == K_BACKSPACE:
@@ -84,6 +90,7 @@ class pygame_function:
                         index.betting = True
                         index.simplified_bet = "___"
                         index.outcome_bet = "___"
+                        uncrossable.UG.confimation_colour = setting.white
 
             elif event.type == pygame.TEXTINPUT and index.betting:
                 for ch in event.text:
@@ -126,30 +133,23 @@ class pygame_function:
                                         if outcome == "win":
                                             uncrossable.UG.game_stage += 1
                                         else:
-                                            pass
+                                            uncrossable.UG.game_running = False
+                                            animation.GA.current_animation =  animation.GA.falling_frames
                                     elif i == 1:
                                         pass
                                 elif i == 2 or i == 3 or i == 4 or i == 5:
                                     if i == 2:
                                         index.original_bet = str(savefile.GLOBAL_STATS["money"])
-                                        index.betting = False
-                                        index.bet_confirmation = True
-                                        index.simplified_bet = index.bet_simplificator(index.original_bet)
                                     elif i == 3:
                                         index.original_bet = str(savefile.GLOBAL_STATS["money"]/4)
-                                        index.betting = False
-                                        index.bet_confirmation = True
-                                        index.simplified_bet = index.bet_simplificator(index.original_bet)
                                     elif i == 4:
                                         index.original_bet = str(savefile.GLOBAL_STATS["money"]/10)
-                                        index.betting = False
-                                        index.bet_confirmation = True
-                                        index.simplified_bet = index.bet_simplificator(index.original_bet)
                                     elif i == 5:
                                         index.original_bet = str(savefile.GLOBAL_STATS["money"]/50)
-                                        index.betting = False
-                                        index.bet_confirmation = True
-                                        index.simplified_bet = index.bet_simplificator(index.original_bet)
+                                    index.betting = False
+                                    index.bet_confirmation = True
+                                    index.simplified_bet = index.bet_simplificator(index.original_bet)
+                                    uncrossable.UG.confimation_colour = setting.gold
                                     index.outcome_bet = str(uncrossable.multiplyer[uncrossable.UG.game_stage] * float(index.original_bet))
                                     if "." in index.outcome_bet:
                                         reg_value, decimal_value = str(index.outcome_bet).split(".")

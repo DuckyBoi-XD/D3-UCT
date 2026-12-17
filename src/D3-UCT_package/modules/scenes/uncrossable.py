@@ -20,6 +20,7 @@ class uncrossable_game:
 
         self.bet_control_colours = [setting.green_colour, setting.gold, setting.gold, setting.gold, setting.gold, setting.gold]
         self.bet_control = [False, False, False, False, False, False]
+        self.confimation_colour = setting.dirty_white
         
     def page_display(self, surface):
         rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
@@ -52,6 +53,10 @@ class uncrossable_game:
 
         text = setting.p2_game_font.render(f"Betting:", True, setting.dirty_white)
         text_rect = text.get_rect(center=(600, 140))
+        surface.blit(text, text_rect)
+
+        text = setting.p1_game_font.render(f"Confirmation", True, self.confimation_colour)
+        text_rect = text.get_rect(midright=(920, 140))
         surface.blit(text, text_rect)
 
         if index.original_bet == "":
