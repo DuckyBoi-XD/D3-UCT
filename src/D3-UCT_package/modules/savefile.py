@@ -27,7 +27,7 @@ def load_game(): # access save file -JSON
                     
     except FileNotFoundError:
         savefile_value = 2
-        return [5, 2, 1, 0, 0, 0, 0, 0, 0, 0], {"payment" : "chips"}, {"money" : 25, "rounds" : 0, "wins" : 0, "loses": 0, "money peak" : 0}, {"rounds" : 0, "wins" : 0, "loses" : 0, "money won" : 0, "money spent" : 0, "money profit" : 0}, {"rounds" : 0, "wins" : 0, "loses" : 0, "money won" : 0, "money spent" : 0, "money profit" : 0}, {"rounds" : 0, "wins" : 0, "loses" : 0, "money won" : 0, "money spent" : 0, "money profit" : 0}
+        return [5, 2, 1, 0, 0, 0, 0, 0, 0, 0], {"payment" : "chips"}, {"money" : 2500000000000, "rounds" : 0, "wins" : 0, "loses": 0, "money peak" : 0}, {"rounds" : 0, "wins" : 0, "loses" : 0, "money won" : 0, "money spent" : 0, "money profit" : 0}, {"rounds" : 0, "wins" : 0, "loses" : 0, "money won" : 0, "money spent" : 0, "money profit" : 0}, {"rounds" : 0, "wins" : 0, "loses" : 0, "money won" : 0, "money spent" : 0, "money profit" : 0}
     except (ValueError, json.JSONDecodeError) as error:
         print(f"Corrupted save file - using defaults. Error: {error}")
         savefile_value = 3  

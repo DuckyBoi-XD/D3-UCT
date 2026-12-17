@@ -1,11 +1,14 @@
 import pygame, savefile, setting, animation
 from scenes import index
 
+import random
 
 pygame.font.init()
 
-multiplyer = [1.0, 1.2, 1.5, 2.0, 3.0, 5.0, 10.0, 25.0, 75.0, 100.0]
-chance = [19/24, 19/30, 19/40, 19/60, 19/100, 19/200, 19/500, 19/1500, 19/5000]
+multiplyer = (1.0, 1.2, 1.5, 2.0, 3.0, 5.0, 10.0, 25.0, 75.0, 100.0)
+chance = (19/24, 4/5, 3/4, 2/3, 3/5, 1/2, 2/5, 1/3, 3/10)
+duck_game_pos = ((110, 340), (220, 340), (330, 340), (440, 340), (550, 340), 
+                 (660, 340), (770, 340), (880, 340), (1000, 340), (1110, 340))
 
 class uncrossable_game:
     def __init__(self):
@@ -41,7 +44,11 @@ class uncrossable_game:
         pygame.draw.rect(surface, setting.soft_black, (250, 110, 700, 150), 0, 20)
         pygame.draw.rect(surface, setting.dirty_white, (250, 110, 700, 150), 5, 20)
 
+        wallet = index.bet_simplificator(str(savefile.GLOBAL_STATS["money"]))
 
+        text = setting.p1_game_font.render(f"Money: {wallet}", True, setting.dirty_white)
+        text_rect = text.get_rect(midleft=(280, 140))
+        surface.blit(text, text_rect)
 
         text = setting.p2_game_font.render(f"Betting:", True, setting.dirty_white)
         text_rect = text.get_rect(center=(600, 140))
@@ -141,23 +148,30 @@ class uncrossable_game:
 
     def betting_control_trigger(self):
         mousePos_x, mousePos_y = pygame.mouse.get_pos()
-        if 970 < mousePos_x < 1128 and 112 < mousePos_y < 185:
-            if self.bet_control_colours[0] == setting.bright_green: pass
+        if self.game_running:
+            if 970 < mousePos_x < 1128 and 112 < mousePos_y < 185:
+                if self.bet_control_colours[0] == setting.bright_green: pass
+                else:
+                    self.bet_control_colours[0] = setting.bright_green
+                    self.bet_control[0] = True
             else:
-                self.bet_control_colours[0] = setting.bright_green
-                self.bet_control[0] = True
-        else:
-            self.bet_control_colours[0] = setting.green_colour
-            self.bet_control[0] = False
-                
-        if 970 < mousePos_x < 1128 and 185 < mousePos_y < 258:
-            if self.bet_control_colours[1] == setting.highlight_yellow: pass
+                self.bet_control_colours[0] = setting.green_colour
+                self.bet_control[0] = False
+                    
+            if 970 < mousePos_x < 1128 and 185 < mousePos_y < 258:
+                if self.bet_control_colours[1] == setting.highlight_yellow: pass
+                else:
+                    self.bet_control_colours[1] = setting.highlight_yellow
+                    self.bet_control[1] = True
             else:
-                self.bet_control_colours[1] = setting.highlight_yellow
-                self.bet_control[1] = True
+                self.bet_control_colours[1] = setting.gold
+                self.bet_control[1] = False
         else:
-            self.bet_control_colours[1] = setting.gold
-            self.bet_control[1] = False
+            if self.bet_control_colours[0] == setting.red_colour and self.bet_control_colours[1] == setting.red_colour:
+                pass
+            else:
+                self.bet_control_colours[0] = setting.red_colour
+                self.bet_control_colours[1] = setting.red_colour
 
         if not index.betting:
             self.bet_control_colours[2] = setting.red_colour
@@ -202,5 +216,11 @@ class uncrossable_game:
             self.bet_control_colours[5] = setting.gold
             self.bet_control[5] = False
 
+    def game_float_chance(self):
+        roll = random.random()
+        if roll < chance[self.game_stage]:
+            return "win"
+        else:
+            return "lose"
 UG = uncrossable_game()
             
