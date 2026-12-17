@@ -58,6 +58,8 @@ class uncrossable_game:
             index.original_bet_modified = "0"
         else:
             if "." in index.original_bet:
+                if len(index.original_bet) == 1:
+                    index.original_bet = "0."
                 value, decimal_value = index.original_bet.split(".")
                 index.original_bet_modified = f"{float(value):,.0f}" + "." + decimal_value
             else:
