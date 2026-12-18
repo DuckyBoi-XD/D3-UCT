@@ -9,6 +9,14 @@ multiplyer = (1.0, 1.2, 1.5, 2.0, 3.0, 5.0, 10.0, 25.0, 75.0, 100.0)
 chance = (19/24, 4/5, 3/4, 2/3, 3/5, 1/2, 2/5, 1/3, 3/10)
 duck_game_pos = ((110, 340), (220, 340), (330, 340), (440, 340), (550, 340), 
                  (660, 340), (770, 340), (880, 340), (1000, 340), (1110, 340))
+ease_values = (1/10, 2/10, 3/10, 4/10, 5/10, 6/10, 7/10, 8/10, 9/10, 10/10)
+reverse_ease_values = (10/10, 9/10, 8/10, 7/10, 6/10, 5/10, 4/10, 3/10, 2/10, 1/10)
+
+ease_count = 0
+ease_stepping = False
+reversed_ease_stepping = False
+
+
 
 class uncrossable_game:
     def __init__(self):
@@ -21,6 +29,10 @@ class uncrossable_game:
         self.bet_control_colours = [setting.green_colour, setting.gold, setting.gold, setting.gold, setting.gold, setting.gold]
         self.bet_control = [False, False, False, False, False, False]
         self.confimation_colour = setting.dirty_white
+
+        self.movement_values = (duck_game_pos[self.game_stage-1][0]) + 11/3
+
+        self.stepping = False
         
     def page_display(self, surface):
         rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
