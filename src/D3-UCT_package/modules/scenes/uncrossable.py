@@ -168,23 +168,33 @@ class uncrossable_game:
     def betting_control_trigger(self):
         mousePos_x, mousePos_y = pygame.mouse.get_pos()
         if self.game_running:
-            if 970 < mousePos_x < 1128 and 112 < mousePos_y < 185:
-                if self.bet_control_colours[0] == setting.bright_green: pass
+            if self.stepping:
+                if self.bet_control_colours[0] == setting.bright_orange: pass
                 else:
-                    self.bet_control_colours[0] = setting.bright_green
-                    self.bet_control[0] = True
-            else:
-                self.bet_control_colours[0] = setting.green_colour
-                self.bet_control[0] = False
-                    
-            if 970 < mousePos_x < 1128 and 185 < mousePos_y < 258:
-                if self.bet_control_colours[1] == setting.highlight_yellow: pass
+                    self.bet_control_colours[0] = setting.bright_orange
+                    self.bet_control[0] = False
+                if self.bet_control_colours[1] == setting.bright_orange: pass
                 else:
-                    self.bet_control_colours[1] = setting.highlight_yellow
-                    self.bet_control[1] = True
+                    self.bet_control_colours[1] = setting.bright_orange
+                    self.bet_control[1] = False
             else:
-                self.bet_control_colours[1] = setting.gold
-                self.bet_control[1] = False
+                if 970 < mousePos_x < 1128 and 112 < mousePos_y < 185:
+                    if self.bet_control_colours[0] == setting.bright_green: pass
+                    else:
+                        self.bet_control_colours[0] = setting.bright_green
+                        self.bet_control[0] = True
+                else:
+                    self.bet_control_colours[0] = setting.green_colour
+                    self.bet_control[0] = False
+                        
+                if 970 < mousePos_x < 1128 and 185 < mousePos_y < 258:
+                    if self.bet_control_colours[1] == setting.highlight_yellow: pass
+                    else:
+                        self.bet_control_colours[1] = setting.highlight_yellow
+                        self.bet_control[1] = True
+                else:
+                    self.bet_control_colours[1] = setting.gold
+                    self.bet_control[1] = False
         else:
             if self.bet_control_colours[0] == setting.red_colour and self.bet_control_colours[1] == setting.red_colour:
                 pass
