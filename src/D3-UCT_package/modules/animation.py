@@ -13,6 +13,24 @@ class game_animation:
         self.finished = False
         self.loop = True
 
+    def animation_render(self, surface, dt_ms, pos, animation):
+        self.duck_timer += dt_ms
+        while self.duck_timer >= self.duck_frames_ms:
+            self.duck_timer -= self.duck_frames_ms
+
+            if self.duck_index < len(animation) - 1:
+                self.duck_index += 1
+            elif self.loop:
+                self.duck_index = 0
+            else:
+                if animation == self.lose_frames:
+                    self.current_animation = self.falling_frames
+                    self.loop = True
+                break
+
+        rect = animation[self.duck_index].get_rect(center=(pos))
+        surface.blit(animation[self.duck_index], rect)
+
     def uncrossable_animation(self):
         self.float_frames, self.falling_frames, self.lose_frames = [], [], []
 
@@ -41,28 +59,38 @@ class game_animation:
         self.animation_list = [self.float_frames, self.falling_frames, self.lose_frames]
         self.current_animation = self.float_frames
 
+    def uncrossable_step_animation(self):
+        if uncrossable.ease_stepping:
+            uncrossable.UG.movement_values += (11/4.5*uncrossable.ease_values[uncrossable.ease_count])
+            uncrossable.ease_count += 1
+
+        elif uncrossable.UG.movement_values >= (uncrossable.duck_game_pos[uncrossable.UG.game_stage][0]-(121/9)) and not uncrossable.reversed_ease_stepping:
+            uncrossable.reversed_ease_stepping = True
+            uncrossable.ease_count = 0
+
+        elif uncrossable.reversed_ease_stepping:
+            uncrossable.UG.movement_values += (11/4.5*uncrossable.reverse_ease_values[uncrossable.ease_count])
+            uncrossable.ease_count += 1
+
+        else:
+            uncrossable.UG.movement_values += 11/4.5
+            
+        if uncrossable.UG.movement_values >= uncrossable.duck_game_pos[uncrossable.UG.game_stage][0]:
+            uncrossable.stepping = False
+            uncrossable.ease_stepping = True
+            uncrossable.ease_count = 0
+
+        elif uncrossable.ease_count == 10 and uncrossable.ease_stepping:
+            uncrossable.ease_stepping = False
+
+        elif uncrossable.ease_count == 10 and uncrossable.reversed_ease_stepping:
+            uncrossable.reversed_ease_stepping = False
+            uncrossable.ease_count = 0
+
     def crash_animation(self):
         pass
 
     def tower_animation(self):
         pass
-
-    def animation_render(self, surface, dt_ms, pos, animation):
-        self.duck_timer += dt_ms
-        while self.duck_timer >= self.duck_frames_ms:
-            self.duck_timer -= self.duck_frames_ms
-
-            if self.duck_index < len(animation) - 1:
-                self.duck_index += 1
-            elif self.loop:
-                self.duck_index = 0
-            else:
-                if animation == self.lose_frames:
-                    self.current_animation = self.falling_frames
-                    self.loop = True
-                break
-
-        rect = animation[self.duck_index].get_rect(center=(pos))
-        surface.blit(animation[self.duck_index], rect)
 
 GA = game_animation()
