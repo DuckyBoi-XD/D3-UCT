@@ -30,6 +30,8 @@ class uncrossable_game:
         self.outcome_bet = "___"
         self.game_running = False
 
+        self.main_button_text = ""
+
         self.bet_control_colours = [setting.green_colour, setting.gold, setting.gold, setting.gold, setting.gold, setting.gold]
         self.bet_control = [False, False, False, False, False, False]
         self.confimation_colour = setting.dirty_white
@@ -137,7 +139,13 @@ class uncrossable_game:
     def game_controls(self, surface):
         pygame.draw.rect(surface, self.bet_control_colours[0], (970, 112, 158, 74), 0, 0, 10, 10, 0, 0)
         pygame.draw.rect(surface, setting.dirty_white, (970, 112, 158, 74), 2, 0, 10, 10, 0, 0)
-        text = setting.p2_game_font.render("FLOAT", True, setting.dirty_white)
+
+        if lose_conditioning and animation.GA.current_animation == animation.GA.float_frames:
+            text = setting.p2_game_font.render("AGAIN", True, setting.dirty_white)
+        elif not self.game_running:
+            text = setting.p2_game_font.render("BET", True, setting.dirty_white)
+        else:
+            text = setting.p2_game_font.render("FLOAT", True, setting.dirty_white)
         text_rect = text.get_rect(center=(1049, 149))
         surface.blit(text, text_rect)
 
@@ -210,10 +218,17 @@ class uncrossable_game:
                     self.bet_control_colours[1] = setting.gold
                     self.bet_control[1] = False
         else:
-            if self.bet_control_colours[0] == setting.red_colour and self.bet_control_colours[1] == setting.red_colour:
+            if 970 < mousePos_x < 1128 and 112 < mousePos_y < 185:
+                if self.bet_control_colours[0] != setting.bright_green:
+                    self.bet_control[0] = True
+                    self.bet_control_colours[0] = setting.bright_green
+            else:
+                self.bet_control_colours[0] = setting.green_colour
+                self.bet_control[0] = False
+
+            if self.bet_control_colours[1] == setting.red_colour:
                 pass
             else:
-                self.bet_control_colours[0] = setting.red_colour
                 self.bet_control_colours[1] = setting.red_colour
 
         if not index.betting:

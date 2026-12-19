@@ -80,6 +80,7 @@ class pygame_function:
                         if GV.gamemode == "uncrossable":
                             uncrossable.UG.confimation_colour = setting.bright_green
                             uncrossable.UG.game_running = True
+                            index.bet_confirmation = False
 
 
                 elif event.key == K_BACKSPACE:
@@ -129,26 +130,52 @@ class pygame_function:
                             if value:
                                 if i == 0 or i == 1:
                                     if i == 0:
-                                        outcome = uncrossable.UG.game_float_chance()
-                                        if outcome == "win":
-                                            uncrossable.UG.game_stage += 1
-                                            uncrossable.stepping = True
-                                            uncrossable.ease_stepping = True
-                                            uncrossable.reversed_ease_stepping = False
-                                            uncrossable.UG.movement_values = (uncrossable.duck_game_pos[uncrossable.UG.game_stage-1][0])
-                                            uncrossable.ease_count = 0
-
+                                        if index.betting:
+                                            index.betting = False
+                                            index.bet_confirmation = True
+                                            index.simplified_bet = index.bet_simplificator(index.original_bet)
+                    
+                                            uncrossable.UG.confimation_colour = setting.gold
+                                            index.outcome_bet = str(uncrossable.multiplyer[uncrossable.UG.game_stage] * float(index.original_bet))
+                                            if "." in index.outcome_bet:
+                                                reg_value, decimal_value = str(index.outcome_bet).split(".")
+                                                if len(decimal_value) != 2:
+                                                    adding_decimal_point = len(decimal_value) - 2
+                                                    if adding_decimal_point > 0:
+                                                        decimal_value = decimal_value[:2]
+                                                    elif adding_decimal_point < 0:
+                                                        for i in range(abs(adding_decimal_point)):
+                                                            decimal_value += "0"
+                                                    index.outcome_bet = reg_value + "." + decimal_value
+                                            else:
+                                                index.outcome_bet += ".00"
+                                            index.outcome_bet = index.bet_simplificator(index.outcome_bet)
+                                        elif index.bet_confirmation:
+                                            if GV.gamemode == "uncrossable":
+                                                uncrossable.UG.confimation_colour = setting.bright_green
+                                                uncrossable.UG.game_running = True
+                                                index.bet_confirmation = False
                                         else:
-                                            uncrossable.UG.game_stage += 1
-                                            uncrossable.stepping = True
-                                            uncrossable.ease_stepping = True
-                                            uncrossable.reversed_ease_stepping = False
-                                            uncrossable.UG.movement_values = (uncrossable.duck_game_pos[uncrossable.UG.game_stage-1][0])
-                                            uncrossable.ease_count = 0
+                                            outcome = uncrossable.UG.game_float_chance()
+                                            if outcome == "win":
+                                                uncrossable.UG.game_stage += 1
+                                                uncrossable.stepping = True
+                                                uncrossable.ease_stepping = True
+                                                uncrossable.reversed_ease_stepping = False
+                                                uncrossable.UG.movement_values = (uncrossable.duck_game_pos[uncrossable.UG.game_stage-1][0])
+                                                uncrossable.ease_count = 0
 
-                                            uncrossable.fall_stepping = True
-                                            uncrossable.UG.fall_values = (uncrossable.duck_game_pos[uncrossable.UG.game_stage][1])
-                                            uncrossable.lose_conditioning = True
+                                            else:
+                                                uncrossable.UG.game_stage += 1
+                                                uncrossable.stepping = True
+                                                uncrossable.ease_stepping = True
+                                                uncrossable.reversed_ease_stepping = False
+                                                uncrossable.UG.movement_values = (uncrossable.duck_game_pos[uncrossable.UG.game_stage-1][0])
+                                                uncrossable.ease_count = 0
+
+                                                uncrossable.fall_stepping = True
+                                                uncrossable.UG.fall_values = (uncrossable.duck_game_pos[uncrossable.UG.game_stage][1])
+                                                uncrossable.lose_conditioning = True
                                     elif i == 1:
                                         pass
                                 elif i == 2 or i == 3 or i == 4 or i == 5:
