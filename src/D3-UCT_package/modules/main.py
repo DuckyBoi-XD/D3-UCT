@@ -132,14 +132,23 @@ class pygame_function:
                                         outcome = uncrossable.UG.game_float_chance()
                                         if outcome == "win":
                                             uncrossable.UG.game_stage += 1
-                                            uncrossable.UG.stepping = True
+                                            uncrossable.stepping = True
                                             uncrossable.ease_stepping = True
                                             uncrossable.reversed_ease_stepping = False
                                             uncrossable.UG.movement_values = (uncrossable.duck_game_pos[uncrossable.UG.game_stage-1][0])
                                             uncrossable.ease_count = 0
+
                                         else:
-                                            uncrossable.UG.game_running = False
-                                            animation.GA.current_animation =  animation.GA.falling_frames
+                                            uncrossable.UG.game_stage += 1
+                                            uncrossable.stepping = True
+                                            uncrossable.ease_stepping = True
+                                            uncrossable.reversed_ease_stepping = False
+                                            uncrossable.UG.movement_values = (uncrossable.duck_game_pos[uncrossable.UG.game_stage-1][0])
+                                            uncrossable.ease_count = 0
+
+                                            uncrossable.fall_stepping = True
+                                            uncrossable.UG.fall_values = (uncrossable.duck_game_pos[uncrossable.UG.game_stage][1])
+                                            uncrossable.lose_conditioning = True
                                     elif i == 1:
                                         pass
                                 elif i == 2 or i == 3 or i == 4 or i == 5:
@@ -179,7 +188,7 @@ class pygame_function:
 
         elif GV.gamemode == "uncrossable":
             uncrossable.UG.page_display(GV.display)
-            if uncrossable.UG.stepping:
+            if uncrossable.stepping:
 
                 animation.GA.animation_render(GV.display, self.dt, (uncrossable.UG.movement_values, 340), animation.GA.current_animation)
 
@@ -199,16 +208,43 @@ class pygame_function:
                     uncrossable.UG.movement_values += 11/4.5
                     
                 if uncrossable.UG.movement_values >= uncrossable.duck_game_pos[uncrossable.UG.game_stage][0]:
-                    uncrossable.UG.stepping = False
+                    uncrossable.stepping = False
+                    uncrossable.ease_stepping = True
+                    uncrossable.ease_count = 0
 
-                if uncrossable.ease_count == 10 and uncrossable.ease_stepping:
+                elif uncrossable.ease_count == 10 and uncrossable.ease_stepping:
                     uncrossable.ease_stepping = False
 
                 elif uncrossable.ease_count == 10 and uncrossable.reversed_ease_stepping:
                     uncrossable.reversed_ease_stepping = False
+                    uncrossable.ease_count = 0
 
+            elif uncrossable.fall_stepping:
+                if animation.GA.current_animation != animation.GA.falling_frames:
+                    animation.GA.current_animation = animation.GA.falling_frames
+
+                animation.GA.animation_render(GV.display, self.dt, (uncrossable.duck_game_pos[uncrossable.UG.game_stage][0], uncrossable.UG.fall_values), animation.GA.current_animation)
+
+                if uncrossable.ease_stepping:
+                    print(uncrossable.UG.fall_values)
+                    uncrossable.UG.fall_values += (11/6*uncrossable.ease_values[uncrossable.ease_count])
+                    uncrossable.ease_count += 1
+
+                else:
+                    uncrossable.UG.fall_values += 11/6
+
+                if uncrossable.UG.fall_values >= 550:
+                    uncrossable.fall_stepping = False
+
+                if uncrossable.ease_count == 10 and uncrossable.ease_stepping:
+                    uncrossable.ease_stepping = False
+
+            elif uncrossable.lose_conditioning:
+                animation.GA.animation_render(GV.display, self.dt, (uncrossable.duck_game_pos[uncrossable.UG.game_stage][0], uncrossable.UG.fall_values), animation.GA.current_animation)
+                
             else:
                 animation.GA.animation_render(GV.display, self.dt, uncrossable.duck_game_pos[uncrossable.UG.game_stage], animation.GA.current_animation)
+
             uncrossable.UG.page_display_ocean(GV.display)
             uncrossable.UG.page_border(GV.display)
             uncrossable.UG.betting_control_trigger()

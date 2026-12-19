@@ -15,6 +15,10 @@ reverse_ease_values = (10/10, 9/10, 8/10, 7/10, 6/10, 5/10, 4/10, 3/10, 2/10, 1/
 ease_count = 0
 ease_stepping = False
 reversed_ease_stepping = False
+stepping = False
+
+fall_stepping = False
+lose_conditioning = False
 
 
 
@@ -31,8 +35,7 @@ class uncrossable_game:
         self.confimation_colour = setting.dirty_white
 
         self.movement_values = (duck_game_pos[self.game_stage-1][0]) + 11/3
-
-        self.stepping = False
+        self.fall_values = (duck_game_pos[self.game_stage][1])
         
     def page_display(self, surface):
         rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
@@ -168,7 +171,7 @@ class uncrossable_game:
     def betting_control_trigger(self):
         mousePos_x, mousePos_y = pygame.mouse.get_pos()
         if self.game_running:
-            if self.stepping:
+            if stepping:
                 if self.bet_control_colours[0] == setting.bright_orange: pass
                 else:
                     self.bet_control_colours[0] = setting.bright_orange
@@ -177,6 +180,17 @@ class uncrossable_game:
                 else:
                     self.bet_control_colours[1] = setting.bright_orange
                     self.bet_control[1] = False
+
+            elif fall_stepping or lose_conditioning:
+                if self.bet_control_colours[0] == setting.red_colour: pass
+                else:
+                    self.bet_control_colours[0] = setting.red_colour
+                    self.bet_control[0] = False
+                if self.bet_control_colours[1] == setting.red_colour: pass
+                else:
+                    self.bet_control_colours[1] = setting.red_colour
+                    self.bet_control[1] = False
+
             else:
                 if 970 < mousePos_x < 1128 and 112 < mousePos_y < 185:
                     if self.bet_control_colours[0] == setting.bright_green: pass
