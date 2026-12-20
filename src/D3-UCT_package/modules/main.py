@@ -58,11 +58,16 @@ class pygame_function:
                     if index.betting:
                         index.betting = False
                         index.bet_confirmation = True
+                        print("test", index.original_bet)
                         index.simplified_bet = index.bet_simplificator(index.original_bet)
 
                         if GV.gamemode == "uncrossable":
                             uncrossable.UG.confimation_colour = setting.gold
-                            index.outcome_bet = str(uncrossable.multiplyer[uncrossable.UG.game_stage] * float(index.original_bet))
+                            if index.original_bet == "":
+                                index.original_bet == "0"
+                                index.outcome_bet == "0"
+                            else:
+                                index.outcome_bet = str(uncrossable.multiplyer[uncrossable.UG.game_stage] * float(index.original_bet))
                             if "." in index.outcome_bet:
                                 reg_value, decimal_value = str(index.outcome_bet).split(".")
                                 if len(decimal_value) != 2:
@@ -135,7 +140,10 @@ class pygame_function:
                                             index.simplified_bet = index.bet_simplificator(index.original_bet)
                     
                                             uncrossable.UG.confimation_colour = setting.gold
-                                            index.outcome_bet = str(uncrossable.multiplyer[uncrossable.UG.game_stage] * float(index.original_bet))
+                                            if index.original_bet == "":
+                                                index.outcome_bet == "0"
+                                            else:
+                                                index.outcome_bet = str(uncrossable.multiplyer[uncrossable.UG.game_stage] * float(index.original_bet))
                                             if "." in index.outcome_bet:
                                                 reg_value, decimal_value = str(index.outcome_bet).split(".")
                                                 if len(decimal_value) != 2:
@@ -150,10 +158,21 @@ class pygame_function:
                                                 index.outcome_bet += ".00"
                                             index.outcome_bet = index.bet_simplificator(index.outcome_bet)
                                         elif index.bet_confirmation:
-                                            if GV.gamemode == "uncrossable":
-                                                uncrossable.UG.confimation_colour = setting.bright_green
-                                                uncrossable.UG.game_running = True
-                                                index.bet_confirmation = False
+                                            uncrossable.UG.confimation_colour = setting.bright_green
+                                            uncrossable.UG.game_running = True
+                                            index.bet_confirmation = False
+                                        elif uncrossable.lose_conditioning:
+                                            uncrossable.UG.game_stage = 0
+
+                                            index.original_bet = ""
+                                            index.original_bet_modified = 0.0
+                                            index.simplified_bet = "___"
+                                            index.betting = True
+                                            index.bet_confirmation = False
+                                            index.outcome_bet = "___"
+
+                                            uncrossable.ease_count = 0
+                                            uncrossable.fall_stepping = False
                                         else:
                                             outcome = uncrossable.UG.game_float_chance()
                                             if outcome == "win":

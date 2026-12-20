@@ -90,6 +90,8 @@ class uncrossable_game:
         text_rect = text.get_rect(center=(600, 180))
         surface.blit(text, text_rect)
 
+        if index.simplified_bet == None:
+            index.simplified_bet = "0.00"
         text = setting.p1_game_font.render(f"{index.simplified_bet}", True, setting.dirty_white)
         text_rect = text.get_rect(midright=(600, 205))
         surface.blit(text, text_rect)
@@ -101,6 +103,9 @@ class uncrossable_game:
         text = setting.p1_game_font.render(f"{self.game_multipler}", True, setting.dirty_white)
         text_rect = text.get_rect(midleft=(618, 205))
         surface.blit(text, text_rect)
+
+        if index.outcome_bet == "___":
+            index.outcome_bet = "0.00"
 
         text = setting.p1_game_font.render(f"{index.outcome_bet}", True, setting.bright_green)
         text_rect = text.get_rect(center=(600, 230))
