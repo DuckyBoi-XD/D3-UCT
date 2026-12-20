@@ -58,7 +58,6 @@ class pygame_function:
                     if index.betting:
                         index.betting = False
                         index.bet_confirmation = True
-                        print("test", index.original_bet)
                         index.simplified_bet = index.bet_simplificator(index.original_bet)
 
                         if GV.gamemode == "uncrossable":
@@ -182,6 +181,7 @@ class pygame_function:
                                                 uncrossable.reversed_ease_stepping = False
                                                 uncrossable.UG.movement_values = (uncrossable.duck_game_pos[uncrossable.UG.game_stage-1][0])
                                                 uncrossable.ease_count = 0
+
 
                                             else:
                                                 uncrossable.UG.game_stage += 1

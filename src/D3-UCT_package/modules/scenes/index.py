@@ -28,7 +28,7 @@ print("trigger")
 def bet_simplificator(ob):
         if "." not in ob:
             ob += ".00"
-        value, _ = ob.split(".")
+        value, decimal = ob.split(".")
         if len(value) > 3:
             if (len(value)-1) % 3 == 0: #3n+1
                 simple_value = value[:3]
@@ -51,7 +51,10 @@ def bet_simplificator(ob):
                 return edit_value + "." + decimal_value + number_acronym[len(value) // 3]
         else:
             if len(value) == 3 or len(value) == 2 or len(value) == 1:
-                return ob
+                if len(decimal) < 2:
+                    return f"{float(ob):.2f}"
+                else:
+                    return ob
         '''
         simplified_value = ob.replace(".", "")
         if len(simplified_value) >= 6:

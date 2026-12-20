@@ -1,5 +1,5 @@
 import pygame
-from scenes import uncrossable
+from scenes import uncrossable, index
 from PIL import Image
 from pathlib import Path
 
@@ -79,6 +79,10 @@ class game_animation:
             uncrossable.stepping = False
             uncrossable.ease_stepping = True
             uncrossable.ease_count = 0
+
+            if not uncrossable.lose_conditioning:
+                index.outcome_bet = str(uncrossable.multiplyer[uncrossable.UG.game_stage] * float(index.original_bet))
+                index.outcome_bet = index.bet_simplificator(index.outcome_bet)
 
         elif uncrossable.ease_count == 10 and uncrossable.ease_stepping:
             uncrossable.ease_stepping = False
