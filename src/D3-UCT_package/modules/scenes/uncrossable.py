@@ -7,6 +7,7 @@ pygame.font.init()
 
 multiplyer = (1.0, 1.2, 1.5, 2.0, 3.0, 5.0, 10.0, 25.0, 75.0, 100.0)
 chance = (19/24, 4/5, 3/4, 2/3, 3/5, 1/2, 2/5, 1/3, 3/10)
+chance = (3/4, 19/25, 7/10, 5/8, 4/7, 9/20, 3/8, 3/10, 1/4)
 duck_game_pos = ((110, 340), (220, 340), (330, 340), (440, 340), (550, 340), 
                  (660, 340), (770, 340), (880, 340), (1000, 340), (1110, 340))
 ease_values = (1/10, 2/10, 3/10, 4/10, 5/10, 6/10, 7/10, 8/10, 9/10, 10/10)
@@ -145,8 +146,10 @@ class uncrossable_game:
         pygame.draw.rect(surface, self.bet_control_colours[0], (970, 112, 158, 74), 0, 0, 10, 10, 0, 0)
         pygame.draw.rect(surface, setting.dirty_white, (970, 112, 158, 74), 2, 0, 10, 10, 0, 0)
 
-        if lose_conditioning and animation.GA.current_animation == animation.GA.falling_frames:
+        if lose_conditioning and animation.GA.current_animation == animation.GA.falling_frames and not fall_stepping :
             text = setting.p2_game_font.render("AGAIN", True, setting.dirty_white)
+        elif index.bet_confirmation:
+            text = setting.p2_game_font.render("CONFIRM", True, setting.dirty_white)
         elif not self.game_running:
             text = setting.p2_game_font.render("BET", True, setting.dirty_white)
         else:

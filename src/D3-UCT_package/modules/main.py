@@ -173,8 +173,10 @@ class pygame_function:
                                             uncrossable.ease_count = 0
                                             uncrossable.fall_stepping = False
                                             uncrossable.lose_conditioning = False
+                                            uncrossable.UG.game_running = False
 
                                             animation.GA.current_animation = animation.GA.float_frames
+                                            animation.GA.duck_index = 0
                                         else:
                                             outcome = uncrossable.UG.game_float_chance()
                                             if outcome == "win":
