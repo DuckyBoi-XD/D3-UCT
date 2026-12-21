@@ -23,7 +23,6 @@ simplified_bet = "___"
 betting = True
 bet_confirmation = False
 outcome_bet = "___"
-print("trigger")
 
 def bet_simplificator(ob):
         if "." not in ob:

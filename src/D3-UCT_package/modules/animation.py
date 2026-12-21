@@ -81,8 +81,11 @@ class game_animation:
             uncrossable.ease_count = 0
 
             if not uncrossable.lose_conditioning:
-                index.outcome_bet = str(uncrossable.multiplyer[uncrossable.UG.game_stage] * float(index.original_bet))
-                index.outcome_bet = index.bet_simplificator(index.outcome_bet)
+                if index.original_bet == "" or index.original_bet == "___":
+                    index.outcome_bet = "0.00"
+                else:
+                    index.outcome_bet = str(uncrossable.multiplyer[uncrossable.UG.game_stage] * float(index.original_bet))
+                    index.outcome_bet = index.bet_simplificator(index.outcome_bet)
 
         elif uncrossable.ease_count == 10 and uncrossable.ease_stepping:
             uncrossable.ease_stepping = False

@@ -145,7 +145,7 @@ class uncrossable_game:
         pygame.draw.rect(surface, self.bet_control_colours[0], (970, 112, 158, 74), 0, 0, 10, 10, 0, 0)
         pygame.draw.rect(surface, setting.dirty_white, (970, 112, 158, 74), 2, 0, 10, 10, 0, 0)
 
-        if lose_conditioning and animation.GA.current_animation == animation.GA.float_frames:
+        if lose_conditioning and animation.GA.current_animation == animation.GA.falling_frames:
             text = setting.p2_game_font.render("AGAIN", True, setting.dirty_white)
         elif not self.game_running:
             text = setting.p2_game_font.render("BET", True, setting.dirty_white)
