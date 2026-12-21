@@ -85,6 +85,43 @@ class pygame_function:
                             uncrossable.UG.confimation_colour = setting.bright_green
                             uncrossable.UG.game_running = True
                             index.bet_confirmation = False
+                    elif uncrossable.lose_conditioning and not uncrossable.fall_stepping and not uncrossable.stepping:
+                        uncrossable.UG.game_stage = 0
+
+                        index.original_bet = ""
+                        index.original_bet_modified = 0.0
+                        index.simplified_bet = "___"
+                        index.betting = True
+                        index.bet_confirmation = False
+                        index.outcome_bet = "___"
+
+                        uncrossable.ease_count = 0
+                        uncrossable.fall_stepping = False
+                        uncrossable.lose_conditioning = False
+                        uncrossable.UG.game_running = False
+
+                        animation.GA.current_animation = animation.GA.float_frames
+                        animation.GA.duck_index = 0
+                    elif uncrossable.UG.game_running and not uncrossable.stepping and not uncrossable.lose_conditioning:
+                        outcome = uncrossable.UG.game_float_chance()
+                        if outcome == "win":
+                            uncrossable.UG.game_stage += 1
+                            uncrossable.stepping = True
+                            uncrossable.ease_stepping = True
+                            uncrossable.reversed_ease_stepping = False
+                            uncrossable.UG.movement_values = (uncrossable.duck_game_pos[uncrossable.UG.game_stage-1][0])
+                            uncrossable.ease_count = 0
+                        else:
+                            uncrossable.UG.game_stage += 1
+                            uncrossable.stepping = True
+                            uncrossable.ease_stepping = True
+                            uncrossable.reversed_ease_stepping = False
+                            uncrossable.UG.movement_values = (uncrossable.duck_game_pos[uncrossable.UG.game_stage-1][0])
+                            uncrossable.ease_count = 0
+
+                            uncrossable.fall_stepping = True
+                            uncrossable.UG.fall_values = (uncrossable.duck_game_pos[uncrossable.UG.game_stage][1])
+                            uncrossable.lose_conditioning = True
 
 
                 elif event.key == K_BACKSPACE:
