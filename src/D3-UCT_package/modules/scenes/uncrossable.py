@@ -331,5 +331,238 @@ class uncrossable_game:
             return "win"
         else:
             return "lose"
+
+    def button_action_logic(self):
+        global ease_stepping, fall_stepping, ease_count, reversed_ease_stepping, lose_conditioning, stepping
+        for i, value in enumerate(self.bet_control):
+            if value:
+                if i == 0 or i == 1:
+                    if i == 0:
+                        if index.betting:
+                            index.betting = False
+                            index.bet_confirmation = True
+                            index.simplified_bet = index.bet_simplificator(index.original_bet)
+
+                            self.confimation_colour = setting.gold
+                            if index.original_bet == "":
+                                index.outcome_bet == "0"
+                            else:
+                                index.outcome_bet = str(multiplyer[self.game_stage] * float(index.original_bet))
+                            if "." in index.outcome_bet:
+                                reg_value, decimal_value = str(index.outcome_bet).split(".")
+                                if len(decimal_value) != 2:
+                                    adding_decimal_point = len(decimal_value) - 2
+                                    if adding_decimal_point > 0:
+                                        decimal_value = decimal_value[:2]
+                                    elif adding_decimal_point < 0:
+                                        for i in range(abs(adding_decimal_point)):
+                                            decimal_value += "0"
+                                    index.outcome_bet = reg_value + "." + decimal_value
+                            else:
+                                index.outcome_bet += ".00"
+                            index.outcome_bet = index.bet_simplificator(index.outcome_bet)
+                        elif index.bet_confirmation:
+                            self.confimation_colour = setting.bright_green
+                            self.game_running = True
+                            index.bet_confirmation = False
+                        elif lose_conditioning:
+                            self.game_stage = 0
+
+                            index.original_bet = ""
+                            index.original_bet_modified = 0.0
+                            index.simplified_bet = "___"
+                            index.betting = True
+                            index.bet_confirmation = False
+                            index.outcome_bet = "___"
+
+                            ease_count = 0
+                            fall_stepping = False
+                            lose_conditioning = False
+                            self.game_running = False
+
+                            animation.GA.current_animation = animation.GA.float_frames
+                            animation.GA.duck_index = 0
+                        elif self.game_running and not stepping and not lose_conditioning:
+                            outcome = self.game_float_chance()
+                            if outcome == "win":
+                                self.game_stage += 1
+                                stepping = True
+                                ease_stepping = True
+                                reversed_ease_stepping = False
+                                self.movement_values = (duck_game_pos[self.game_stage-1][0])
+                                ease_count = 0
+
+
+                            else:
+                                self.game_stage += 1
+                                stepping = True
+                                ease_stepping = True
+                                reversed_ease_stepping = False
+                                self.movement_values = (duck_game_pos[self.game_stage-1][0])
+                                ease_count = 0
+
+                                fall_stepping = True
+                                self.fall_values = (duck_game_pos[self.game_stage][1])
+                                lose_conditioning = True
+                    elif i == 1:
+                        pass
+                elif (i == 2 or i == 3 or i == 4 or i == 5) and index.betting:
+                    if i == 2:
+                        index.original_bet = str(savefile.GLOBAL_STATS["money"])
+                    elif i == 3:
+                        index.original_bet = str(savefile.GLOBAL_STATS["money"]/4)
+                    elif i == 4:
+                        index.original_bet = str(savefile.GLOBAL_STATS["money"]/10)
+                    elif i == 5:
+                        index.original_bet = str(savefile.GLOBAL_STATS["money"]/50)
+                    index.betting = False
+                    index.bet_confirmation = True
+                    index.simplified_bet = index.bet_simplificator(index.original_bet)
+                    self.confimation_colour = setting.gold
+                    index.outcome_bet = str(multiplyer[self.game_stage] * float(index.original_bet))
+                    if "." in index.outcome_bet:
+                        reg_value, decimal_value = str(index.outcome_bet).split(".")
+                        if len(decimal_value) != 2:
+                            adding_decimal_point = len(decimal_value) - 2
+                            if adding_decimal_point > 0:
+                                decimal_value = decimal_value[:2]
+                            elif adding_decimal_point < 0:
+                                for i in range(abs(adding_decimal_point)):
+                                    decimal_value += "0"
+                            index.outcome_bet = reg_value + "." + decimal_value
+                    else:
+                        index.outcome_bet += ".00"
+                    index.outcome_bet = index.bet_simplificator(index.outcome_bet)
+
+    def bet_first_pass(self):
+        index.betting = False
+        index.bet_confirmation = True
+        index.simplified_bet = index.bet_simplificator(index.original_bet)
+        self.confimation_colour = setting.gold
+        if index.original_bet == "":
+            index.original_bet == "0"
+            index.outcome_bet == "0"
+        else:
+            index.outcome_bet = str(multiplyer[self.game_stage] * float(index.original_bet))
+        if "." in index.outcome_bet:
+            reg_value, decimal_value = str(index.outcome_bet).split(".")
+            if len(decimal_value) != 2:
+                adding_decimal_point = len(decimal_value) - 2
+                if adding_decimal_point > 0:
+                    decimal_value = decimal_value[:2]
+                elif adding_decimal_point < 0:
+                    for i in range(abs(adding_decimal_point)):
+                        decimal_value += "0"
+                index.outcome_bet = reg_value + "." + decimal_value
+        else:
+            index.outcome_bet += ".00"
+        index.outcome_bet = index.bet_simplificator(index.outcome_bet)
+
+    def game_reset_var_assignment(self):
+        global ease_count, fall_stepping, lose_conditioning
+        self.game_stage = 0
+        
+        index.original_bet = ""
+        index.original_bet_modified = 0.0
+        index.simplified_bet = "___"
+        index.betting = True
+        index.bet_confirmation = False
+        index.outcome_bet = "___"
+
+        ease_count = 0
+        fall_stepping = False
+        lose_conditioning = False
+        self.game_running = False
+
+        animation.GA.current_animation = animation.GA.float_frames
+        animation.GA.duck_index = 0
+
+    def game_float_action(self):
+        global ease_stepping, fall_stepping, ease_count, reversed_ease_stepping, lose_conditioning, stepping
+        outcome = self.game_float_chance()
+        if outcome == "win":
+            self.game_stage += 1
+            stepping = True
+            ease_stepping = True
+            reversed_ease_stepping = False
+            self.movement_values = (duck_game_pos[self.game_stage-1][0])
+            ease_count = 0
+        else:
+            self.game_stage += 1
+            stepping = True
+            ease_stepping = True
+            reversed_ease_stepping = False
+            self.movement_values = (duck_game_pos[self.game_stage-1][0])
+            ease_count = 0
+
+            fall_stepping = True
+            self.fall_values = (duck_game_pos[self.game_stage][1])
+            lose_conditioning = True
+
+    def enter_key_code(self):
+        if index.betting:
+            self.bet_first_pass()
+
+        elif index.bet_confirmation:
+            self.confimation_colour = setting.bright_green
+            self.game_running = True
+            index.bet_confirmation = False
+
+        elif lose_conditioning and not fall_stepping and not stepping:
+            self.game_reset_var_assignment()
+
+        elif self.game_running and not stepping and not lose_conditioning:
+            self.game_float_action()
+
+    def backspace_code(self):
+        if index.betting:
+            index.original_bet = index.original_bet[:-1]
+
+        elif index.bet_confirmation:
+            index.bet_confirmation = False
+            index.betting = True
+            index.simplified_bet = "___"
+            index.outcome_bet = "___"
+            self.confimation_colour = setting.white
+            self.game_running = False
+
+    def game_display(self, surface, dt):
+        global ease_stepping, fall_stepping, ease_count, reversed_ease_stepping, lose_conditioning, stepping
+
+        self.page_display(surface)
+        if stepping:
+            animation.GA.animation_render(surface, dt, (self.movement_values, 340), animation.GA.current_animation)
+            animation.GA.uncrossable_step_animation()
+
+        elif fall_stepping:
+            if animation.GA.current_animation != animation.GA.falling_frames:
+                animation.GA.current_animation = animation.GA.falling_frames
+
+            animation.GA.animation_render(surface, dt, (duck_game_pos[self.game_stage][0], self.fall_values), animation.GA.current_animation)
+
+            if ease_stepping:
+                self.fall_values += (11/6*ease_values[ease_count])
+                ease_count += 1
+
+            else:
+                self.fall_values += 11/6
+
+            if self.fall_values >= 550:
+                fall_stepping = False
+
+            if ease_count == 10 and ease_stepping:
+                ease_stepping = False
+
+        elif lose_conditioning:
+            animation.GA.animation_render(surface, dt, (duck_game_pos[self.game_stage][0], self.fall_values), animation.GA.current_animation)
+            
+        else:
+            animation.GA.animation_render(surface, dt, duck_game_pos[self.game_stage], animation.GA.current_animation)
+
+        self.page_display_ocean(surface)
+        self.page_border(surface)
+        self.betting_control_trigger()
+        self.game_controls(surface)
+
 UG = uncrossable_game()
             
