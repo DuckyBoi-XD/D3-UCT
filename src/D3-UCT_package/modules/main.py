@@ -172,6 +172,9 @@ class pygame_function:
 
                                             uncrossable.ease_count = 0
                                             uncrossable.fall_stepping = False
+                                            uncrossable.lose_conditioning = False
+
+                                            animation.GA.current_animation = animation.GA.float_frames
                                         else:
                                             outcome = uncrossable.UG.game_float_chance()
                                             if outcome == "win":
