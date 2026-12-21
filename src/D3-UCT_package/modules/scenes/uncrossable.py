@@ -150,7 +150,7 @@ class uncrossable_game:
             text = setting.p2_game_font.render("AGAIN", True, setting.dirty_white)
         elif index.bet_confirmation:
             text = setting.p2_game_font.render("CONFIRM", True, setting.dirty_white)
-        elif not self.game_running:
+        elif not self.game_running and index.betting:
             text = setting.p2_game_font.render("BET", True, setting.dirty_white)
         else:
             text = setting.p2_game_font.render("FLOAT", True, setting.dirty_white)
@@ -256,7 +256,26 @@ class uncrossable_game:
                 self.bet_control_colours[1] = setting.red_colour
 
         if not index.betting:
-            self.bet_control_colours[2] = setting.red_colour
+            if self.bet_control_colours[2] == setting.red_colour: pass
+            else:
+                self.bet_control_colours[2] = setting.red_colour
+                self.bet_control[2] = False
+
+            if self.bet_control_colours[3] == setting.red_colour: pass
+            else:
+                self.bet_control_colours[3] = setting.red_colour
+                self.bet_control[3] = False
+
+            if self.bet_control_colours[4] == setting.red_colour: pass
+            else:
+                self.bet_control_colours[4] = setting.red_colour
+                self.bet_control[4] = False
+
+            if self.bet_control_colours[5] == setting.red_colour: pass
+            else:
+                self.bet_control_colours[5] = setting.red_colour
+                self.bet_control[5] = False
+            
             self.bet_control_colours[3] = setting.red_colour
             self.bet_control_colours[4] = setting.red_colour
             self.bet_control_colours[5] = setting.red_colour

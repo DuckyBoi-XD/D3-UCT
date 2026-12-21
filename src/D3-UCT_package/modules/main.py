@@ -133,6 +133,7 @@ class pygame_function:
                         index.simplified_bet = "___"
                         index.outcome_bet = "___"
                         uncrossable.UG.confimation_colour = setting.white
+                        uncrossable.UG.game_running = False
 
             elif event.type == pygame.TEXTINPUT and index.betting:
                 for ch in event.text:
@@ -214,7 +215,7 @@ class pygame_function:
 
                                             animation.GA.current_animation = animation.GA.float_frames
                                             animation.GA.duck_index = 0
-                                        else:
+                                        elif uncrossable.UG.game_running and not uncrossable.stepping and not uncrossable.lose_conditioning:
                                             outcome = uncrossable.UG.game_float_chance()
                                             if outcome == "win":
                                                 uncrossable.UG.game_stage += 1
@@ -238,7 +239,7 @@ class pygame_function:
                                                 uncrossable.lose_conditioning = True
                                     elif i == 1:
                                         pass
-                                elif i == 2 or i == 3 or i == 4 or i == 5:
+                                elif (i == 2 or i == 3 or i == 4 or i == 5) and index.betting:
                                     if i == 2:
                                         index.original_bet = str(savefile.GLOBAL_STATS["money"])
                                     elif i == 3:
