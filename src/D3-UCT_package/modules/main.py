@@ -83,6 +83,8 @@ class pygame_function:
                             else:
                                 break
 
+                        uncrossable.UG.bet_overflow_checker()
+
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 if event.button == 1:
                     for i, value in enumerate(index.game_button_values):

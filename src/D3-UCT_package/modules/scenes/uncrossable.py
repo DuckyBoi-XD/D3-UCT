@@ -39,6 +39,8 @@ class uncrossable_game:
 
         self.movement_values = (duck_game_pos[self.game_stage-1][0]) + 11/3
         self.fall_values = (duck_game_pos[self.game_stage][1])
+
+        self.bet_indicating_colour = setting.dirty_white
         
     def page_display(self, surface):
         rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
@@ -89,7 +91,7 @@ class uncrossable_game:
                 index.original_bet_modified = f"{float(value):,.0f}" + "." + decimal_value
             else:
                 index.original_bet_modified = f"{float(index.original_bet):,.0f}"
-        text = setting.p1_game_font.render(index.original_bet_modified, True, setting.dirty_white)
+        text = setting.p1_game_font.render(index.original_bet_modified, True, self.bet_indicating_colour)
         text_rect = text.get_rect(center=(600, 180))
         surface.blit(text, text_rect)
 
@@ -99,7 +101,7 @@ class uncrossable_game:
         if index.simplified_bet == "___":
             text = setting.p1_game_font.render(f"{index.simplified_bet}", True, setting.dirty_white)
         else:
-            text = setting.p1_game_font.render(f"{float(index.simplified_bet):.2f}", True, setting.dirty_white)
+            text = setting.p1_game_font.render(f"{index.simplified_bet}", True, setting.dirty_white)
         text_rect = text.get_rect(midright=(600, 205))
         surface.blit(text, text_rect)
 
@@ -114,7 +116,7 @@ class uncrossable_game:
         if index.outcome_bet == "___":
             index.outcome_bet = "0.00"
 
-        if index.outcome_bet == "___":
+        if index.outcome_bet == "___" or index.outcome_bet[-1].isalpha():
             text = setting.p1_game_font.render(f"{index.outcome_bet}", True, setting.bright_green)
         else:
             text = setting.p1_game_font.render(f"{float(index.outcome_bet):.2f}", True, setting.bright_green)
@@ -249,6 +251,10 @@ class uncrossable_game:
                         self.bet_control_colours[1] = setting.gold
                         self.bet_control[1] = False
         else:
+            if index.bet_overflow:
+                if self.bet_control_colours[0] == setting.red_colour: pass
+                else:
+                    self.bet_control_colours[0] = setting.red_colour
             if 970 < mousePos_x < 1128 and 112 < mousePos_y < 185:
                 if self.bet_control_colours[0] != setting.bright_green:
                     self.bet_control[0] = True
@@ -341,6 +347,31 @@ class uncrossable_game:
         else:
             return "lose"
 
+    def bet_first_pass(self):
+        if not index.bet_overflow:
+            index.betting = False
+            index.bet_confirmation = True
+            index.simplified_bet = index.bet_simplificator(index.original_bet)
+            self.confimation_colour = setting.gold
+            if index.original_bet == "":
+                index.original_bet == "0"
+                index.outcome_bet == "0"
+            else:
+                index.outcome_bet = str(multiplyer[self.game_stage] * float(index.original_bet))
+            if "." in index.outcome_bet:
+                reg_value, decimal_value = str(index.outcome_bet).split(".")
+                if len(decimal_value) != 2:
+                    adding_decimal_point = len(decimal_value) - 2
+                    if adding_decimal_point > 0:
+                        decimal_value = decimal_value[:2]
+                    elif adding_decimal_point < 0:
+                        for i in range(abs(adding_decimal_point)):
+                            decimal_value += "0"
+                    index.outcome_bet = reg_value + "." + decimal_value
+            else:
+                index.outcome_bet += ".00"
+            index.outcome_bet = index.bet_simplificator(index.outcome_bet)
+
     def button_action_logic(self):
         global ease_stepping, fall_stepping, ease_count, reversed_ease_stepping, lose_conditioning, stepping
         for i, value in enumerate(self.bet_control):
@@ -348,29 +379,8 @@ class uncrossable_game:
                 if i == 0 or i == 1:
                     if i == 0:
                         if index.betting:
-                            index.betting = False
-                            index.bet_confirmation = True
-                            index.simplified_bet = index.bet_simplificator(index.original_bet)
-
-                            self.confimation_colour = setting.gold
-                            if index.original_bet == "":
-                                index.outcome_bet == "0"
-                            else:
-                                index.outcome_bet = str(multiplyer[self.game_stage] * float(index.original_bet))
-                            if "." in index.outcome_bet:
-                                reg_value, decimal_value = str(index.outcome_bet).split(".")
-                                if len(decimal_value) != 2:
-                                    adding_decimal_point = len(decimal_value) - 2
-                                    if adding_decimal_point > 0:
-                                        decimal_value = decimal_value[:2]
-                                    elif adding_decimal_point < 0:
-                                        for i in range(abs(adding_decimal_point)):
-                                            decimal_value += "0"
-                                    index.outcome_bet = reg_value + "." + decimal_value
-                            else:
-                                index.outcome_bet += ".00"
-                            index.outcome_bet = index.bet_simplificator(index.outcome_bet)
-                        elif index.bet_confirmation:
+                            self.bet_first_pass()
+                        elif index.bet_confirmation and not index.bet_overflow:
                             self.confimation_colour = setting.bright_green
                             self.game_running = True
                             index.bet_confirmation = False
@@ -443,30 +453,6 @@ class uncrossable_game:
                         index.outcome_bet += ".00"
                     index.outcome_bet = index.bet_simplificator(index.outcome_bet)
 
-    def bet_first_pass(self):
-        index.betting = False
-        index.bet_confirmation = True
-        index.simplified_bet = index.bet_simplificator(index.original_bet)
-        self.confimation_colour = setting.gold
-        if index.original_bet == "":
-            index.original_bet == "0"
-            index.outcome_bet == "0"
-        else:
-            index.outcome_bet = str(multiplyer[self.game_stage] * float(index.original_bet))
-        if "." in index.outcome_bet:
-            reg_value, decimal_value = str(index.outcome_bet).split(".")
-            if len(decimal_value) != 2:
-                adding_decimal_point = len(decimal_value) - 2
-                if adding_decimal_point > 0:
-                    decimal_value = decimal_value[:2]
-                elif adding_decimal_point < 0:
-                    for i in range(abs(adding_decimal_point)):
-                        decimal_value += "0"
-                index.outcome_bet = reg_value + "." + decimal_value
-        else:
-            index.outcome_bet += ".00"
-        index.outcome_bet = index.bet_simplificator(index.outcome_bet)
-
     def game_reset_var_assignment(self):
         global ease_count, fall_stepping, lose_conditioning
         self.game_stage = 0
@@ -512,7 +498,7 @@ class uncrossable_game:
         if index.betting:
             self.bet_first_pass()
 
-        elif index.bet_confirmation:
+        elif index.bet_confirmation and not index.bet_overflow:
             self.confimation_colour = setting.bright_green
             self.game_running = True
             index.bet_confirmation = False
@@ -526,6 +512,7 @@ class uncrossable_game:
     def backspace_code(self):
         if index.betting:
             index.original_bet = index.original_bet[:-1]
+            self.bet_overflow_checker()
 
         elif index.bet_confirmation:
             index.bet_confirmation = False
@@ -572,6 +559,23 @@ class uncrossable_game:
         self.page_border(surface)
         self.betting_control_trigger()
         self.game_controls(surface)
+
+    def bet_overflow_checker(self):
+        if index.original_bet[-1] == ".":
+            temp_compare_value = index.original_bet + "0"
+        else:
+            temp_compare_value = index.original_bet
+        compare_value = float(temp_compare_value)
+        if compare_value <= savefile.GLOBAL_STATS["money"]:
+            if self.bet_indicating_colour == setting.dirty_white: pass
+            else:
+                index.bet_overflow = False
+                self.bet_indicating_colour = setting.dirty_white
+        else:
+            if self.bet_indicating_colour == setting.bright_red: pass
+            else:
+                index.bet_overflow = True
+                self.bet_indicating_colour = setting.bright_red
 
 UG = uncrossable_game()
             
