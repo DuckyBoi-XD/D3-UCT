@@ -384,6 +384,8 @@ class uncrossable_game:
                             self.confimation_colour = setting.bright_green
                             self.game_running = True
                             index.bet_confirmation = False
+
+                            savefile.GLOBAL_STATS["money"] -= float(index.original_bet)
                         elif lose_conditioning:
                             self.game_stage = 0
 
@@ -502,6 +504,8 @@ class uncrossable_game:
             self.confimation_colour = setting.bright_green
             self.game_running = True
             index.bet_confirmation = False
+
+            savefile.GLOBAL_STATS["money"] -= float(index.original_bet)
 
         elif lose_conditioning and not fall_stepping and not stepping:
             self.game_reset_var_assignment()
