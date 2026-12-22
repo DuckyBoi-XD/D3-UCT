@@ -75,13 +75,11 @@ class pygame_function:
                             index.original_bet += "0"
                         index.original_bet += ch
                         for i in index.original_bet:
-                            if i == "0" and len(index.original_bet) != 1:
-                                if (len(index.original_bet) == 2 or len(index.original_bet) == 3) and "." in index.original_bet:
-                                    pass
-                                elif len(index.original_bet) == 4 and index.original_bet[-2:] == "00":
-                                    index.original_bet = "0.0"
-                                else:
+                            if i == "0":
+                                if len(index.original_bet) >= 2 and "." not in index.original_bet:
                                     index.original_bet = index.original_bet[1:]
+                                elif "." in index.original_bet:
+                                    pass
                             else:
                                 break
 

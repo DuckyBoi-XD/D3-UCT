@@ -84,6 +84,8 @@ class uncrossable_game:
                 if len(index.original_bet) == 1:
                     index.original_bet = "0."
                 value, decimal_value = index.original_bet.split(".")
+                if value == "":
+                    value = "0"
                 index.original_bet_modified = f"{float(value):,.0f}" + "." + decimal_value
             else:
                 index.original_bet_modified = f"{float(index.original_bet):,.0f}"
@@ -93,7 +95,11 @@ class uncrossable_game:
 
         if index.simplified_bet == None:
             index.simplified_bet = "0.00"
-        text = setting.p1_game_font.render(f"{index.simplified_bet}", True, setting.dirty_white)
+
+        if index.simplified_bet == "___":
+            text = setting.p1_game_font.render(f"{index.simplified_bet}", True, setting.dirty_white)
+        else:
+            text = setting.p1_game_font.render(f"{float(index.simplified_bet):.2f}", True, setting.dirty_white)
         text_rect = text.get_rect(midright=(600, 205))
         surface.blit(text, text_rect)
 
@@ -108,7 +114,10 @@ class uncrossable_game:
         if index.outcome_bet == "___":
             index.outcome_bet = "0.00"
 
-        text = setting.p1_game_font.render(f"{index.outcome_bet}", True, setting.bright_green)
+        if index.outcome_bet == "___":
+            text = setting.p1_game_font.render(f"{index.outcome_bet}", True, setting.bright_green)
+        else:
+            text = setting.p1_game_font.render(f"{float(index.outcome_bet):.2f}", True, setting.bright_green)
         text_rect = text.get_rect(center=(600, 230))
         surface.blit(text, text_rect)
         
