@@ -412,6 +412,7 @@ class uncrossable_game:
                         if self.game_running and not stepping and not lose_conditioning and not cashout_conditioning:
                             savefile.GLOBAL_STATS["money"] += float(index.original_bet) * multiplyer[self.game_stage]
                             cashout_conditioning = True
+                            savefile.save_game()
                             
                 elif (i == 2 or i == 3 or i == 4 or i == 5) and index.betting:
                     if i == 2:
@@ -475,6 +476,7 @@ class uncrossable_game:
             if index.original_bet == "":
                 index.original_bet = "0"
             savefile.GLOBAL_STATS["money"] -= float(index.original_bet)
+            savefile.save_game()
 
         elif (lose_conditioning and not fall_stepping and not stepping) or cashout_conditioning:
             self.game_reset_var_assignment()
