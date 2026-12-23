@@ -534,6 +534,10 @@ class uncrossable_game:
         self.game_controls(surface)
 
     def bet_overflow_checker(self):
+        if len(index.original_bet) >= 1:
+            pass
+        else:
+            index.original_bet = "0"
         if index.original_bet[-1] == ".":
             temp_compare_value = index.original_bet + "0"
         else:
