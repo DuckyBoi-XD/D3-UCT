@@ -399,7 +399,7 @@ class uncrossable_game:
         animation.GA.current_animation = animation.GA.float_frames
         animation.GA.duck_index = 0
 
-        self.bet_control = [False, False, False, False, False, False]
+        self.confimation_colour = setting.dirty_white
 
     def button_action_logic(self):
         global ease_stepping, fall_stepping, ease_count, reversed_ease_stepping, lose_conditioning, stepping, cashout_conditioning
