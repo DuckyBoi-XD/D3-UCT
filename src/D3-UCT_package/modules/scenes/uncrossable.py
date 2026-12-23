@@ -229,6 +229,11 @@ class uncrossable_game:
                     else:
                         self.bet_control_colours[0] = setting.green_colour
                         self.bet_control[0] = False
+
+                if self.bet_control_colours[1] == setting.red_colour: pass
+                else:
+                    self.bet_control_colours[1] = setting.red_colour
+                    self.bet_control[1] = False
             else:
                 if 970 < mousePos_x < 1128 and 112 < mousePos_y < 185:
                     if self.bet_control_colours[0] == setting.bright_green: pass
@@ -256,6 +261,7 @@ class uncrossable_game:
                 if self.bet_control_colours[0] == setting.red_colour: pass
                 else:
                     self.bet_control_colours[0] = setting.red_colour
+                    self.bet_control[0] = False
             if 970 < mousePos_x < 1128 and 112 < mousePos_y < 185:
                 if self.bet_control_colours[0] != setting.bright_green:
                     self.bet_control[0] = True
@@ -266,10 +272,10 @@ class uncrossable_game:
                     self.bet_control_colours[0] = setting.green_colour
                     self.bet_control[0] = False
 
-            if self.bet_control_colours[1] == setting.red_colour:
-                pass
+            if self.bet_control_colours[1] == setting.red_colour: pass
             else:
                 self.bet_control_colours[1] = setting.red_colour
+                self.bet_control[1] = False
 
         if not index.betting:
             if self.bet_control_colours[2] == setting.red_colour: pass
@@ -393,47 +399,17 @@ class uncrossable_game:
         animation.GA.current_animation = animation.GA.float_frames
         animation.GA.duck_index = 0
 
+        self.bet_control = [False, False, False, False, False, False]
+
     def button_action_logic(self):
         global ease_stepping, fall_stepping, ease_count, reversed_ease_stepping, lose_conditioning, stepping, cashout_conditioning
         for i, value in enumerate(self.bet_control):
             if value:
                 if i == 0 or i == 1:
                     if i == 0:
-                        if index.betting:
-                            self.bet_first_pass()
-                        elif index.bet_confirmation and not index.bet_overflow:
-                            self.confimation_colour = setting.bright_green
-                            self.game_running = True
-                            index.bet_confirmation = False
-
-                            savefile.GLOBAL_STATS["money"] -= float(index.original_bet)
-                        elif lose_conditioning and not fall_stepping and not stepping:
-                            self.game_reset_var_assignment()
-
-                        elif self.game_running and not stepping and not lose_conditioning:
-                            outcome = self.game_float_chance()
-                            if outcome == "win":
-                                self.game_stage += 1
-                                stepping = True
-                                ease_stepping = True
-                                reversed_ease_stepping = False
-                                self.movement_values = (duck_game_pos[self.game_stage-1][0])
-                                ease_count = 0
-
-
-                            else:
-                                self.game_stage += 1
-                                stepping = True
-                                ease_stepping = True
-                                reversed_ease_stepping = False
-                                self.movement_values = (duck_game_pos[self.game_stage-1][0])
-                                ease_count = 0
-
-                                fall_stepping = True
-                                self.fall_values = (duck_game_pos[self.game_stage][1])
-                                lose_conditioning = True
+                        self.action_button_key_code()
                     elif i == 1:
-                        if self.game_running and not stepping and not lose_conditioning:
+                        if self.game_running and not stepping and not lose_conditioning and not cashout_conditioning:
                             savefile.GLOBAL_STATS["money"] += float(index.original_bet) * multiplyer[self.game_stage]
                             cashout_conditioning = True
                             
@@ -458,7 +434,7 @@ class uncrossable_game:
                             if adding_decimal_point > 0:
                                 decimal_value = decimal_value[:2]
                             elif adding_decimal_point < 0:
-                                for i in range(abs(adding_decimal_point)):
+                                for _ in range(abs(adding_decimal_point)):
                                     decimal_value += "0"
                             index.outcome_bet = reg_value + "." + decimal_value
                     else:
@@ -487,7 +463,7 @@ class uncrossable_game:
             self.fall_values = (duck_game_pos[self.game_stage][1])
             lose_conditioning = True
 
-    def enter_key_code(self):
+    def action_button_key_code(self):
         if index.betting:
             self.bet_first_pass()
 
@@ -496,12 +472,14 @@ class uncrossable_game:
             self.game_running = True
             index.bet_confirmation = False
 
+            if index.original_bet == "":
+                index.original_bet = "0"
             savefile.GLOBAL_STATS["money"] -= float(index.original_bet)
 
-        elif lose_conditioning and not fall_stepping and not stepping:
+        elif (lose_conditioning and not fall_stepping and not stepping) or cashout_conditioning:
             self.game_reset_var_assignment()
 
-        elif self.game_running and not stepping and not lose_conditioning:
+        elif self.game_running and not stepping and not lose_conditioning and not cashout_conditioning:
             self.game_float_action()
 
     def backspace_code(self):
