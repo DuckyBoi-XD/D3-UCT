@@ -406,7 +406,6 @@ class uncrossable_game:
         animation.GA.duck_index = 0
 
         self.confimation_colour = setting.dirty_white
-        self.small_screen_outline_count = 0
 
     def button_action_logic(self):
         global ease_stepping, fall_stepping, ease_count, reversed_ease_stepping, lose_conditioning, stepping, cashout_conditioning
@@ -583,16 +582,22 @@ class uncrossable_game:
             for i in range(3):
                 colour_step_value = (self.small_screen_outline_colour[i] - colour_compare[i])/5
                 self.colour_steps.append(colour_step_value)
+            if len(self.colour_steps) == 4:
+                self.colour_steps = self.colour_steps[:3]
 
         elif self.small_screen_outline_count == 15:
             self.colour_steps = []
             for i in range(3):
                 colour_step_value = (self.small_screen_outline_colour[i] - 255)/45
                 self.colour_steps.append(colour_step_value)
+            if len(self.colour_steps) == 4:
+                self.colour_steps = self.colour_steps[:3]
 
-        if self.small_screen_outline_count <= 5 or 15 < self.small_screen_outline_count <= 60:
+        if self.small_screen_outline_count < 5 or 15 < self.small_screen_outline_count <= 60:
             for index, _ in enumerate(self.small_screen_outline_colour):
                 self.small_screen_outline_colour[index] -= self.colour_steps[index]
+                if self.small_screen_outline_colour[index] > 255:
+                    self.small_screen_outline_colour[index] = 255
         
         self.small_screen_outline_count += 1
         
