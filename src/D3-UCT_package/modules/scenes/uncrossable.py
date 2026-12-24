@@ -421,13 +421,13 @@ class uncrossable_game:
                             
                 elif (i == 2 or i == 3 or i == 4 or i == 5) and index.betting:
                     if i == 2:
-                        index.original_bet = str(savefile.GLOBAL_STATS["money"])
+                        index.original_bet = str(f"{savefile.GLOBAL_STATS['money']:.2f}")
                     elif i == 3:
-                        index.original_bet = str(savefile.GLOBAL_STATS["money"]/4)
+                        index.original_bet = str(f"{(savefile.GLOBAL_STATS['money']/4):.2f}")
                     elif i == 4:
-                        index.original_bet = str(savefile.GLOBAL_STATS["money"]/10)
+                        index.original_bet = str(f"{(savefile.GLOBAL_STATS['money']/10):.2f}")
                     elif i == 5:
-                        index.original_bet = str(savefile.GLOBAL_STATS["money"]/50)
+                        index.original_bet = str(f"{(savefile.GLOBAL_STATS['money']/50):.2f}")
                     index.betting = False
                     index.bet_confirmation = True
                     index.simplified_bet = index.bet_simplificator(index.original_bet)
