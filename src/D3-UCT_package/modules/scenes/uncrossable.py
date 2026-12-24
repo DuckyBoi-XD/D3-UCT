@@ -42,6 +42,10 @@ class uncrossable_game:
         self.fall_values = (duck_game_pos[self.game_stage][1])
 
         self.bet_indicating_colour = setting.dirty_white
+
+        self.small_screen_outline_colour = [255, 255, 255]
+        self.small_screen_outline_count = 0
+        self.colour_steps = []
         
     def page_display(self, surface):
         rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
@@ -64,7 +68,7 @@ class uncrossable_game:
         pygame.draw.rect(surface, setting.abyss, (1040, 360, 110, 300), 0, 0, 0, 0, 0, 25)
 
         pygame.draw.rect(surface, setting.soft_black, (250, 110, 700, 150), 0, 20)
-        pygame.draw.rect(surface, setting.dirty_white, (250, 110, 700, 150), 5, 20)
+        pygame.draw.rect(surface, self.small_screen_outline_colour, (250, 110, 700, 150), 5, 20)
 
         wallet = index.bet_simplificator(str(savefile.GLOBAL_STATS["money"]))
 
@@ -400,6 +404,7 @@ class uncrossable_game:
         animation.GA.duck_index = 0
 
         self.confimation_colour = setting.dirty_white
+        self.small_screen_outline_count = 0
 
     def button_action_logic(self):
         global ease_stepping, fall_stepping, ease_count, reversed_ease_stepping, lose_conditioning, stepping, cashout_conditioning
@@ -530,10 +535,15 @@ class uncrossable_game:
         else:
             animation.GA.animation_render(surface, dt, duck_game_pos[self.game_stage], animation.GA.current_animation)
 
+        if cashout_conditioning:
+            self.small_screen_outline_change(setting.bright_green)
+        elif lose_conditioning and fall_stepping and not stepping:
+            self.small_screen_outline_change(setting.bright_red)
         self.page_display_ocean(surface)
         self.page_border(surface)
         self.betting_control_trigger()
         self.game_controls(surface)
+
 
     def bet_overflow_checker(self):
         if len(index.original_bet) >= 1:
@@ -555,6 +565,29 @@ class uncrossable_game:
             else:
                 index.bet_overflow = True
                 self.bet_indicating_colour = setting.bright_red
+    def small_screen_outline_change(self, colour):
+        if self.small_screen_outline_count != 60:
+            if self.small_screen_outline_count == 0:
+                colour_compare = colour
+                self.colour_steps = []
+                for i in range(3):
+                    colour_step_value = (self.small_screen_outline_colour[i] - colour_compare[i])/5
+                    self.colour_steps.append(colour_step_value)
+
+            elif self.small_screen_outline_count == 15:
+                self.colour_steps = []
+                for i in range(3):
+                    colour_step_value = (self.small_screen_outline_colour[i] - 255)/45
+                    self.colour_steps.append(colour_step_value)
+
+            if self.small_screen_outline_count <= 5 or 15 < self.small_screen_outline_count <= 60:
+                for index, _ in enumerate(self.small_screen_outline_colour):
+                    self.small_screen_outline_colour[index] -= self.colour_steps[index]
+            
+            self.small_screen_outline_count += 1
+        else:
+            return
+
 
 UG = uncrossable_game()
             
