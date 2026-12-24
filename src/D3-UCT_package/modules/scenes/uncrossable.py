@@ -417,7 +417,7 @@ class uncrossable_game:
                         self.action_button_key_code()
                     elif i == 1:
                         if self.game_running and not stepping and not lose_conditioning and not cashout_conditioning:
-                            savefile.GLOBAL_STATS["money"] += float(index.original_bet) * multiplyer[self.game_stage]
+                            savefile.GLOBAL_STATS["money"] += float(math.floor((float(index.original_bet) * multiplyer[self.game_stage])*100)/100)
                             cashout_conditioning = True
                             savefile.save_game()
                             
