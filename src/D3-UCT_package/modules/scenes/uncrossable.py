@@ -547,7 +547,7 @@ class uncrossable_game:
             elif stepping and not lose_conditioning:
                 self.float_pass_tracker = True
             if self.float_pass_tracker and not stepping and not lose_conditioning:
-                self.small_screen_outline_change(setting.yellow_colour)
+                self.small_screen_outline_change(setting.highlight_yellow)
 
         self.page_display_ocean(surface)
         self.page_border(surface)
