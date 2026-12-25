@@ -1,14 +1,139 @@
-import pygame
-import setting
-import savefile
-from pathlib import Path
+import pygame, savefile, setting, animation, math
+from scenes import index
+
+import random
 
 pygame.font.init()
 
-def page_display(surface):
-    rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
-    rect_surface.set_alpha(75)
+class crash_game:
+    def __init__(self):
+        self.small_screen_outline_colour = [255, 255, 255]
+        self.confimation_colour = setting.dirty_white
+        self.bet_indicating_colour = setting.dirty_white
+        self.game_multipler = 1.0
 
-    pygame.draw.rect(rect_surface, (0, 0, 0), (10, 10, 1180, 680))
+        self.lose_conditioning = False
+        self.game_running = False
 
-    surface.blit(rect_surface, (0, 0))
+        self.bet_control_colours = [setting.green_colour, setting.gold, setting.gold, setting.gold, setting.gold, setting.gold]
+        self.bet_control = [False, False, False, False, False, False]
+
+        self.cashout_conditioning = False
+
+    def page_display(self, surface):
+        rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
+        rect_surface.set_alpha(75)
+
+        pygame.draw.rect(rect_surface, (0, 0, 0), (10, 10, 1180, 680))
+        surface.blit(rect_surface, (0, 0))
+
+        pygame.draw.rect(surface, setting.soft_black, (250, 110, 700, 150), 0, 20)
+        pygame.draw.rect(surface, self.small_screen_outline_colour, (250, 110, 700, 150), 5, 20)
+
+        wallet = index.bet_simplificator(str(savefile.GLOBAL_STATS["money"]))
+        
+        text = setting.p1_game_font.render(f"Money: {float(wallet):.2f}", True, setting.dirty_white)
+        text_rect = text.get_rect(midleft=(280, 140))
+        surface.blit(text, text_rect)
+
+        text = setting.p2_game_font.render(f"Betting:", True, setting.dirty_white)
+        text_rect = text.get_rect(center=(600, 140))
+        surface.blit(text, text_rect)
+
+        text = setting.p1_game_font.render(f"Confirmation", True, self.confimation_colour)
+        text_rect = text.get_rect(midright=(920, 140))
+        surface.blit(text, text_rect)
+
+        if index.original_bet == "":
+            index.original_bet_modified = "0"
+        else:
+            if "." in index.original_bet:
+                if len(index.original_bet) == 1:
+                    index.original_bet = "0."
+                value, decimal_value = index.original_bet.split(".")
+                if value == "":
+                    value = "0"
+                index.original_bet_modified = f"{math.floor(float(value)*100)/100:,.0f}" + "." + decimal_value
+            else:
+                index.original_bet_modified = f"{math.floor(float(index.original_bet)*100)/100:,.0f}"
+        text = setting.p1_game_font.render(index.original_bet_modified, True, self.bet_indicating_colour)
+        text_rect = text.get_rect(center=(600, 180))
+        surface.blit(text, text_rect)
+
+        if index.simplified_bet == None:
+            index.simplified_bet = "0.00"
+
+        if index.simplified_bet == "___":
+            text = setting.p1_game_font.render(f"{index.simplified_bet}", True, setting.dirty_white)
+        else:
+            text = setting.p1_game_font.render(f"{index.simplified_bet}", True, setting.dirty_white)
+        text_rect = text.get_rect(midright=(600, 205))
+        surface.blit(text, text_rect)
+
+        text = setting.p1_game_font.render(f" x", True, setting.dirty_white)
+        text_rect = text.get_rect(center=(606, 205))
+        surface.blit(text, text_rect)
+
+        text = setting.p1_game_font.render(f"{math.floor(self.game_multipler*100)/100:.2f}", True, setting.dirty_white)
+        text_rect = text.get_rect(midleft=(618, 205))
+        surface.blit(text, text_rect)
+
+        if index.outcome_bet == "___":
+            index.outcome_bet = "0.00"
+
+        if index.outcome_bet == "___" or index.outcome_bet[-1].isalpha():
+            text = setting.p1_game_font.render(f"{index.outcome_bet}", True, setting.bright_green)
+        else:
+            text = setting.p1_game_font.render(f"{math.floor(float(index.outcome_bet)*100)/100:.2f}", True, setting.bright_green)
+        text_rect = text.get_rect(center=(600, 230))
+        surface.blit(text, text_rect)
+
+    def game_controls(self, surface):
+        pygame.draw.rect(surface, self.bet_control_colours[0], (970, 112, 158, 74), 0, 0, 10, 10, 0, 0)
+        pygame.draw.rect(surface, setting.dirty_white, (970, 112, 158, 74), 2, 0, 10, 10, 0, 0)
+
+        if self.lose_conditioning or self.cashout_conditioning:
+            text = setting.p2_game_font.render("AGAIN", True, setting.dirty_white)
+        elif index.bet_confirmation:
+            text = setting.p2_game_font.render("CONFIRM", True, setting.dirty_white)
+        elif not self.game_running and index.betting:
+            text = setting.p2_game_font.render("BET", True, setting.dirty_white)
+        else:
+            text = setting.p2_game_font.render("LAUNCH", True, setting.dirty_white)
+        text_rect = text.get_rect(center=(1049, 149))
+        surface.blit(text, text_rect)
+
+        pygame.draw.rect(surface, self.bet_control_colours[1], (970, 184, 158, 74), 0, 0, 0, 0, 10, 10)
+        pygame.draw.rect(surface, setting.dirty_white, (970, 184, 158, 74), 2, 0, 0, 0, 10, 10)
+        
+        text = setting.p2_game_font.render("CASHOUT", True, setting.dirty_white)
+        text_rect = text.get_rect(center=(1049, 221))
+        surface.blit(text, text_rect)
+
+        pygame.draw.rect(surface, self.bet_control_colours[2], (70, 112, 79, 74), 0, 0, 10, 0, 0, 0)
+        pygame.draw.rect(surface, self.bet_control_colours[3], (70, 184, 79, 74), 0, 0, 0, 0, 10, 0)
+        pygame.draw.rect(surface, self.bet_control_colours[4], (147, 112, 79, 74), 0, 0, 0, 10, 0, 0)
+        pygame.draw.rect(surface, self.bet_control_colours[5], (147, 184, 79, 74), 0, 0, 0, 0, 0, 10)
+
+        pygame.draw.rect(surface, setting.dirty_white, (70, 112, 79, 74), 2, 0, 10, 0, 0, 0)
+        pygame.draw.rect(surface, setting.dirty_white, (70, 184, 79, 74), 2, 0, 0, 0, 10, 0)
+        pygame.draw.rect(surface, setting.dirty_white, (147, 112, 79, 74), 2, 0, 0, 10, 0, 0)
+        pygame.draw.rect(surface, setting.dirty_white, (147, 184, 79, 74), 2, 0, 0, 0, 0, 10)
+
+        quick_bet_text = ("ALL-IN", "1/4", "1/10", "1/50")
+        quick_bet_text_pos = ((109.5, 149), (109.5, 221), (186.5, 149), (186.5, 221))
+
+        for i, value in enumerate(quick_bet_text):
+            text = setting.p1_game_font.render(value, True, setting.soft_black)
+            text_rect = text.get_rect(center=quick_bet_text_pos[i])
+            surface.blit(text, text_rect)
+
+    def page_border(self, surface):
+        pygame.draw.rect(surface, setting.dirty_white, (45, 85, 1110, 575), 10, 25)
+
+    def game_display(self, surface):
+        self.page_display(surface)
+        self.page_border(surface)
+
+
+CG = crash_game()
