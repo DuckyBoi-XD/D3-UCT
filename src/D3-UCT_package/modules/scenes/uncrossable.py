@@ -74,7 +74,7 @@ class uncrossable_game:
 
         wallet = index.bet_simplificator(str(savefile.GLOBAL_STATS["money"]))
 
-        text = setting.p1_game_font.render(f"Money: {wallet}", True, setting.dirty_white)
+        text = setting.p1_game_font.render(f"Money: {float(wallet):.2f}", True, setting.dirty_white)
         text_rect = text.get_rect(midleft=(280, 140))
         surface.blit(text, text_rect)
 
@@ -389,7 +389,6 @@ class uncrossable_game:
         global ease_count, fall_stepping, lose_conditioning, cashout_conditioning
         self.game_stage = 0
         
-        index.original_bet = ""
         index.original_bet_modified = 0.0
         index.simplified_bet = "___"
         index.betting = True
@@ -406,6 +405,8 @@ class uncrossable_game:
         animation.GA.duck_index = 0
 
         self.confimation_colour = setting.dirty_white
+
+        self.bet_overflow_checker()
 
     def button_action_logic(self):
         global ease_stepping, fall_stepping, ease_count, reversed_ease_stepping, lose_conditioning, stepping, cashout_conditioning
