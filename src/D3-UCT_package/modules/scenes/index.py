@@ -21,7 +21,6 @@ original_bet = ""
 original_bet_modified = 0.0
 simplified_bet = "___"
 betting = False
-bet_confirmation = False
 outcome_bet = "___"
 bet_overflow = False
 

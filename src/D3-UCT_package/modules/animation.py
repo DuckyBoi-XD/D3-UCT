@@ -80,7 +80,7 @@ class game_animation:
             uncrossable.ease_stepping = True
             uncrossable.ease_count = 0
 
-            if not uncrossable.lose_conditioning:
+            if not uncrossable.UG.lose_conditioning:
                 if index.original_bet == "" or index.original_bet == "___":
                     index.outcome_bet = "0.00"
                 else:
