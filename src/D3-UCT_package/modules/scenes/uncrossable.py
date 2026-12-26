@@ -399,12 +399,6 @@ class uncrossable_game:
         self.cashout_conditioning = False
         self.game_running = False
 
-        self.glow_active = False
-        self.float_pass_tracker = False
-        self.small_screen_outline_count = 0
-        self.small_screen_outline_colour = [255, 255, 255]
-        self.colour_steps = []
-
         animation.GA.current_animation = animation.GA.float_frames
         animation.GA.duck_index = 0
 
@@ -422,7 +416,7 @@ class uncrossable_game:
                             savefile.GLOBAL_STATS["money"] += float(math.floor((float(index.original_bet) * multiplyer[self.game_stage])*100)/100)
                             self.cashout_conditioning = True
                             self.float_pass_tracker = False
-                            self.glow_active = False
+                            self.glow_active = True
                             self.small_screen_outline_count = 0
                             savefile.save_game()
                             
@@ -441,11 +435,6 @@ class uncrossable_game:
     def game_float_action(self):
         global ease_stepping, fall_stepping, ease_count, reversed_ease_stepping, stepping
         outcome = self.game_float_chance()
-
-        self.glow_active = False
-        self.small_screen_outline_count = 0
-        self.small_screen_outline_colour = [255, 255, 255]
-        self.colour_steps = []
 
         if outcome == "win":
             self.game_stage += 1
@@ -468,6 +457,7 @@ class uncrossable_game:
             self.lose_conditioning = True
             self.float_pass_tracker = False
             self.small_screen_outline_count = 0
+
 
     def action_button_key_code(self):
         if index.betting:
@@ -591,7 +581,7 @@ class uncrossable_game:
         elif self.small_screen_outline_count == 15:
             self.colour_steps = []
             for i in range(3):
-                colour_step_value = (self.small_screen_outline_colour[i] - 255)/45
+                colour_step_value = (self.small_screen_outline_colour[i] - 255)/44
                 self.colour_steps.append(colour_step_value)
             if len(self.colour_steps) == 4:
                 self.colour_steps = self.colour_steps[:3]
