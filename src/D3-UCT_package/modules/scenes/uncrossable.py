@@ -165,9 +165,7 @@ class uncrossable_game:
         pygame.draw.rect(surface, self.bet_control_colours[0], (970, 112, 158, 74), 0, 0, 10, 10, 0, 0)
         pygame.draw.rect(surface, setting.dirty_white, (970, 112, 158, 74), 2, 0, 10, 10, 0, 0)
 
-        if (self.lose_conditioning and animation.GA.current_animation == animation.GA.falling_frames and not fall_stepping) or self.cashout_conditioning:
-            text = setting.p2_game_font.render("AGAIN", True, setting.dirty_white)
-        elif not self.game_running and index.betting:
+        if index.betting:
             text = setting.p2_game_font.render("BET", True, setting.dirty_white)
         else:
             text = setting.p2_game_font.render("FLOAT", True, setting.dirty_white)
@@ -361,6 +359,9 @@ class uncrossable_game:
 
     def bet_pass(self):
         if not index.bet_overflow:
+            if self.lose_conditioning or self.cashout_conditioning:
+                self.game_reset_var_assignment()
+
             index.betting = False
             self.game_running = True
             self.revolk_bet_leeway = True
@@ -391,11 +392,6 @@ class uncrossable_game:
     def game_reset_var_assignment(self):
         global ease_count, fall_stepping
         self.game_stage = 0
-        
-        index.original_bet_modified = 0.0
-        index.simplified_bet = "___"
-        index.betting = True
-        index.outcome_bet = "___"
 
         ease_count = 0
         fall_stepping = False
@@ -463,9 +459,6 @@ class uncrossable_game:
         if index.betting:
             self.bet_pass()        
 
-        elif (self.lose_conditioning and not fall_stepping and not stepping) or self.cashout_conditioning:
-            self.game_reset_var_assignment()
-
         elif self.game_running and not stepping and not self.lose_conditioning and not self.cashout_conditioning:
             if self.revolk_bet_leeway:
                 self.revolk_bet_leeway = False
@@ -531,7 +524,12 @@ class uncrossable_game:
                 self.float_pass_tracker = True
             if self.float_pass_tracker and not stepping and not self.lose_conditioning:
                 self.small_screen_outline_change(setting.highlight_yellow)
-
+        
+        if ((self.lose_conditioning and animation.GA.current_animation == animation.GA.falling_frames and not fall_stepping) or self.cashout_conditioning) and not index.betting:
+            index.original_bet_modified = 0.0
+            index.simplified_bet = "___"
+            index.betting = True
+            index.outcome_bet = "___"
         self.page_display_ocean(surface)
         self.page_border(surface)
         self.betting_control_trigger()
@@ -584,8 +582,7 @@ class uncrossable_game:
                     self.small_screen_outline_colour[index] = 255
         
         self.small_screen_outline_count += 1
-        
-
+                
 
 UG = uncrossable_game()
             
