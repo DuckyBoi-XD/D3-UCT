@@ -45,11 +45,12 @@ class uncrossable_game:
         self.colour_steps = []
 
         self.float_pass_tracker = False
+        self.glow_active = False
         self.lose_conditioning = False
         self.cashout_conditioning = False
 
         self.revolk_bet_leeway = False
-        
+        self.step_check_process = False        
     def page_display(self, surface):
         rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
         rect_surface.set_alpha(75)
@@ -368,11 +369,10 @@ class uncrossable_game:
             index.simplified_bet = index.bet_simplificator(index.original_bet)
             
             if index.original_bet == "":
-                index.original_bet == "0"
-                index.outcome_bet == "0"
+                index.original_bet = "0"
+                index.outcome_bet = "0"
             else:
                 index.outcome_bet = str(multiplyer[self.game_stage] * float(index.original_bet))
-
             savefile.GLOBAL_STATS["money"] -= float(index.original_bet)
 
             if "." in index.outcome_bet:
@@ -399,6 +399,12 @@ class uncrossable_game:
         self.cashout_conditioning = False
         self.game_running = False
 
+        self.glow_active = False
+        self.float_pass_tracker = False
+        self.small_screen_outline_count = 0
+        self.small_screen_outline_colour = [255, 255, 255]
+        self.colour_steps = []
+
         animation.GA.current_animation = animation.GA.float_frames
         animation.GA.duck_index = 0
 
@@ -415,6 +421,9 @@ class uncrossable_game:
                         if self.game_running and not stepping and not self.lose_conditioning and not self.cashout_conditioning:
                             savefile.GLOBAL_STATS["money"] += float(math.floor((float(index.original_bet) * multiplyer[self.game_stage])*100)/100)
                             self.cashout_conditioning = True
+                            self.float_pass_tracker = False
+                            self.glow_active = False
+                            self.small_screen_outline_count = 0
                             savefile.save_game()
                             
                 elif (i == 2 or i == 3 or i == 4 or i == 5) and index.betting:
@@ -432,9 +441,11 @@ class uncrossable_game:
     def game_float_action(self):
         global ease_stepping, fall_stepping, ease_count, reversed_ease_stepping, stepping
         outcome = self.game_float_chance()
-        self.small_screen_outline_count = 0
-        self.float_pass_tracker = False
 
+        self.glow_active = False
+        self.small_screen_outline_count = 0
+        self.small_screen_outline_colour = [255, 255, 255]
+        self.colour_steps = []
 
         if outcome == "win":
             self.game_stage += 1
@@ -443,6 +454,7 @@ class uncrossable_game:
             reversed_ease_stepping = False
             self.movement_values = (duck_game_pos[self.game_stage-1][0])
             ease_count = 0
+            self.float_pass_tracker = True
         else:
             self.game_stage += 1
             stepping = True
@@ -454,6 +466,8 @@ class uncrossable_game:
             fall_stepping = True
             self.fall_values = (duck_game_pos[self.game_stage][1])
             self.lose_conditioning = True
+            self.float_pass_tracker = False
+            self.small_screen_outline_count = 0
 
     def action_button_key_code(self):
         if index.betting:
@@ -515,21 +529,28 @@ class uncrossable_game:
         else:
             animation.GA.animation_render(surface, dt, duck_game_pos[self.game_stage], animation.GA.current_animation)
 
+        if self.float_pass_tracker and not stepping and not self.lose_conditioning:
+            self.float_pass_tracker = False
+            self.glow_active = True
+            self.small_screen_outline_count = 0
+
         if self.small_screen_outline_count != 60:
             if self.cashout_conditioning:
                 self.small_screen_outline_change(setting.bright_green)
             elif self.lose_conditioning and fall_stepping and not stepping:
                 self.small_screen_outline_change(setting.bright_red)
-            elif stepping and not self.lose_conditioning:
-                self.float_pass_tracker = True
-            if self.float_pass_tracker and not stepping and not self.lose_conditioning:
+            elif self.glow_active and not self.lose_conditioning:
                 self.small_screen_outline_change(setting.highlight_yellow)
+        else:
+            self.glow_active = False
         
         if ((self.lose_conditioning and animation.GA.current_animation == animation.GA.falling_frames and not fall_stepping) or self.cashout_conditioning) and not index.betting:
             index.original_bet_modified = 0.0
             index.simplified_bet = "___"
             index.betting = True
             index.outcome_bet = "___"
+            self.game_multipler = "1.0"
+            
         self.page_display_ocean(surface)
         self.page_border(surface)
         self.betting_control_trigger()
