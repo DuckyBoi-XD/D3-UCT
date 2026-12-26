@@ -440,6 +440,16 @@ class uncrossable_game:
             self.movement_values = (duck_game_pos[self.game_stage-1][0])
             ease_count = 0
             self.float_pass_tracker = True
+
+            savefile.UNCROSSABLE_STATS["wins"] += 1
+            savefile.UNCROSSABLE_STATS["rounds"] += 1
+            savefile.UNCROSSABLE_STATS["money won"] += float(index.original_bet)
+            savefile.UNCROSSABLE_STATS["money profit"] += float(index.original_bet)
+
+            savefile.GLOBAL_STATS["wins"] += 1
+            if savefile.GLOBAL_STATS["money peak"] < savefile.GLOBAL_STATS["money"]:
+                savefile.GLOBAL_STATS["money peak"] = savefile.GLOBAL_STATS["money"]
+            savefile.GLOBAL_STATS["money peak"] += 1
         else:
             self.game_stage += 1
             stepping = True
@@ -453,6 +463,12 @@ class uncrossable_game:
             self.lose_conditioning = True
             self.float_pass_tracker = False
             self.small_screen_outline_count = 0
+
+            savefile.UNCROSSABLE_STATS["loses"] += 1
+            savefile.UNCROSSABLE_STATS["rounds"] += 1
+            savefile.UNCROSSABLE_STATS["money profit"] -= float(index.original_bet)
+
+            savefile.GLOBAL_STATS["loses"] += 1
 
 
     def action_button_key_code(self):

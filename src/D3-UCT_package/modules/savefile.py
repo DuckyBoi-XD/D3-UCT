@@ -17,9 +17,8 @@ def load_game(): # access save file -JSON
             json_str = crypto.decode_save(encoded_bytes)
             data = json.loads(json_str)
             savefile_value = 1
-            return (data.get("Chips", [5, 2, 1, 0, 0, 0, 0, 0, 0, 0]),
-                    data.get("Settings", {"payment" : "chips"}),
-                    data.get("Global Stats", {"money" : 25, "rounds" : 0, "wins" : 0, "loses": 0, "money peak" : 0}),
+            return (data.get("Settings", {"payment" : "chips"}),
+                    data.get("Global Stats", {"money" : 2500, "rounds" : 0, "wins" : 0, "loses": 0, "money peak" : 2500}),
                     data.get("Uncrossable Stats", {"rounds" : 0, "wins" : 0, "loses" : 0, "money won" : 0, "money spent" : 0, "money profit" : 0}),
                     data.get("Crash Stats", {"rounds" : 0, "wins" : 0, "loses" : 0, "money won" : 0, "money spent" : 0, "money profit" : 0}),
                     data.get("Tower Stats", {"rounds" : 0, "wins" : 0, "loses" : 0, "money won" : 0, "money spent" : 0, "money profit" : 0})
@@ -27,16 +26,14 @@ def load_game(): # access save file -JSON
                     
     except FileNotFoundError:
         savefile_value = 2
-        return [5, 2, 1, 0, 0, 0, 0, 0, 0, 0], {"payment" : "chips"}, {"money" : 2500, "rounds" : 0, "wins" : 0, "loses": 0, "money peak" : 0}, {"rounds" : 0, "wins" : 0, "loses" : 0, "money won" : 0, "money spent" : 0, "money profit" : 0}, {"rounds" : 0, "wins" : 0, "loses" : 0, "money won" : 0, "money spent" : 0, "money profit" : 0}, {"rounds" : 0, "wins" : 0, "loses" : 0, "money won" : 0, "money spent" : 0, "money profit" : 0}
+        return {"payment" : "chips"}, {"money" : 2500, "rounds" : 0, "wins" : 0, "loses": 0, "money peak" : 0}, {"rounds" : 0, "wins" : 0, "loses" : 0, "money won" : 0, "money spent" : 0, "money profit" : 0}, {"rounds" : 0, "wins" : 0, "loses" : 0, "money won" : 0, "money spent" : 0, "money profit" : 0}, {"rounds" : 0, "wins" : 0, "loses" : 0, "money won" : 0, "money spent" : 0, "money profit" : 0}
     except (ValueError, json.JSONDecodeError) as error:
         print(f"Corrupted save file - using defaults. Error: {error}")
         savefile_value = 3  
-        return [5, 2, 1, 0, 0, 0, 0, 0, 0, 0], {"payment" : "chips"}, {"money" : 25, "rounds" : 0, "wins" : 0, "loses": 0, "money peak" : 0}, {"rounds" : 0, "wins" : 0, "loses" : 0, "money won" : 0, "money spent" : 0, "money profit" : 0}, {"rounds" : 0, "wins" : 0, "loses" : 0, "money won" : 0, "money spent" : 0, "money profit" : 0}, {"rounds" : 0, "wins" : 0, "loses" : 0, "money won" : 0, "money spent" : 0, "money profit" : 0}
+        return {"payment" : "chips"}, {"money" : 2500, "rounds" : 0, "wins" : 0, "loses": 0, "money peak" : 0}, {"rounds" : 0, "wins" : 0, "loses" : 0, "money won" : 0, "money spent" : 0, "money profit" : 0}, {"rounds" : 0, "wins" : 0, "loses" : 0, "money won" : 0, "money spent" : 0, "money profit" : 0}, {"rounds" : 0, "wins" : 0, "loses" : 0, "money won" : 0, "money spent" : 0, "money profit" : 0}
 
-def save_game(chips = None, settings = None, global_stats = None, uncrossable_stats = None, crash_stats = None, tower_stats = None):
+def save_game(settings = None, global_stats = None, uncrossable_stats = None, crash_stats = None, tower_stats = None):
     '''saving game data'''
-    if chips is None:
-        chip_info = CHIPS
     if settings is None:
         settings = SETTINGS
     if global_stats is None:
@@ -51,7 +48,6 @@ def save_game(chips = None, settings = None, global_stats = None, uncrossable_st
         
 
     data = {
-        "Chips": chip_info,
         "Settings": settings,
         "Global Stats": global_stats,
         "Uncrossable Stats": uncrossable_stats,
@@ -66,4 +62,4 @@ def save_game(chips = None, settings = None, global_stats = None, uncrossable_st
     with open(save_path, "wb") as f:
         f.write(encoded_bytes)
 
-CHIPS, SETTINGS, GLOBAL_STATS, UNCROSSABLE_STATS, CRASH_STATS, TOWER_STATS = load_game()
+SETTINGS, GLOBAL_STATS, UNCROSSABLE_STATS, CRASH_STATS, TOWER_STATS = load_game()
