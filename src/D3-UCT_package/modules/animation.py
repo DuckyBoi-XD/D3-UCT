@@ -56,8 +56,27 @@ class game_animation:
         self.falling_frames = [pygame.transform.scale(f, (f.get_width() * 2.5, f.get_height() * 2.5)) for f in self.falling_frames]
         self.lose_frames = [pygame.transform.scale(f, (f.get_width() * 2.5, f.get_height() * 2.5)) for f in self.lose_frames]
 
-        self.animation_list = [self.float_frames, self.falling_frames, self.lose_frames]
         self.current_animation = self.float_frames
+
+    def crash_animation(self):
+        self.fly_frames, self.expload_frames = [], []
+
+        with Image.open(Path(__file__).resolve().parent / "assets"/ "animation" / "crash" / "fly.gif") as duck_image:
+            for i in range(getattr(duck_image, "n_frames", 1)):
+                duck_image.seek(i)
+                frame = duck_image.convert("RGBA")
+                self.fly_frames.append(pygame.image.frombytes(frame.tobytes(), frame.size, "RGBA"))
+
+        with Image.open(Path(__file__).resolve().parent / "assets"/ "animation" / "crash" / "expload.gif") as duck_image:
+            for i in range(getattr(duck_image, "n_frames", 1)):
+                duck_image.seek(i)
+                frame = duck_image.convert("RGBA")
+                self.expload_frames.append(pygame.image.frombytes(frame.tobytes(), frame.size, "RGBA"))
+
+        self.fly_frames = [pygame.transform.scale(f, (f.get_width() * 2.5, f.get_height() * 2.5)) for f in self.fly_frames]
+        self.expload_frames = [pygame.transform.scale(f, (f.get_width() * 2.5, f.get_height() * 2.5)) for f in self.expload_frames]
+
+        self.current_animation = self.fly_frames
 
     def uncrossable_step_animation(self):
         if uncrossable.ease_stepping:
