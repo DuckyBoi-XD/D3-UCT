@@ -23,7 +23,6 @@ class crash_game:
     def page_display(self, surface):
         rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
         rect_surface.set_alpha(75)
-
         pygame.draw.rect(rect_surface, (0, 0, 0), (10, 10, 1180, 680))
         surface.blit(rect_surface, (0, 0))
 
@@ -31,17 +30,13 @@ class crash_game:
         pygame.draw.rect(surface, self.small_screen_outline_colour, (250, 110, 700, 150), 5, 20)
 
         wallet = index.bet_simplificator(str(savefile.GLOBAL_STATS["money"]))
-        
+
         text = setting.p1_game_font.render(f"Money: {float(wallet):.2f}", True, setting.dirty_white)
         text_rect = text.get_rect(midleft=(280, 140))
         surface.blit(text, text_rect)
 
         text = setting.p2_game_font.render(f"Betting:", True, setting.dirty_white)
         text_rect = text.get_rect(center=(600, 140))
-        surface.blit(text, text_rect)
-
-        text = setting.p1_game_font.render(f"Confirmation", True, self.confimation_colour)
-        text_rect = text.get_rect(midright=(920, 140))
         surface.blit(text, text_rect)
 
         if index.original_bet == "":
@@ -74,7 +69,7 @@ class crash_game:
         text_rect = text.get_rect(center=(606, 205))
         surface.blit(text, text_rect)
 
-        text = setting.p1_game_font.render(f"{math.floor(self.game_multipler*100)/100:.2f}", True, setting.dirty_white)
+        text = setting.p1_game_font.render(f"{self.game_multipler}", True, setting.dirty_white)
         text_rect = text.get_rect(midleft=(618, 205))
         surface.blit(text, text_rect)
 
@@ -92,20 +87,15 @@ class crash_game:
         pygame.draw.rect(surface, self.bet_control_colours[0], (970, 112, 158, 74), 0, 0, 10, 10, 0, 0)
         pygame.draw.rect(surface, setting.dirty_white, (970, 112, 158, 74), 2, 0, 10, 10, 0, 0)
 
-        if self.lose_conditioning or self.cashout_conditioning:
-            text = setting.p2_game_font.render("AGAIN", True, setting.dirty_white)
-        elif index.bet_confirmation:
-            text = setting.p2_game_font.render("CONFIRM", True, setting.dirty_white)
-        elif not self.game_running and index.betting:
+        if index.betting:
             text = setting.p2_game_font.render("BET", True, setting.dirty_white)
         else:
-            text = setting.p2_game_font.render("LAUNCH", True, setting.dirty_white)
+            text = setting.p2_game_font.render("FLOAT", True, setting.dirty_white)
         text_rect = text.get_rect(center=(1049, 149))
         surface.blit(text, text_rect)
 
         pygame.draw.rect(surface, self.bet_control_colours[1], (970, 184, 158, 74), 0, 0, 0, 0, 10, 10)
         pygame.draw.rect(surface, setting.dirty_white, (970, 184, 158, 74), 2, 0, 0, 0, 10, 10)
-        
         text = setting.p2_game_font.render("CASHOUT", True, setting.dirty_white)
         text_rect = text.get_rect(center=(1049, 221))
         surface.blit(text, text_rect)
