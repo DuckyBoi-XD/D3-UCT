@@ -24,6 +24,8 @@ class crash_game:
         self.bet_control = [False, False, False, False, False, False]
 
         self.trace_list = [[250, 600]]
+        self.plus_trace_list = [[251, 599]]
+        self.minus_trace_list = [[249, 601]]
 
     def page_display(self, surface):
         rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
@@ -133,20 +135,33 @@ class crash_game:
         #x_value, y_value = self.rocket_point
         self.game_multipler = math.exp(0.17661 * self.game_time)
 
-        if self.game_time >= 10:
-            x_value = 950
-            y_value = 600 - ((math.exp(0.17661 * 10) - 1)/ (math.exp(0.176687 * 10) - 1)) * 300
+        x_value = 250 + (self.game_time/12.5) * 650
+        
+        if self.game_time > 12.5:
+            x_value = 900
+            y_value = 300
             for index, i in enumerate(self.trace_list):
-                self.trace_list[index][1] += ((600-i[1])*0.0031)
+                x_multi = 0.0005
+                y_multi = 0.004
+                self.plus_trace_list[index][0] -= ((i[0]-250)*x_multi)
+                self.plus_trace_list[index][1] += ((600-i[1])*y_multi)
+
+                self.trace_list[index][0] -= ((i[0]-250)*x_multi)
+                self.trace_list[index][1] += ((600-i[1])*y_multi)
+
+                self.minus_trace_list[index][0] -= ((i[0]-250)*x_multi)
+                self.minus_trace_list[index][1] += ((600-i[1])*y_multi)
         else:
-            x_value = 250 + (self.game_time/10) * 700
-            y_value = 600 - ((self.game_multipler - 1)/ (math.exp(0.176687 * 10) - 1)) * 300
+            y_value = 600 - ((math.exp(0.5 * self.game_time) - 1)/ (math.exp(0.5 * 12.5) - 1)) * 300
 
         if self.game_frame_time % 15 == 0:
+            self.plus_trace_list.append([x_value+1, y_value-1])
             self.trace_list.append([x_value, y_value])
+            self.minus_trace_list.append([x_value-1, y_value+1])
 
-        print(self.trace_list)
-        pygame.draw.aalines(surface, setting.white, False, self.trace_list, 1)
+        pygame.draw.aalines(surface, setting.white, False, self.plus_trace_list, 5)
+        pygame.draw.aalines(surface, setting.white, False, self.trace_list, 5)
+        pygame.draw.aalines(surface, setting.white, False, self.minus_trace_list, 5)
 
         self.game_frame_time += 1
 

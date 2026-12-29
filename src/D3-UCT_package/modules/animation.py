@@ -114,9 +114,6 @@ class game_animation:
             uncrossable.reversed_ease_stepping = False
             uncrossable.ease_count = 0
 
-    def crash_animation(self):
-        pass
-
     def tower_animation(self):
         pass
 

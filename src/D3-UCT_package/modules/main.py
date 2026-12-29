@@ -47,8 +47,6 @@ class pygame_function:
             elif event.type == pygame.KEYDOWN:
                 if event.key == K_SPACE:
                     print(pygame.mouse.get_pos())
-                    print(math.exp(0.17661 * 10))
-                    print(600-((math.exp(0.17661 * 10) - 1)/ (math.exp(0.176687 * 10) - 1)) * 300)
 
                 elif event.key == K_ESCAPE:
                     GV.gamemode = "index"
