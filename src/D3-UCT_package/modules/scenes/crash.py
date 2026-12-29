@@ -23,6 +23,8 @@ class crash_game:
         self.bet_control_colours = [setting.green_colour, setting.gold, setting.gold, setting.gold, setting.gold, setting.gold]
         self.bet_control = [False, False, False, False, False, False]
 
+        self.rocket_point = ()
+        self.rocket_angle = 90
         self.trace_list = [[250, 600]]
         self.plus_trace_list = [[251, 599]]
         self.minus_trace_list = [[249, 601]]
@@ -132,7 +134,6 @@ class crash_game:
 
     def game_logic(self, surface):
         self.game_time = self.game_frame_time/60
-        #x_value, y_value = self.rocket_point
         self.game_multipler = math.exp(0.17661 * self.game_time)
 
         x_value = 250 + (self.game_time/12.5) * 650
@@ -154,6 +155,11 @@ class crash_game:
         else:
             y_value = 600 - ((math.exp(0.5 * self.game_time) - 1)/ (math.exp(0.5 * 12.5) - 1)) * 300
 
+        self.rocket_point = x_value, y_value
+        dx = self.trace_list[-1][0] - self.trace_list[-2][0]
+        dy = self.trace_list[-2][1] - self.trace_list[-1][1]
+        self.rocket_angle = math.degrees(math.atan2(dx, dy))
+
         if self.game_frame_time % 15 == 0:
             self.plus_trace_list.append([x_value+1, y_value-1])
             self.trace_list.append([x_value, y_value])
@@ -165,9 +171,11 @@ class crash_game:
 
         self.game_frame_time += 1
 
-    def game_display(self, surface):
+    def game_display(self, surface, dt):
         self.page_display(surface)
         self.game_logic(surface)
+
+        animation.GA.animation_render(surface, dt, self.rocket_point)
         self.page_border(surface)
 
 

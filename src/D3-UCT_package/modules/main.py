@@ -105,7 +105,7 @@ class pygame_function:
             index.game_option_buttons(GV.display)
 
         elif GV.gamemode == "crash":
-            crash.CG.game_display(GV.display)
+            crash.CG.game_display(GV.display, self.dt)
             index.game_option_buttons(GV.display)
             
         elif GV.gamemode == "tower":

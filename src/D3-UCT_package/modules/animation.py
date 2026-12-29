@@ -13,23 +13,25 @@ class game_animation:
         self.finished = False
         self.loop = True
 
-    def animation_render(self, surface, dt_ms, pos, animation):
+        self.current_animation = []
+
+    def animation_render(self, surface, dt_ms, pos):
         self.duck_timer += dt_ms
         while self.duck_timer >= self.duck_frames_ms:
             self.duck_timer -= self.duck_frames_ms
 
-            if self.duck_index < len(animation) - 1:
+            if self.duck_index < len(self.current_animation) - 1:
                 self.duck_index += 1
             elif self.loop:
                 self.duck_index = 0
             else:
-                if animation == self.lose_frames:
+                if self.current_animation == self.lose_frames:
                     self.current_animation = self.falling_frames
                     self.loop = True
                 break
 
-        rect = animation[self.duck_index].get_rect(center=(pos))
-        surface.blit(animation[self.duck_index], rect)
+        rect = self.current_animation[self.duck_index].get_rect(center=(pos))
+        surface.blit(self.current_animation[self.duck_index], rect)
 
     def uncrossable_animation(self):
         self.float_frames, self.falling_frames, self.lose_frames = [], [], []
@@ -57,26 +59,6 @@ class game_animation:
         self.lose_frames = [pygame.transform.scale(f, (f.get_width() * 2.5, f.get_height() * 2.5)) for f in self.lose_frames]
 
         self.current_animation = self.float_frames
-
-    def crash_animation(self):
-        self.fly_frames, self.expload_frames = [], []
-
-        with Image.open(Path(__file__).resolve().parent / "assets"/ "animation" / "crash" / "fly.gif") as duck_image:
-            for i in range(getattr(duck_image, "n_frames", 1)):
-                duck_image.seek(i)
-                frame = duck_image.convert("RGBA")
-                self.fly_frames.append(pygame.image.frombytes(frame.tobytes(), frame.size, "RGBA"))
-
-        with Image.open(Path(__file__).resolve().parent / "assets"/ "animation" / "crash" / "expload.gif") as duck_image:
-            for i in range(getattr(duck_image, "n_frames", 1)):
-                duck_image.seek(i)
-                frame = duck_image.convert("RGBA")
-                self.expload_frames.append(pygame.image.frombytes(frame.tobytes(), frame.size, "RGBA"))
-
-        self.fly_frames = [pygame.transform.scale(f, (f.get_width() * 2.5, f.get_height() * 2.5)) for f in self.fly_frames]
-        self.expload_frames = [pygame.transform.scale(f, (f.get_width() * 2.5, f.get_height() * 2.5)) for f in self.expload_frames]
-
-        self.current_animation = self.fly_frames
 
     def uncrossable_step_animation(self):
         if uncrossable.ease_stepping:
@@ -114,6 +96,26 @@ class game_animation:
             uncrossable.reversed_ease_stepping = False
             uncrossable.ease_count = 0
 
+    def crash_animation(self):
+        self.fly_frames, self.expload_frames = [], []
+
+        with Image.open(Path(__file__).resolve().parent / "assets"/ "animation" / "crash" / "fly.gif") as duck_image:
+            for i in range(getattr(duck_image, "n_frames", 1)):
+                duck_image.seek(i)
+                frame = duck_image.convert("RGBA")
+                self.fly_frames.append(pygame.image.frombytes(frame.tobytes(), frame.size, "RGBA"))
+
+        with Image.open(Path(__file__).resolve().parent / "assets"/ "animation" / "crash" / "expload.gif") as duck_image:
+            for i in range(getattr(duck_image, "n_frames", 1)):
+                duck_image.seek(i)
+                frame = duck_image.convert("RGBA")
+                self.expload_frames.append(pygame.image.frombytes(frame.tobytes(), frame.size, "RGBA"))
+
+        self.fly_frames = [pygame.transform.scale(f, (f.get_width() * 2.5, f.get_height() * 2.5)) for f in self.fly_frames]
+        self.expload_frames = [pygame.transform.scale(f, (f.get_width() * 2.5, f.get_height() * 2.5)) for f in self.expload_frames]
+
+        self.current_animation = self.fly_frames
+        
     def tower_animation(self):
         pass
 
