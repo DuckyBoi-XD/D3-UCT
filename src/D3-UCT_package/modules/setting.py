@@ -18,6 +18,7 @@ dirty_white = (240, 232, 218)
 gold = (255, 195, 0)
 
 soft_black = (10, 10, 10)
+space_black = (10, 10, 30)
 
 sea_mist = (166, 220, 239)
 tropical_blue = (120, 200, 232)

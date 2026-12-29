@@ -10,21 +10,28 @@ class crash_game:
         self.small_screen_outline_colour = [255, 255, 255]
         self.confimation_colour = setting.dirty_white
         self.bet_indicating_colour = setting.dirty_white
-        self.game_multipler = 1.0
+
+        self.game_frame_time = 0
+        self.game_time = self.game_frame_time/60
+
+        self.game_multipler = math.floor(math.exp(0.17661 * self.game_time)*100)/100
 
         self.lose_conditioning = False
+        self.cashout_conditioning = False
         self.game_running = False
 
         self.bet_control_colours = [setting.green_colour, setting.gold, setting.gold, setting.gold, setting.gold, setting.gold]
         self.bet_control = [False, False, False, False, False, False]
 
-        self.cashout_conditioning = False
+        self.trace_list = [[250, 600]]
 
     def page_display(self, surface):
         rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
         rect_surface.set_alpha(75)
         pygame.draw.rect(rect_surface, (0, 0, 0), (10, 10, 1180, 680))
         surface.blit(rect_surface, (0, 0))
+
+        pygame.draw.rect(surface, setting.space_black, (45, 85, 1110, 575))
 
         pygame.draw.rect(surface, setting.soft_black, (250, 110, 700, 150), 0, 20)
         pygame.draw.rect(surface, self.small_screen_outline_colour, (250, 110, 700, 150), 5, 20)
@@ -69,7 +76,7 @@ class crash_game:
         text_rect = text.get_rect(center=(606, 205))
         surface.blit(text, text_rect)
 
-        text = setting.p1_game_font.render(f"{self.game_multipler}", True, setting.dirty_white)
+        text = setting.p1_game_font.render(f"{self.game_multipler:.2f}", True, setting.dirty_white)
         text_rect = text.get_rect(midleft=(618, 205))
         surface.blit(text, text_rect)
 
@@ -121,8 +128,31 @@ class crash_game:
     def page_border(self, surface):
         pygame.draw.rect(surface, setting.dirty_white, (45, 85, 1110, 575), 10, 25)
 
+    def game_logic(self, surface):
+        self.game_time = self.game_frame_time/60
+        #x_value, y_value = self.rocket_point
+        self.game_multipler = math.exp(0.17661 * self.game_time)
+
+        if self.game_time >= 10:
+            x_value = 950
+            y_value = 600 - ((math.exp(0.17661 * 10) - 1)/ (math.exp(0.176687 * 10) - 1)) * 300
+            for index, i in enumerate(self.trace_list):
+                self.trace_list[index][1] += ((600-i[1])*0.0031)
+        else:
+            x_value = 250 + (self.game_time/10) * 700
+            y_value = 600 - ((self.game_multipler - 1)/ (math.exp(0.176687 * 10) - 1)) * 300
+
+        if self.game_frame_time % 15 == 0:
+            self.trace_list.append([x_value, y_value])
+
+        print(self.trace_list)
+        pygame.draw.aalines(surface, setting.white, False, self.trace_list, 1)
+
+        self.game_frame_time += 1
+
     def game_display(self, surface):
         self.page_display(surface)
+        self.game_logic(surface)
         self.page_border(surface)
 
 
