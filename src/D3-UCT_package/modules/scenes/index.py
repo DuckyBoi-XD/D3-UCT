@@ -23,6 +23,10 @@ simplified_bet = "___"
 betting = False
 outcome_bet = "___"
 bet_overflow = False
+revolk_bet_leeway = False
+game_running = False
+
+bet_indicating_colour = setting.dirty_white
 
 def bet_simplificator(ob):
         if "." not in ob:
@@ -80,6 +84,38 @@ def bet_simplificator(ob):
             decimal_value = "00"
 
         '''
+
+def bet_overflow_checker():
+    global original_bet, bet_overflow, bet_indicating_colour
+    if len(original_bet) >= 1:
+        pass
+    else:
+        original_bet = "0"
+    if original_bet[-1] == ".":
+        temp_compare_value = original_bet + "0"
+    else:
+        temp_compare_value = original_bet
+    compare_value = float(temp_compare_value)
+    if compare_value <= savefile.GLOBAL_STATS["money"]:
+        if bet_indicating_colour == setting.dirty_white: pass
+        else:
+            bet_overflow = False
+            bet_indicating_colour = setting.dirty_white
+    else:
+        if bet_indicating_colour == setting.bright_red: pass
+        else:
+            bet_overflow = True
+            bet_indicating_colour = setting.bright_red
+
+def revolk_bet():
+    global betting, simplified_bet, revolk_bet_leeway, outcome_bet, game_running
+    betting = True
+    revolk_bet_leeway = False
+    simplified_bet = "___"
+    outcome_bet = "___"
+    game_running = False
+
+    savefile.GLOBAL_STATS["money"] += float(original_bet)
 
 def game_option_buttons_hover():
     global game_button_colour1, game_button_colour2, game_button_colour3, game_button_colours

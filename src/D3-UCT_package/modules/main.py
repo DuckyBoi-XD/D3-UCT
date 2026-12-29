@@ -57,8 +57,15 @@ class pygame_function:
                         uncrossable.UG.action_button_key_code()
 
                 elif event.key == K_BACKSPACE:
-                    if GV.gamemode == "uncrossable":
-                        uncrossable.UG.backspace_code()
+                    if index.betting:
+                        index.original_bet = index.original_bet[:-1]
+                        if GV.gamemode == "uncrossable":
+                            index.bet_overflow_checker()
+                        elif GV.gamemode == "crash":
+                            index.bet_overflow_checker()
+                    if index.revolk_bet_leeway:
+                        index.revolk_bet()
+                            
 
             elif event.type == pygame.TEXTINPUT and index.betting:
                 for ch in event.text:
@@ -81,7 +88,10 @@ class pygame_function:
                             else:
                                 break
 
-                        uncrossable.UG.bet_overflow_checker()
+                        if GV.gamemode == "uncrossable":
+                            index.bet_overflow_checker()
+                        elif GV.gamemode == "crash":
+                            index.bet_overflow_checker()
 
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 if event.button == 1:

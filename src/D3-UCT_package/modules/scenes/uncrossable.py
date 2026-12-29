@@ -28,7 +28,6 @@ class uncrossable_game:
         self.game_multipler = str(multiplyer[self.game_stage])
 
         self.outcome_bet = "___"
-        self.game_running = False
 
         self.main_button_text = ""
 
@@ -38,7 +37,7 @@ class uncrossable_game:
         self.movement_values = (duck_game_pos[self.game_stage-1][0]) + 11/3
         self.fall_values = (duck_game_pos[self.game_stage][1])
 
-        self.bet_indicating_colour = setting.dirty_white
+        index.bet_indicating_colour = setting.dirty_white
 
         self.small_screen_outline_colour = [255, 255, 255]
         self.small_screen_outline_count = 0
@@ -49,7 +48,6 @@ class uncrossable_game:
         self.lose_conditioning = False
         self.cashout_conditioning = False
 
-        self.revolk_bet_leeway = False
         self.step_check_process = False        
     def page_display(self, surface):
         rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
@@ -96,7 +94,7 @@ class uncrossable_game:
                 index.original_bet_modified = f"{math.floor(float(value)*100)/100:,.0f}" + "." + decimal_value
             else:
                 index.original_bet_modified = f"{math.floor(float(index.original_bet)*100)/100:,.0f}"
-        text = setting.p1_game_font.render(index.original_bet_modified, True, self.bet_indicating_colour)
+        text = setting.p1_game_font.render(index.original_bet_modified, True, index.bet_indicating_colour)
         text_rect = text.get_rect(center=(600, 180))
         surface.blit(text, text_rect)
 
@@ -198,7 +196,7 @@ class uncrossable_game:
 
     def betting_control_trigger(self):
         mousePos_x, mousePos_y = pygame.mouse.get_pos()
-        if self.game_running:
+        if index.game_running:
             if stepping:
                 if self.bet_control_colours[0] == setting.bright_orange: pass
                 else:
@@ -360,8 +358,8 @@ class uncrossable_game:
                 self.game_reset_var_assignment()
 
             index.betting = False
-            self.game_running = True
-            self.revolk_bet_leeway = True
+            index.game_running = True
+            index.revolk_bet_leeway = True
             index.simplified_bet = index.bet_simplificator(index.original_bet)
             
             if index.original_bet == "":
@@ -393,12 +391,12 @@ class uncrossable_game:
         fall_stepping = False
         self.lose_conditioning = False
         self.cashout_conditioning = False
-        self.game_running = False
+        index.game_running = False
 
         animation.GA.current_animation = animation.GA.float_frames
         animation.GA.duck_index = 0
 
-        self.bet_overflow_checker()
+        index.bet_overflow_checker()
 
     def button_action_logic(self):
         global ease_stepping, fall_stepping, ease_count, reversed_ease_stepping, stepping
@@ -408,7 +406,7 @@ class uncrossable_game:
                     if i == 0:
                         self.action_button_key_code()
                     elif i == 1:
-                        if self.game_running and not stepping and not self.lose_conditioning and not self.cashout_conditioning:
+                        if index.game_running and not stepping and not self.lose_conditioning and not self.cashout_conditioning:
                             savefile.GLOBAL_STATS["money"] += float(math.floor((float(index.original_bet) * multiplyer[self.game_stage])*100)/100)
                             self.cashout_conditioning = True
                             self.float_pass_tracker = False
@@ -475,42 +473,25 @@ class uncrossable_game:
         if index.betting:
             self.bet_pass()        
 
-        elif self.game_running and not stepping and not self.lose_conditioning and not self.cashout_conditioning:
-            if self.revolk_bet_leeway:
-                self.revolk_bet_leeway = False
+        elif index.game_running and not stepping and not self.lose_conditioning and not self.cashout_conditioning:
+            if index.revolk_bet_leeway:
+                index.revolk_bet_leeway = False
                 savefile.save_game()
             self.game_float_action()
-
-    def backspace_code(self):
-        if index.betting:
-            index.original_bet = index.original_bet[:-1]
-            self.bet_overflow_checker()
-
-        elif self.revolk_bet_leeway:
-            index.betting = True
-            self.revolk_bet_leeway = False
-            index.simplified_bet = "___"
-            index.outcome_bet = "___"
-            self.game_running = False
-            self.revolk_bet_leeway = True
-
-            savefile.GLOBAL_STATS["money"] += float(index.original_bet)
-
-
 
     def game_display(self, surface, dt):
         global ease_stepping, fall_stepping, ease_count, reversed_ease_stepping, stepping
 
         self.page_display(surface)
         if stepping:
-            animation.GA.animation_render(surface, dt, (self.movement_values, 340), animation.GA.current_animation)
+            animation.GA.animation_render(surface, dt, (self.movement_values, 340))
             animation.GA.uncrossable_step_animation()
 
         elif fall_stepping:
             if animation.GA.current_animation != animation.GA.falling_frames:
                 animation.GA.current_animation = animation.GA.falling_frames
 
-            animation.GA.animation_render(surface, dt, (duck_game_pos[self.game_stage][0], self.fall_values), animation.GA.current_animation)
+            animation.GA.animation_render(surface, dt, (duck_game_pos[self.game_stage][0], self.fall_values))
 
             if ease_stepping:
                 self.fall_values += (11/6*ease_values[ease_count])
@@ -557,28 +538,6 @@ class uncrossable_game:
         self.page_border(surface)
         self.betting_control_trigger()
         self.game_controls(surface)
-
-
-    def bet_overflow_checker(self):
-        if len(index.original_bet) >= 1:
-            pass
-        else:
-            index.original_bet = "0"
-        if index.original_bet[-1] == ".":
-            temp_compare_value = index.original_bet + "0"
-        else:
-            temp_compare_value = index.original_bet
-        compare_value = float(temp_compare_value)
-        if compare_value <= savefile.GLOBAL_STATS["money"]:
-            if self.bet_indicating_colour == setting.dirty_white: pass
-            else:
-                index.bet_overflow = False
-                self.bet_indicating_colour = setting.dirty_white
-        else:
-            if self.bet_indicating_colour == setting.bright_red: pass
-            else:
-                index.bet_overflow = True
-                self.bet_indicating_colour = setting.bright_red
 
     def small_screen_outline_change(self, colour):
         if self.small_screen_outline_count == 0:
