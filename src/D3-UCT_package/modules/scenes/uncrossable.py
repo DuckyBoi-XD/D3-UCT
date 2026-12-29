@@ -526,10 +526,10 @@ class uncrossable_game:
                 ease_stepping = False
 
         elif self.lose_conditioning:
-            animation.GA.animation_render(surface, dt, (duck_game_pos[self.game_stage][0], self.fall_values), animation.GA.current_animation)
+            animation.GA.animation_render(surface, dt, (duck_game_pos[self.game_stage][0], self.fall_values))
             
         else:
-            animation.GA.animation_render(surface, dt, duck_game_pos[self.game_stage], animation.GA.current_animation)
+            animation.GA.animation_render(surface, dt, duck_game_pos[self.game_stage])
 
         if self.float_pass_tracker and not stepping and not self.lose_conditioning:
             self.float_pass_tracker = False

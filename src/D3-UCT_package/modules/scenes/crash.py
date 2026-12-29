@@ -155,15 +155,15 @@ class crash_game:
         else:
             y_value = 600 - ((math.exp(0.5 * self.game_time) - 1)/ (math.exp(0.5 * 12.5) - 1)) * 300
 
+        if self.game_frame_time % 1 == 0:
+            self.plus_trace_list.append([x_value+1, y_value-1])
+            self.trace_list.append([x_value, y_value])
+            self.minus_trace_list.append([x_value-1, y_value+1])
+
         self.rocket_point = x_value, y_value
         dx = self.trace_list[-1][0] - self.trace_list[-2][0]
         dy = self.trace_list[-2][1] - self.trace_list[-1][1]
         self.rocket_angle = math.degrees(math.atan2(dx, dy))
-
-        if self.game_frame_time % 15 == 0:
-            self.plus_trace_list.append([x_value+1, y_value-1])
-            self.trace_list.append([x_value, y_value])
-            self.minus_trace_list.append([x_value-1, y_value+1])
 
         pygame.draw.aalines(surface, setting.white, False, self.plus_trace_list, 5)
         pygame.draw.aalines(surface, setting.white, False, self.trace_list, 5)
@@ -175,7 +175,7 @@ class crash_game:
         self.page_display(surface)
         self.game_logic(surface)
 
-        animation.GA.animation_render(surface, dt, self.rocket_point)
+        animation.GA.animation_render(surface, dt, self.rocket_point, self.rocket_angle)
         self.page_border(surface)
 
 

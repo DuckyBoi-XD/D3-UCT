@@ -15,7 +15,7 @@ class game_animation:
 
         self.current_animation = []
 
-    def animation_render(self, surface, dt_ms, pos):
+    def animation_render(self, surface, dt_ms, pos, angle=0.0):
         self.duck_timer += dt_ms
         while self.duck_timer >= self.duck_frames_ms:
             self.duck_timer -= self.duck_frames_ms
@@ -30,8 +30,12 @@ class game_animation:
                     self.loop = True
                 break
 
-        rect = self.current_animation[self.duck_index].get_rect(center=(pos))
-        surface.blit(self.current_animation[self.duck_index], rect)
+        frame = self.current_animation[self.duck_index]
+        if angle:
+            frame = pygame.transform.rotozoom(frame, -angle, 1.0)
+
+        rect = frame.get_rect(center=(pos))
+        surface.blit(frame, rect)
 
     def uncrossable_animation(self):
         self.float_frames, self.falling_frames, self.lose_frames = [], [], []
@@ -115,7 +119,7 @@ class game_animation:
         self.expload_frames = [pygame.transform.scale(f, (f.get_width() * 2.5, f.get_height() * 2.5)) for f in self.expload_frames]
 
         self.current_animation = self.fly_frames
-        
+
     def tower_animation(self):
         pass
 
