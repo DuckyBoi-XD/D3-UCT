@@ -136,40 +136,44 @@ class crash_game:
         self.game_time = self.game_frame_time/60
         self.game_multipler = math.exp(0.17661 * self.game_time)
 
-        x_value = 250 + (self.game_time/12.5) * 650
-        
-        if self.game_time > 12.5:
-            x_value = 900
-            y_value = 300
-            for index, i in enumerate(self.trace_list):
-                x_multi = 0.0005
-                y_multi = 0.004
-                self.plus_trace_list[index][0] -= ((i[0]-250)*x_multi)
-                self.plus_trace_list[index][1] += ((600-i[1])*y_multi)
-
-                self.trace_list[index][0] -= ((i[0]-250)*x_multi)
-                self.trace_list[index][1] += ((600-i[1])*y_multi)
-
-                self.minus_trace_list[index][0] -= ((i[0]-250)*x_multi)
-                self.minus_trace_list[index][1] += ((600-i[1])*y_multi)
+        if self.game_multipler >= 200:
+            self.cashout_conditioning = True
+            self.game_multipler = 200.00
         else:
-            y_value = 600 - ((math.exp(0.5 * self.game_time) - 1)/ (math.exp(0.5 * 12.5) - 1)) * 300
+            x_value = 250 + (self.game_time/12.5) * 650
+            
+            if self.game_time > 12.5:
+                x_value = 900
+                y_value = 300
+                for index, i in enumerate(self.trace_list):
+                    x_multi = 0.0005
+                    y_multi = 0.004
+                    self.plus_trace_list[index][0] -= ((i[0]-250)*x_multi)
+                    self.plus_trace_list[index][1] += ((600-i[1])*y_multi)
 
-        if self.game_frame_time % 1 == 0:
-            self.plus_trace_list.append([x_value+1, y_value-1])
-            self.trace_list.append([x_value, y_value])
-            self.minus_trace_list.append([x_value-1, y_value+1])
+                    self.trace_list[index][0] -= ((i[0]-250)*x_multi)
+                    self.trace_list[index][1] += ((600-i[1])*y_multi)
 
-        self.rocket_point = x_value, y_value
-        dx = self.trace_list[-1][0] - self.trace_list[-2][0]
-        dy = self.trace_list[-2][1] - self.trace_list[-1][1]
-        self.rocket_angle = math.degrees(math.atan2(dx, dy))
+                    self.minus_trace_list[index][0] -= ((i[0]-250)*x_multi)
+                    self.minus_trace_list[index][1] += ((600-i[1])*y_multi)
+            else:
+                y_value = 600 - ((math.exp(0.5 * self.game_time) - 1)/ (math.exp(0.5 * 12.5) - 1)) * 300
+
+            if self.game_frame_time % 1 == 0:
+                self.plus_trace_list.append([x_value+1, y_value-1])
+                self.trace_list.append([x_value, y_value])
+                self.minus_trace_list.append([x_value-1, y_value+1])
+
+            self.rocket_point = x_value, y_value
+            dx = self.trace_list[-1][0] - self.trace_list[-2][0]
+            dy = self.trace_list[-2][1] - self.trace_list[-1][1]
+            self.rocket_angle = math.degrees(math.atan2(dx, dy))
+
+            self.game_frame_time += 1
 
         pygame.draw.aalines(surface, setting.white, False, self.plus_trace_list, 5)
         pygame.draw.aalines(surface, setting.white, False, self.trace_list, 5)
         pygame.draw.aalines(surface, setting.white, False, self.minus_trace_list, 5)
-
-        self.game_frame_time += 1
 
     def game_display(self, surface, dt):
         self.page_display(surface)
