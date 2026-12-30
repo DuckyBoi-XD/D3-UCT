@@ -33,6 +33,7 @@ class crash_game:
         self.minus_trace_list = [[249, 601]]
 
         self.losing_time = 0
+        self.lose_warning = False
 
     def page_display(self, surface):
         rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
@@ -313,6 +314,11 @@ class crash_game:
         self.trace_list = [[250, 600]]
         self.plus_trace_list = [[251, 599]]
         self.minus_trace_list = [[249, 601]]
+        self.game_time = 0
+        animation.GA.current_animation = animation.GA.fly_frames
+        animation.GA.loop = True
+
+        self.lose_warning = False
 
         index.bet_overflow_checker()
 
@@ -321,10 +327,13 @@ class crash_game:
 
     def game_rocket_roll(self):
         roll = random.random()
-        if roll > chance[self.game_time//1]:
+        if roll < chance[int(self.game_time//1)]:
+            print("PASS")
             pass
         else:
-            decimal_place_value = f"{random.random():.2f}"
+            print("WARNING")
+            decimal_place_value = float(f"{random.random():.2f}")
+            self.lose_warning = True
             self.losing_time = self.game_time//1 + decimal_place_value
 
 
@@ -371,17 +380,23 @@ class crash_game:
         self.rocket_angle = math.degrees(math.atan2(dx, dy)) -3
 
         index.outcome_bet = str(self.game_multipler * float(index.original_bet))
-        if self.game_time >= self.losing_time:
+        self.game_frame_time += 1
+
+        if self.game_time >= self.losing_time and self.lose_warning == True:
+            print("LOSE")
             self.lose_conditioning = True
             animation.GA.current_animation = animation.GA.expload_frames
             animation.GA.loop = False
-        self.game_frame_time += 1
+            index.game_running = False
+            index.betting = True
 
     def game_display(self, surface, dt):
         self.page_display(surface)
         self.betting_control_trigger()
         self.game_controls(surface)
         if index.game_running:
+            if self.game_time%1 == 0:
+                self.game_rocket_roll()
             self.game_logic()
         if self.lose_conditioning or self.cashout_conditioning or index.game_running:
             pygame.draw.aalines(surface, setting.white, False, self.plus_trace_list, 5)
