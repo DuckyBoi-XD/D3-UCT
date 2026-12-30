@@ -19,8 +19,8 @@ class crash_game:
         self.lose_conditioning = False
         self.cashout_conditioning = False
 
-        self.bet_control_colours = [setting.green_colour, setting.gold, setting.gold, setting.gold, setting.gold, setting.gold]
-        self.bet_control = [False, False, False, False, False, False]
+        self.bet_control_colours = [setting.green_colour, setting.gold, setting.gold, setting.gold, setting.gold]
+        self.bet_control = [False, False, False, False, False]
 
         self.rocket_point = ()
         self.rocket_angle = 90
@@ -94,26 +94,19 @@ class crash_game:
         surface.blit(text, text_rect)
 
     def game_controls(self, surface):
-        pygame.draw.rect(surface, self.bet_control_colours[0], (970, 112, 158, 74), 0, 0, 10, 10, 0, 0)
-        pygame.draw.rect(surface, setting.dirty_white, (970, 112, 158, 74), 2, 0, 10, 10, 0, 0)
-
+        pygame.draw.rect(surface, self.bet_control_colours[0], (970, 112, 158, 148), 0, 10)
+        pygame.draw.rect(surface, setting.dirty_white, (970, 112, 158, 148), 2, 10)
         if index.betting:
-            text = setting.p2_game_font.render("BET", True, setting.dirty_white)
-        else:
-            text = setting.p2_game_font.render("FLOAT", True, setting.dirty_white)
-        text_rect = text.get_rect(center=(1049, 149))
+            text = setting.p3_game_font.render("BET", True, setting.dirty_white)
+        else :
+            text = setting.p3_game_font.render("CASHOUT", True, setting.dirty_white)
+        text_rect = text.get_rect(center=(1049, 186))
         surface.blit(text, text_rect)
 
-        pygame.draw.rect(surface, self.bet_control_colours[1], (970, 184, 158, 74), 0, 0, 0, 0, 10, 10)
-        pygame.draw.rect(surface, setting.dirty_white, (970, 184, 158, 74), 2, 0, 0, 0, 10, 10)
-        text = setting.p2_game_font.render("CASHOUT", True, setting.dirty_white)
-        text_rect = text.get_rect(center=(1049, 221))
-        surface.blit(text, text_rect)
-
-        pygame.draw.rect(surface, self.bet_control_colours[2], (70, 112, 79, 74), 0, 0, 10, 0, 0, 0)
-        pygame.draw.rect(surface, self.bet_control_colours[3], (70, 184, 79, 74), 0, 0, 0, 0, 10, 0)
-        pygame.draw.rect(surface, self.bet_control_colours[4], (147, 112, 79, 74), 0, 0, 0, 10, 0, 0)
-        pygame.draw.rect(surface, self.bet_control_colours[5], (147, 184, 79, 74), 0, 0, 0, 0, 0, 10)
+        pygame.draw.rect(surface, self.bet_control_colours[1], (70, 112, 79, 74), 0, 0, 10, 0, 0, 0)
+        pygame.draw.rect(surface, self.bet_control_colours[2], (70, 184, 79, 74), 0, 0, 0, 0, 10, 0)
+        pygame.draw.rect(surface, self.bet_control_colours[3], (147, 112, 79, 74), 0, 0, 0, 10, 0, 0)
+        pygame.draw.rect(surface, self.bet_control_colours[4], (147, 184, 79, 74), 0, 0, 0, 0, 0, 10)
 
         pygame.draw.rect(surface, setting.dirty_white, (70, 112, 79, 74), 2, 0, 10, 0, 0, 0)
         pygame.draw.rect(surface, setting.dirty_white, (70, 184, 79, 74), 2, 0, 0, 0, 10, 0)
@@ -132,7 +125,7 @@ class crash_game:
         mousePos_x, mousePos_y = pygame.mouse.get_pos()
         if index.game_running:
             if self.lose_conditioning or self.cashout_conditioning:
-                if 970 < mousePos_x < 1128 and 112 < mousePos_y < 185:
+                if 970 < mousePos_x < 1128 and 112 < mousePos_y < 260:
                     if self.bet_control_colours[0] == setting.bright_green: pass
                     else:
                         self.bet_control_colours[0] = setting.bright_green
@@ -142,13 +135,8 @@ class crash_game:
                     else:
                         self.bet_control_colours[0] = setting.green_colour
                         self.bet_control[0] = False
-
-                if self.bet_control_colours[1] == setting.red_colour: pass
-                else:
-                    self.bet_control_colours[1] = setting.red_colour
-                    self.bet_control[1] = False
             else:
-                if 970 < mousePos_x < 1128 and 112 < mousePos_y < 185:
+                if 970 < mousePos_x < 1128 and 112 < mousePos_y < 260:
                     if self.bet_control_colours[0] == setting.bright_green: pass
                     else:
                         self.bet_control_colours[0] = setting.bright_green
@@ -158,24 +146,13 @@ class crash_game:
                     else:
                         self.bet_control_colours[0] = setting.green_colour
                         self.bet_control[0] = False
-                        
-                if 970 < mousePos_x < 1128 and 185 < mousePos_y < 258:
-                    if self.bet_control_colours[1] == setting.highlight_yellow: pass
-                    else:
-                        self.bet_control_colours[1] = setting.highlight_yellow
-                        self.bet_control[1] = True
-                else:
-                    if self.bet_control_colours[1] == setting.gold: pass
-                    else:
-                        self.bet_control_colours[1] = setting.gold
-                        self.bet_control[1] = False
         else:
             if index.bet_overflow:
                 if self.bet_control_colours[0] == setting.red_colour: pass
                 else:
                     self.bet_control_colours[0] = setting.red_colour
                     self.bet_control[0] = False
-            if 970 < mousePos_x < 1128 and 112 < mousePos_y < 185:
+            if 970 < mousePos_x < 1128 and 112 < mousePos_y < 260:
                 if self.bet_control_colours[0] != setting.bright_green:
                     self.bet_control[0] = True
                     self.bet_control_colours[0] = setting.bright_green
@@ -185,12 +162,12 @@ class crash_game:
                     self.bet_control_colours[0] = setting.green_colour
                     self.bet_control[0] = False
 
+        if not index.betting:
             if self.bet_control_colours[1] == setting.red_colour: pass
             else:
                 self.bet_control_colours[1] = setting.red_colour
                 self.bet_control[1] = False
 
-        if not index.betting:
             if self.bet_control_colours[2] == setting.red_colour: pass
             else:
                 self.bet_control_colours[2] = setting.red_colour
@@ -206,17 +183,24 @@ class crash_game:
                 self.bet_control_colours[4] = setting.red_colour
                 self.bet_control[4] = False
 
-            if self.bet_control_colours[5] == setting.red_colour: pass
-            else:
-                self.bet_control_colours[5] = setting.red_colour
-                self.bet_control[5] = False
-            
+            self.bet_control_colours[1] = setting.red_colour
+            self.bet_control_colours[2] = setting.red_colour
             self.bet_control_colours[3] = setting.red_colour
             self.bet_control_colours[4] = setting.red_colour
-            self.bet_control_colours[5] = setting.red_colour
             return
 
         if 70 < mousePos_x < 148 and 112 < mousePos_y < 185:
+            if self.bet_control_colours[1] == setting.yellow_colour: pass
+            else:
+                self.bet_control_colours[1] = setting.yellow_colour
+                self.bet_control[1] = True
+        else:
+            if self.bet_control_colours[1] == setting.gold: pass
+            else:
+                self.bet_control_colours[1] = setting.gold
+                self.bet_control[1] = False
+
+        if 70 < mousePos_x < 148 and 185 < mousePos_y < 258:
             if self.bet_control_colours[2] == setting.yellow_colour: pass
             else:
                 self.bet_control_colours[2] = setting.yellow_colour
@@ -227,7 +211,7 @@ class crash_game:
                 self.bet_control_colours[2] = setting.gold
                 self.bet_control[2] = False
 
-        if 70 < mousePos_x < 148 and 185 < mousePos_y < 258:
+        if 148 < mousePos_x < 226 and 112 < mousePos_y < 185:
             if self.bet_control_colours[3] == setting.yellow_colour: pass
             else:
                 self.bet_control_colours[3] = setting.yellow_colour
@@ -238,7 +222,7 @@ class crash_game:
                 self.bet_control_colours[3] = setting.gold
                 self.bet_control[3] = False
 
-        if 148 < mousePos_x < 226 and 112 < mousePos_y < 185:
+        if 148 < mousePos_x < 226 and 185 < mousePos_y < 258:
             if self.bet_control_colours[4] == setting.yellow_colour: pass
             else:
                 self.bet_control_colours[4] = setting.yellow_colour
@@ -249,42 +233,31 @@ class crash_game:
                 self.bet_control_colours[4] = setting.gold
                 self.bet_control[4] = False
 
-        if 148 < mousePos_x < 226 and 185 < mousePos_y < 258:
-            if self.bet_control_colours[5] == setting.yellow_colour: pass
-            else:
-                self.bet_control_colours[5] = setting.yellow_colour
-                self.bet_control[5] = True
-        else:
-            if self.bet_control_colours[5] == setting.gold: pass
-            else:
-                self.bet_control_colours[5] = setting.gold
-                self.bet_control[5] = False
-
     def button_action_logic(self):
         for i, value in enumerate(self.bet_control):
             if value:
-                if i == 0 or i == 1:
+                if i == 0:
                     if i == 0:
                         if index.betting:
                             self.bet_pass()
-                    elif i == 1:
-                        if index.game_running and not self.lose_conditioning and not self.cashout_conditioning:
+                        elif index.game_running and not self.lose_conditioning and not self.cashout_conditioning:
                             savefile.GLOBAL_STATS["money"] += float(math.floor((float(index.original_bet) * self.game_multipler)*100)/100)
                             self.cashout_conditioning = True
                             self.float_pass_tracker = False
                             self.glow_active = True
                             self.small_screen_outline_count = 0
                             index.game_running = False
+                            index.betting = True
                             savefile.save_game()
                             
-                elif (i == 2 or i == 3 or i == 4 or i == 5) and index.betting:
-                    if i == 2:
+                elif (i == 1 or i == 2 or i == 3 or i == 4) and index.betting:
+                    if i == 1:
                         index.original_bet = str(f"{math.floor(savefile.GLOBAL_STATS['money']*100)/100:.2f}")
-                    elif i == 3:
+                    elif i == 2:
                         index.original_bet = str(f"{math.floor((savefile.GLOBAL_STATS['money']/4)*100)/100:.2f}")
-                    elif i == 4:
+                    elif i == 3:
                         index.original_bet = str(f"{math.floor((savefile.GLOBAL_STATS['money']/10)*100)/100:.2f}")
-                    elif i == 5:
+                    elif i == 4:
                         index.original_bet = str(f"{math.floor((savefile.GLOBAL_STATS['money']/50)*100)/100:.2f}")
                     
                     self.bet_pass()      
@@ -295,7 +268,6 @@ class crash_game:
                 self.game_reset_var_assignment()
 
             index.betting = False
-            print("trigger")
             index.game_running = True
             index.simplified_bet = index.bet_simplificator(index.original_bet)
             
@@ -381,7 +353,7 @@ class crash_game:
         self.rocket_point = x_value, y_value
         dx = self.trace_list[-1][0] - self.trace_list[-2][0]
         dy = self.trace_list[-2][1] - self.trace_list[-1][1]
-        self.rocket_angle = math.degrees(math.atan2(dx, dy))
+        self.rocket_angle = math.degrees(math.atan2(dx, dy)) -3
 
         index.outcome_bet = str(self.game_multipler * float(index.original_bet))
         self.game_frame_time += 1
