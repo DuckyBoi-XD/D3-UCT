@@ -74,7 +74,7 @@ class uncrossable_game:
 
         wallet = index.bet_simplificator(str(savefile.GLOBAL_STATS["money"]))
 
-        text = setting.p1_game_font.render(f"Money: {float(wallet):.2f}", True, setting.dirty_white)
+        text = setting.p1_game_font.render(f"Money: {wallet}", True, setting.dirty_white)
         text_rect = text.get_rect(midleft=(280, 140))
         surface.blit(text, text_rect)
 

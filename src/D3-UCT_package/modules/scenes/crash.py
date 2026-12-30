@@ -41,7 +41,7 @@ class crash_game:
 
         wallet = index.bet_simplificator(str(savefile.GLOBAL_STATS["money"]))
 
-        text = setting.p1_game_font.render(f"Money: {float(wallet):.2f}", True, setting.dirty_white)
+        text = setting.p1_game_font.render(f"Money: {wallet}", True, setting.dirty_white)
         text_rect = text.get_rect(midleft=(280, 140))
         surface.blit(text, text_rect)
 
@@ -295,6 +295,7 @@ class crash_game:
                 self.game_reset_var_assignment()
 
             index.betting = False
+            print("trigger")
             index.game_running = True
             index.simplified_bet = index.bet_simplificator(index.original_bet)
             

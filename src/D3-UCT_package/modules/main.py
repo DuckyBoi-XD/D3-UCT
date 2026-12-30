@@ -55,6 +55,8 @@ class pygame_function:
                 elif event.key == K_RETURN:
                     if GV.gamemode == "uncrossable":
                         uncrossable.UG.action_button_key_code()
+                    elif GV.gamemode == "crash":
+                        crash.CG.bet_pass()
 
                 elif event.key == K_BACKSPACE:
                     if index.betting:
@@ -104,7 +106,7 @@ class pygame_function:
                     if GV.gamemode == "uncrossable":
                         uncrossable.UG.button_action_logic()
                     elif GV.gamemode == "crash":
-                        crash.CG.button_action_logic()
+                        crash.CG.bet_pass()
                                     
                     
     def on_render(self):

@@ -1,6 +1,4 @@
-import pygame
-import setting
-import savefile
+import pygame, setting, savefile, math
 
 pygame.font.init()
 
@@ -54,10 +52,7 @@ def bet_simplificator(ob):
                 return edit_value + "." + decimal_value + number_acronym[len(value) // 3]
         else:
             if len(value) == 3 or len(value) == 2 or len(value) == 1:
-                if len(decimal) < 2:
-                    return f"{float(ob):.2f}"
-                else:
-                    return ob
+                return f"{float(math.floor(float(ob)*100)/100):.2f}"
         '''
         simplified_value = ob.replace(".", "")
         if len(simplified_value) >= 6:
