@@ -24,11 +24,6 @@ class game_animation:
                 self.duck_index += 1
             elif self.loop:
                 self.duck_index = 0
-            else:
-                if self.current_animation == self.lose_frames:
-                    self.current_animation = self.falling_frames
-                    self.loop = True
-                break
 
         frame = self.current_animation[self.duck_index]
         if angle:
@@ -61,8 +56,6 @@ class game_animation:
         self.float_frames = [pygame.transform.scale(f, (f.get_width() * 2.5, f.get_height() * 2.5)) for f in self.float_frames]
         self.falling_frames = [pygame.transform.scale(f, (f.get_width() * 2.5, f.get_height() * 2.5)) for f in self.falling_frames]
         self.lose_frames = [pygame.transform.scale(f, (f.get_width() * 2.5, f.get_height() * 2.5)) for f in self.lose_frames]
-
-        self.current_animation = self.float_frames
 
     def uncrossable_step_animation(self):
         if uncrossable.ease_stepping:
@@ -117,8 +110,6 @@ class game_animation:
 
         self.fly_frames = [pygame.transform.scale(f, (f.get_width() * 2.5, f.get_height() * 2.5)) for f in self.fly_frames]
         self.expload_frames = [pygame.transform.scale(f, (f.get_width() * 2.5, f.get_height() * 2.5)) for f in self.expload_frames]
-
-        self.current_animation = self.fly_frames
 
     def tower_animation(self):
         pass

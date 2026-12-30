@@ -1,9 +1,13 @@
-import pygame, savefile, setting, animation, math
+import pygame, savefile, setting, animation, math, random
 from scenes import index
 
 import random
 
 pygame.font.init()
+
+chance = (47/49, 43/46, 45/49, 19/21, 17/19, 23/26, 7/8, 33/38, 37/43, 35/41,
+    39/46, 37/44, 41/49, 39/47, 33/40, 41/50, 35/43, 17/21, 33/41, 4/5,
+    39/49, 19/24, 26/33, 29/37, 39/50, 38/49, 17/22, 10/13, 36/47,)
 
 class crash_game:
     def __init__(self):
@@ -27,6 +31,8 @@ class crash_game:
         self.trace_list = [[250, 600]]
         self.plus_trace_list = [[251, 599]]
         self.minus_trace_list = [[249, 601]]
+
+        self.losing_time = 0
 
     def page_display(self, surface):
         rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
@@ -313,9 +319,18 @@ class crash_game:
     def page_border(self, surface):
         pygame.draw.rect(surface, setting.dirty_white, (45, 85, 1110, 575), 10, 25)
 
+    def game_rocket_roll(self):
+        roll = random.random()
+        if roll > chance[self.game_time//1]:
+            pass
+        else:
+            decimal_place_value = f"{random.random():.2f}"
+            self.losing_time = self.game_time//1 + decimal_place_value
+
+
     def game_logic(self):
         self.game_time = self.game_frame_time/60
-        self.game_multipler = math.exp(0.17661 * self.game_time)
+        self.game_multipler = math.exp(math.log(200) * (self.game_time/30) ** 1.5)
 
         if self.game_multipler >= 200:
             self.game_multipler = 200.00
@@ -356,6 +371,9 @@ class crash_game:
         self.rocket_angle = math.degrees(math.atan2(dx, dy)) -3
 
         index.outcome_bet = str(self.game_multipler * float(index.original_bet))
+        if self.game_time >= self.losing_time:
+            self.lose_conditioning = True
+            animation.GA.current_animation = animation.GA.expload_frames
         self.game_frame_time += 1
 
     def game_display(self, surface, dt):

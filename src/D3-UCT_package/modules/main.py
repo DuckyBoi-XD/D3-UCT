@@ -12,8 +12,10 @@ class game_variable:
         self.gamemode_options = ["uncrossable", "crash", "tower", "index"]
         self.gamemode = "index"
 
-        self.gamemode_animations = [animation.GA.uncrossable_animation, animation.GA.crash_animation, animation.GA.tower_animation]
-
+        self.gamemode_animations = [animation.GA.uncrossable_animation(), animation.GA.crash_animation(), animation.GA.tower_animation()]
+        animation.GA.uncrossable_animation()
+        animation.GA.crash_animation()
+        animation.GA.tower_animation()
 GV = game_variable()
 
 class game_objects:
@@ -97,9 +99,14 @@ class pygame_function:
                         for i, value in enumerate(index.game_button_values):
                             if value:
                                 GV.gamemode = GV.gamemode_options[i]
-                                GV.gamemode_animations[i]()
                                 index.betting = True
                                 index.simplified_bet = "___"
+                                if GV.gamemode == "uncrossable":
+                                    animation.GA.current_animation = animation.GA.float_frames
+                                    animation.GA.loop = True
+                                elif GV.gamemode == "crash":
+                                    animation.GA.current_animation = animation.GA.fly_frames
+                                    animation.GA.loop = True
                     if GV.gamemode == "uncrossable":
                         uncrossable.UG.button_action_logic()
                     elif GV.gamemode == "crash":

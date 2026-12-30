@@ -489,9 +489,15 @@ class uncrossable_game:
             animation.GA.uncrossable_step_animation()
 
         elif fall_stepping:
-            if animation.GA.current_animation != animation.GA.falling_frames:
+            if animation.GA.current_animation == animation.GA.float_frames:
+                animation.GA.current_animation = animation.GA.lose_frames
+                animation.GA.duck_index = 0
+                animation.GA.loop = False
+            elif animation.GA.current_animation == animation.GA.lose_frames and animation.GA.duck_index == 0:
+                print("trigger")
                 animation.GA.current_animation = animation.GA.falling_frames
-
+                animation.GA.duck_index = 0
+                animation.GA.loop = True
             animation.GA.animation_render(surface, dt, (duck_game_pos[self.game_stage][0], self.fall_values))
 
             if ease_stepping:
