@@ -368,6 +368,7 @@ class uncrossable_game:
             else:
                 index.outcome_bet = str(multiplyer[self.game_stage] * float(index.original_bet))
             savefile.GLOBAL_STATS["money"] -= float(index.original_bet)
+            savefile.UNCROSSABLE_STATS["money spent"] += float(index.original_bet)
 
             if "." in index.outcome_bet:
                 reg_value, decimal_value = str(index.outcome_bet).split(".")
