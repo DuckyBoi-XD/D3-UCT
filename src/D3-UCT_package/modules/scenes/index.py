@@ -208,6 +208,13 @@ def page_display_title(surface):
     surface.blit(text, text_box)
 
 def page_display_stats(surface):
+    stats_list_fix = ('money won', 'money spent', 'money profit')
+    stats_list_fix_title = (savefile.UNCROSSABLE_STATS, savefile.CRASH_STATS, savefile.TOWER_STATS)
+
+    for ia in stats_list_fix:
+        for ib in stats_list_fix_title:
+            ib[ia] = float(f"{ib[ia]:.2f}")
+
 
     stats_list = ('rounds', 'wins', 'loses', 'money won', 'money spent', 'money profit')
     stats_names = ("Rounds Played: ", "Rounds Won: ", "Rounds Lost: ", "Money Gained: ", "Money Spent: ", "Profit: ")
@@ -228,4 +235,9 @@ def page_display_stats(surface):
         for indexb, ib in enumerate(stats_list):
             text = setting.p1_casino_font.render(stats_names[indexb] + str(ia[1][ib]), True, setting.white)
             text_box = text.get_rect(midleft=display_pos[indexa][indexb+1])
-            surface.blit(text, text_box)    
+            surface.blit(text, text_box)   
+
+def index_page_display(surface):
+    page_display_title(surface)
+    page_display_stats(surface)
+    game_option_buttons(surface) 

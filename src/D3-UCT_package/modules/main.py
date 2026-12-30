@@ -32,11 +32,7 @@ class pygame_function:
 
     def on_init(self):
         GV._running = True
-
-    def index_page_display(self):
-        index.page_display_title(GV.display)
-        index.page_display_stats(GV.display)
-        index.game_option_buttons(GV.display)
+        GV.gamemode = "index"
 
     def event_handler(self):
         for event in pygame.event.get(): 
@@ -97,22 +93,23 @@ class pygame_function:
 
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 if event.button == 1:
-                    for i, value in enumerate(index.game_button_values):
-                        if value:
-                            GV.gamemode = GV.gamemode_options[i]
-                            GV.gamemode_animations[i]()
-                            index.betting = True
-                            index.simplified_bet = "___"
+                    if not index.game_running:
+                        for i, value in enumerate(index.game_button_values):
+                            if value:
+                                GV.gamemode = GV.gamemode_options[i]
+                                GV.gamemode_animations[i]()
+                                index.betting = True
+                                index.simplified_bet = "___"
                     if GV.gamemode == "uncrossable":
                         uncrossable.UG.button_action_logic()
                     elif GV.gamemode == "crash":
-                        crash.CG.bet_pass()
+                        crash.CG.button_action_logic()
                                     
                     
     def on_render(self):
         GV.display.fill(setting.table_colour)
         if GV.gamemode == "index":
-            self.index_page_display()
+            index.index_page_display(GV.display)
 
         elif GV.gamemode == "uncrossable":
             uncrossable.UG.game_display(GV.display, self.dt)
