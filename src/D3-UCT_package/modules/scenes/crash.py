@@ -374,6 +374,7 @@ class crash_game:
         if self.game_time >= self.losing_time:
             self.lose_conditioning = True
             animation.GA.current_animation = animation.GA.expload_frames
+            animation.GA.loop = False
         self.game_frame_time += 1
 
     def game_display(self, surface, dt):

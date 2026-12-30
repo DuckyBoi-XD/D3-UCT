@@ -493,8 +493,7 @@ class uncrossable_game:
                 animation.GA.current_animation = animation.GA.lose_frames
                 animation.GA.duck_index = 0
                 animation.GA.loop = False
-            elif animation.GA.current_animation == animation.GA.lose_frames and animation.GA.duck_index == 0:
-                print("trigger")
+            elif animation.GA.current_animation == animation.GA.lose_frames and animation.GA.duck_index == 7:
                 animation.GA.current_animation = animation.GA.falling_frames
                 animation.GA.duck_index = 0
                 animation.GA.loop = True
