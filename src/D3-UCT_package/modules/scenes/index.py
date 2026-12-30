@@ -112,7 +112,7 @@ def revolk_bet():
 
     savefile.GLOBAL_STATS["money"] += float(original_bet)
 
-def game_option_buttons_hover():
+def game_option_buttons_hover(gamemode):
     global game_button_colour1, game_button_colour2, game_button_colour3, game_button_colours
     mousePos_x, mousePos_y = pygame.mouse.get_pos()
     if 75 < mousePos_x < 375 and 0 < mousePos_y < 50:
@@ -122,7 +122,10 @@ def game_option_buttons_hover():
             game_button_colour1 = setting.table_hover_colour
             game_button_values[0] = True
     else:
-        game_button_colour1 = setting.table_accent_colour
+        if gamemode == "uncrossable":
+            game_button_colour1 = setting.table_accent_select
+        else:
+            game_button_colour1 = setting.table_accent_colour
         game_button_values[0] = False
             
     if 450 < mousePos_x < 750 and 0 < mousePos_y < 50:
@@ -132,7 +135,10 @@ def game_option_buttons_hover():
             game_button_colour2 = setting.table_hover_colour
             game_button_values[1] = True
     else:
-        game_button_colour2 = setting.table_accent_colour
+        if gamemode == "crash":
+            game_button_colour2 = setting.table_accent_select
+        else:
+            game_button_colour2 = setting.table_accent_colour
         game_button_values[1] = False
 
     if 825 < mousePos_x < 1125 and 0 < mousePos_y < 50:
@@ -142,7 +148,10 @@ def game_option_buttons_hover():
             game_button_colour3 = setting.table_hover_colour
             game_button_values[2] = True
     else:
-        game_button_colour3 = setting.table_accent_colour
+        if gamemode == "tower":
+            game_button_colour3 = setting.table_accent_select
+        else:
+            game_button_colour3 = setting.table_accent_colour
         game_button_values[2] = False
 
 def game_option_buttons(surface):

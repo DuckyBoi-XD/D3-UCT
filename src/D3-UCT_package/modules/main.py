@@ -40,7 +40,7 @@ class pygame_function:
 
     def event_handler(self):
         for event in pygame.event.get(): 
-            index.game_option_buttons_hover()
+            index.game_option_buttons_hover(GV.gamemode)
             if event.type == pygame.QUIT:
                 GV._running = False
 
