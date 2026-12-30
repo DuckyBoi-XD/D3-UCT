@@ -103,6 +103,8 @@ class pygame_function:
                             index.simplified_bet = "___"
                     if GV.gamemode == "uncrossable":
                         uncrossable.UG.button_action_logic()
+                    elif GV.gamemode == "crash":
+                        crash.CG.button_action_logic()
                                     
                     
     def on_render(self):

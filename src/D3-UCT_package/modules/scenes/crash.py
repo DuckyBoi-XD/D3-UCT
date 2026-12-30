@@ -18,7 +18,6 @@ class crash_game:
 
         self.lose_conditioning = False
         self.cashout_conditioning = False
-        self.game_running = False
 
         self.bet_control_colours = [setting.green_colour, setting.gold, setting.gold, setting.gold, setting.gold, setting.gold]
         self.bet_control = [False, False, False, False, False, False]
@@ -261,6 +260,83 @@ class crash_game:
                 self.bet_control_colours[5] = setting.gold
                 self.bet_control[5] = False
 
+    def button_action_logic(self):
+        for i, value in enumerate(self.bet_control):
+            if value:
+                if i == 0 or i == 1:
+                    if i == 0:
+                        if index.betting:
+                            self.bet_pass()
+                    elif i == 1:
+                        if index.game_running and not self.lose_conditioning and not self.cashout_conditioning:
+                            savefile.GLOBAL_STATS["money"] += float(math.floor((float(index.original_bet) * self.game_multipler)*100)/100)
+                            self.cashout_conditioning = True
+                            self.float_pass_tracker = False
+                            self.glow_active = True
+                            self.small_screen_outline_count = 0
+                            index.game_running = False
+                            savefile.save_game()
+                            
+                elif (i == 2 or i == 3 or i == 4 or i == 5) and index.betting:
+                    if i == 2:
+                        index.original_bet = str(f"{math.floor(savefile.GLOBAL_STATS['money']*100)/100:.2f}")
+                    elif i == 3:
+                        index.original_bet = str(f"{math.floor((savefile.GLOBAL_STATS['money']/4)*100)/100:.2f}")
+                    elif i == 4:
+                        index.original_bet = str(f"{math.floor((savefile.GLOBAL_STATS['money']/10)*100)/100:.2f}")
+                    elif i == 5:
+                        index.original_bet = str(f"{math.floor((savefile.GLOBAL_STATS['money']/50)*100)/100:.2f}")
+                    
+                    self.bet_pass()      
+
+    def bet_pass(self):
+        if not index.bet_overflow:
+            if self.lose_conditioning or self.cashout_conditioning:
+                self.game_reset_var_assignment()
+
+            index.betting = False
+            index.game_running = True
+            index.simplified_bet = index.bet_simplificator(index.original_bet)
+            
+            if index.original_bet == "":
+                index.original_bet = "0"
+                index.outcome_bet = "0"
+            else:
+                index.outcome_bet = str(self.game_multipler * float(index.original_bet))
+            savefile.GLOBAL_STATS["money"] -= float(index.original_bet)
+            savefile.save_game()
+
+            if "." in index.outcome_bet:
+                reg_value, decimal_value = str(index.outcome_bet).split(".")
+                if len(decimal_value) != 2:
+                    adding_decimal_point = len(decimal_value) - 2
+                    if adding_decimal_point > 0:
+                        decimal_value = decimal_value[:2]
+                    elif adding_decimal_point < 0:
+                        for _ in range(abs(adding_decimal_point)):
+                            decimal_value += "0"
+                    index.outcome_bet = reg_value + "." + decimal_value
+            else:
+                index.outcome_bet += ".00"
+            index.outcome_bet = index.bet_simplificator(index.outcome_bet)
+
+    def game_reset_var_assignment(self):
+        self.game_stage = 0
+
+        self.lose_conditioning = False
+        self.cashout_conditioning = False
+
+        animation.GA.current_animation = animation.GA.fly_frames
+        animation.GA.duck_index = 0
+
+        self.rocket_point = ()
+        self.rocket_angle = 90
+        self.trace_list = [[250, 600]]
+        self.plus_trace_list = [[251, 599]]
+        self.minus_trace_list = [[249, 601]]
+
+        index.bet_overflow_checker()
+
     def page_border(self, surface):
         pygame.draw.rect(surface, setting.dirty_white, (45, 85, 1110, 575), 10, 25)
 
@@ -269,25 +345,30 @@ class crash_game:
         self.game_multipler = math.exp(0.17661 * self.game_time)
 
         if self.game_multipler >= 200:
-            self.cashout_conditioning = True
-            self.game_running = False
             self.game_multipler = 200.00
+            savefile.GLOBAL_STATS["money"] += float(math.floor((float(index.original_bet) * self.game_multipler)*100)/100)
+            self.cashout_conditioning = True
+            self.float_pass_tracker = False
+            self.glow_active = True
+            self.small_screen_outline_count = 0
+            index.game_running = False
+            savefile.save_game()
         x_value = 250 + (self.game_time/12.5) * 650
         
         if self.game_time > 12.5:
             x_value = 900
             y_value = 300
-            for index, i in enumerate(self.trace_list):
+            for index_var, i in enumerate(self.trace_list):
                 x_multi = 0.0005
                 y_multi = 0.004
-                self.plus_trace_list[index][0] -= ((i[0]-250)*x_multi)
-                self.plus_trace_list[index][1] += ((600-i[1])*y_multi)
+                self.plus_trace_list[index_var][0] -= ((i[0]-250)*x_multi)
+                self.plus_trace_list[index_var][1] += ((600-i[1])*y_multi)
 
-                self.trace_list[index][0] -= ((i[0]-250)*x_multi)
-                self.trace_list[index][1] += ((600-i[1])*y_multi)
+                self.trace_list[index_var][0] -= ((i[0]-250)*x_multi)
+                self.trace_list[index_var][1] += ((600-i[1])*y_multi)
 
-                self.minus_trace_list[index][0] -= ((i[0]-250)*x_multi)
-                self.minus_trace_list[index][1] += ((600-i[1])*y_multi)
+                self.minus_trace_list[index_var][0] -= ((i[0]-250)*x_multi)
+                self.minus_trace_list[index_var][1] += ((600-i[1])*y_multi)
         else:
             y_value = 600 - ((math.exp(0.5 * self.game_time) - 1)/ (math.exp(0.5 * 12.5) - 1)) * 300
 
@@ -301,15 +382,16 @@ class crash_game:
         dy = self.trace_list[-2][1] - self.trace_list[-1][1]
         self.rocket_angle = math.degrees(math.atan2(dx, dy))
 
+        index.outcome_bet = str(self.game_multipler * float(index.original_bet))
         self.game_frame_time += 1
 
     def game_display(self, surface, dt):
         self.page_display(surface)
         self.betting_control_trigger()
         self.game_controls(surface)
-        if self.game_running:
-            self.game_logic(surface)
-
+        if index.game_running:
+            self.game_logic()
+        if self.lose_conditioning or self.cashout_conditioning or index.game_running:
             pygame.draw.aalines(surface, setting.white, False, self.plus_trace_list, 5)
             pygame.draw.aalines(surface, setting.white, False, self.trace_list, 5)
             pygame.draw.aalines(surface, setting.white, False, self.minus_trace_list, 5)

@@ -558,10 +558,10 @@ class uncrossable_game:
                 self.colour_steps = self.colour_steps[:3]
 
         if self.small_screen_outline_count < 5 or 15 < self.small_screen_outline_count <= 60:
-            for index, _ in enumerate(self.small_screen_outline_colour):
-                self.small_screen_outline_colour[index] -= self.colour_steps[index]
-                if self.small_screen_outline_colour[index] > 255:
-                    self.small_screen_outline_colour[index] = 255
+            for index_var, _ in enumerate(self.small_screen_outline_colour):
+                self.small_screen_outline_colour[index_var] -= self.colour_steps[index_var]
+                if self.small_screen_outline_colour[index_var] > 255:
+                    self.small_screen_outline_colour[index_var] = 255
         
         self.small_screen_outline_count += 1
                 
