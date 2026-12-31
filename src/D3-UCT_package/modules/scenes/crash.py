@@ -19,7 +19,8 @@ class crash_game:
         self.game_time = self.game_frame_time/60
 
         self.game_multipler = math.floor(math.exp(math.log(200) * (self.game_time/30) ** 1.5)*100)/100
-
+        self.game_multipler_cashout = 0
+        self.game_outcome_bet = 0
         self.lose_conditioning = False
         self.cashout_conditioning = False
 
@@ -37,6 +38,9 @@ class crash_game:
 
         self.rocket_countdown = 4
         self.cooldown_end_game_start = False
+
+        self.game_continue = False
+        self.multiplier_colour = setting.dirty_white
 
     def page_display(self, surface):
         rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
@@ -58,6 +62,15 @@ class crash_game:
         text = setting.p2_game_font.render(f"Betting:", True, setting.dirty_white)
         text_rect = text.get_rect(center=(600, 140))
         surface.blit(text, text_rect)
+
+        if self.cashout_conditioning:
+            text = setting.p1_game_font.render(f"Multiplier: {self.game_multipler_cashout}", True, setting.dirty_white)
+            text_rect = text.get_rect(midright=(920, 140))
+            surface.blit(text, text_rect)
+
+            text = setting.p1_game_font.render(f"Outcome: {self.game_outcome_bet}", True, setting.dirty_white)
+            text_rect = text.get_rect(midright=(920, 170))
+            surface.blit(text, text_rect)
 
         if index.original_bet == "":
             index.original_bet_modified = "0"
@@ -89,7 +102,7 @@ class crash_game:
         text_rect = text.get_rect(center=(606, 205))
         surface.blit(text, text_rect)
 
-        text = setting.p1_game_font.render(f"{self.game_multipler:.2f}", True, setting.dirty_white)
+        text = setting.p1_game_font.render(f"{self.game_multipler:.2f}", True, self.multiplier_colour)
         text_rect = text.get_rect(midleft=(618, 205))
         surface.blit(text, text_rect)
 
@@ -108,7 +121,7 @@ class crash_game:
         pygame.draw.rect(surface, setting.dirty_white, (970, 112, 158, 148), 2, 10)
         if index.betting:
             text = setting.p3_game_font.render("BET", True, setting.dirty_white)
-        else :
+        else:
             text = setting.p3_game_font.render("CASHOUT", True, setting.dirty_white)
         text_rect = text.get_rect(center=(1049, 186))
         surface.blit(text, text_rect)
@@ -145,6 +158,13 @@ class crash_game:
                     else:
                         self.bet_control_colours[0] = setting.green_colour
                         self.bet_control[0] = False
+
+            elif self.rocket_countdown > 1:
+                if self.bet_control_colours[0] == setting.bright_orange: pass
+                else:
+                    self.bet_control_colours[0] = setting.bright_orange
+                    self.bet_control[0] = False
+
             else:
                 if 970 < mousePos_x < 1128 and 112 < mousePos_y < 260:
                     if self.bet_control_colours[0] == setting.bright_green: pass
@@ -157,15 +177,17 @@ class crash_game:
                         self.bet_control_colours[0] = setting.green_colour
                         self.bet_control[0] = False
         else:
-            if index.bet_overflow:
+            if index.bet_overflow or self.game_continue:
                 if self.bet_control_colours[0] == setting.red_colour: pass
                 else:
                     self.bet_control_colours[0] = setting.red_colour
                     self.bet_control[0] = False
-            if 970 < mousePos_x < 1128 and 112 < mousePos_y < 260:
+
+            elif 970 < mousePos_x < 1128 and 112 < mousePos_y < 260:
                 if self.bet_control_colours[0] != setting.bright_green:
                     self.bet_control[0] = True
                     self.bet_control_colours[0] = setting.bright_green
+
             else:
                 if self.bet_control_colours[0] == setting.green_colour: pass
                 else:
@@ -253,11 +275,15 @@ class crash_game:
                         elif index.game_running and not self.lose_conditioning and not self.cashout_conditioning:
                             savefile.GLOBAL_STATS["money"] += float(math.floor((float(index.original_bet) * self.game_multipler)*100)/100)
                             self.cashout_conditioning = True
-                            self.float_pass_tracker = False
                             self.glow_active = True
                             self.small_screen_outline_count = 0
                             index.game_running = False
-                            index.betting = True
+
+                            self.game_continue = True
+                            self.multiplier_colour = setting.highlight_yellow
+
+                            self.game_multipler_cashout = self.game_multipler
+                            self.game_outcome_bet = index.outcome_bet
                             savefile.save_game()
                             
                 elif (i == 1 or i == 2 or i == 3 or i == 4) and index.betting:
@@ -325,6 +351,7 @@ class crash_game:
         self.lose_warning = False
         self.rocket_countdown = 4
         self.cooldown_end_game_start = False
+        self.multiplier_colour = setting.dirty_white
 
         index.bet_overflow_checker()
 
@@ -395,6 +422,9 @@ class crash_game:
             index.game_running = False
             index.betting = True
 
+            self.game_continue = False
+            self.multiplier_colour = setting.bright_red
+
     def rocket_countdown_logic(self, surface):
         countdown_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
         text = setting.p3_game_font.render(f"{int(self.rocket_countdown//1)}", True, setting.dirty_white)
@@ -418,14 +448,14 @@ class crash_game:
         self.page_display(surface)
         self.betting_control_trigger()
         self.game_controls(surface)
-        if index.game_running:
+        if index.game_running or self.game_continue:
             if self.rocket_countdown > 1 :
                 self.rocket_countdown_logic(surface)
             else:
                 if self.game_time%1 == 0:
                     self.game_rocket_roll_step()
                 self.game_logic()
-        if (self.lose_conditioning or self.cashout_conditioning or index.game_running) and not self.rocket_countdown > 1:
+        if (self.lose_conditioning or self.cashout_conditioning or index.game_running or self.game_continue) and not self.rocket_countdown > 1:
             if not self.cooldown_end_game_start:
                 self.cooldown_end_game_start = True
             else:
