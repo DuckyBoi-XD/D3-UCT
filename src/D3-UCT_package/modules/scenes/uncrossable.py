@@ -368,7 +368,6 @@ class uncrossable_game:
             else:
                 index.outcome_bet = str(multiplyer[self.game_stage] * float(index.original_bet))
             savefile.GLOBAL_STATS["money"] -= float(index.original_bet)
-            savefile.UNCROSSABLE_STATS["money spent"] += float(index.original_bet)
 
             if "." in index.outcome_bet:
                 reg_value, decimal_value = str(index.outcome_bet).split(".")
@@ -449,6 +448,7 @@ class uncrossable_game:
             if savefile.GLOBAL_STATS["money peak"] < savefile.GLOBAL_STATS["money"]:
                 savefile.GLOBAL_STATS["money peak"] = savefile.GLOBAL_STATS["money"]
             savefile.GLOBAL_STATS["money peak"] += 1
+            savefile.save_game()
         else:
             self.game_stage += 1
             stepping = True
@@ -468,6 +468,7 @@ class uncrossable_game:
             savefile.UNCROSSABLE_STATS["money profit"] -= float(index.original_bet)
 
             savefile.GLOBAL_STATS["loses"] += 1
+            savefile.save_game()
 
 
     def action_button_key_code(self):
@@ -477,6 +478,7 @@ class uncrossable_game:
         elif index.game_running and not stepping and not self.lose_conditioning and not self.cashout_conditioning:
             if index.revolk_bet_leeway:
                 index.revolk_bet_leeway = False
+                savefile.UNCROSSABLE_STATS["money spent"] += float(index.original_bet)
                 savefile.save_game()
             self.game_float_action()
 

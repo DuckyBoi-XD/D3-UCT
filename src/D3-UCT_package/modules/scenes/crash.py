@@ -394,9 +394,8 @@ class crash_game:
             if savefile.GLOBAL_STATS["money peak"] < savefile.GLOBAL_STATS["money"]:
                 savefile.GLOBAL_STATS["money peak"] = savefile.GLOBAL_STATS["money"]
             savefile.GLOBAL_STATS["money peak"] += 1
-
-            
             savefile.save_game()
+            
         x_value = 250 + (self.game_time/12.5) * 650
         
         if self.game_time > 12.5:
@@ -446,6 +445,7 @@ class crash_game:
             savefile.CRASH_STATS["money profit"] -= float(index.original_bet)
 
             savefile.GLOBAL_STATS["loses"] += 1
+            savefile.save_game()
 
     def rocket_countdown_logic(self, surface):
         countdown_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
