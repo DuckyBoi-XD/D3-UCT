@@ -35,6 +35,9 @@ class crash_game:
         self.losing_time = 0
         self.lose_warning = False
 
+        self.rocket_countdown = 4
+        self.cooldown_end_game_start = False
+
     def page_display(self, surface):
         rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
         rect_surface.set_alpha(75)
@@ -320,6 +323,8 @@ class crash_game:
         animation.GA.loop = True
 
         self.lose_warning = False
+        self.rocket_countdown = 4
+        self.cooldown_end_game_start = False
 
         index.bet_overflow_checker()
 
@@ -390,19 +395,44 @@ class crash_game:
             index.game_running = False
             index.betting = True
 
+    def rocket_countdown_logic(self, surface):
+        countdown_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
+        text = setting.p3_game_font.render(f"{int(self.rocket_countdown//1)}", True, setting.dirty_white)
+        text_rect = text.get_rect(center=(600, 340))
+        countdown_surface.blit(text, text_rect)
+
+        if self.rocket_countdown%1 == 0:
+            scale_width = 1200 * 2
+            scale_height = 700 * 2
+        else:
+            scale_width = 1200 * (1+(self.rocket_countdown%1))
+            scale_height = 700 * (1+(self.rocket_countdown%1))
+
+        countdown_surface = pygame.transform.smoothscale(countdown_surface, (scale_width, scale_height))
+        surface_center = countdown_surface.get_rect(center=(600, 350))
+        surface.blit(countdown_surface, surface_center)
+
+        self.rocket_countdown -= 1/60
+
     def game_display(self, surface, dt):
         self.page_display(surface)
         self.betting_control_trigger()
         self.game_controls(surface)
         if index.game_running:
-            if self.game_time%1 == 0:
-                self.game_rocket_roll_step()
-            self.game_logic()
-        if self.lose_conditioning or self.cashout_conditioning or index.game_running:
-            pygame.draw.aalines(surface, setting.white, False, self.plus_trace_list, 5)
-            pygame.draw.aalines(surface, setting.white, False, self.trace_list, 5)
-            pygame.draw.aalines(surface, setting.white, False, self.minus_trace_list, 5)
-            animation.GA.animation_render(surface, dt, self.rocket_point, self.rocket_angle)
+            if self.rocket_countdown > 1 :
+                self.rocket_countdown_logic(surface)
+            else:
+                if self.game_time%1 == 0:
+                    self.game_rocket_roll_step()
+                self.game_logic()
+        if (self.lose_conditioning or self.cashout_conditioning or index.game_running) and not self.rocket_countdown > 1:
+            if not self.cooldown_end_game_start:
+                self.cooldown_end_game_start = True
+            else:
+                pygame.draw.aalines(surface, setting.white, False, self.plus_trace_list, 5)
+                pygame.draw.aalines(surface, setting.white, False, self.trace_list, 5)
+                pygame.draw.aalines(surface, setting.white, False, self.minus_trace_list, 5)
+                animation.GA.animation_render(surface, dt, self.rocket_point, self.rocket_angle)
 
         self.page_border(surface)
 
