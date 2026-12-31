@@ -314,6 +314,7 @@ class crash_game:
             else:
                 index.outcome_bet = str(self.game_multipler * float(index.original_bet))
             savefile.GLOBAL_STATS["money"] -= float(index.original_bet)
+            savefile.CRASH_STATS["money spent"] += float(index.original_bet)
             savefile.save_game()
 
             if "." in index.outcome_bet:
@@ -383,6 +384,18 @@ class crash_game:
             self.glow_active = True
             self.small_screen_outline_count = 0
             index.game_running = False
+
+            savefile.CRASH_STATS["wins"] += 1
+            savefile.CRASH_STATS["rounds"] += 1
+            savefile.CRASH_STATS["money won"] += float(index.original_bet)
+            savefile.CRASH_STATS["money profit"] += float(index.original_bet)
+
+            savefile.GLOBAL_STATS["wins"] += 1
+            if savefile.GLOBAL_STATS["money peak"] < savefile.GLOBAL_STATS["money"]:
+                savefile.GLOBAL_STATS["money peak"] = savefile.GLOBAL_STATS["money"]
+            savefile.GLOBAL_STATS["money peak"] += 1
+
+            
             savefile.save_game()
         x_value = 250 + (self.game_time/12.5) * 650
         
@@ -427,6 +440,12 @@ class crash_game:
             self.game_continue = False
             self.multiplier_colour = setting.bright_red
             self.small_screen_outline_count = 0
+
+            savefile.CRASH_STATS["loses"] += 1
+            savefile.CRASH_STATS["rounds"] += 1
+            savefile.CRASH_STATS["money profit"] -= float(index.original_bet)
+
+            savefile.GLOBAL_STATS["loses"] += 1
 
     def rocket_countdown_logic(self, surface):
         countdown_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
