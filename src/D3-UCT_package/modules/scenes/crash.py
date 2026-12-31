@@ -274,8 +274,7 @@ class crash_game:
 
     def bet_pass(self):
         if not index.bet_overflow:
-            if self.lose_conditioning or self.cashout_conditioning:
-                self.game_reset_var_assignment()
+            self.game_reset_var_assignment()
 
             index.betting = False
             index.game_running = True
@@ -319,6 +318,7 @@ class crash_game:
         self.minus_trace_list = [[249, 601]]
         self.game_time = 0
         self.game_frame_time = 0
+        self.game_multipler = 1.00
         animation.GA.current_animation = animation.GA.fly_frames
         animation.GA.loop = True
 
