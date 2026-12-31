@@ -42,6 +42,8 @@ class crash_game:
         self.game_continue = False
         self.multiplier_colour = setting.dirty_white
 
+        self.small_screen_outline_count = 60
+
     def page_display(self, surface):
         rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
         rect_surface.set_alpha(75)
@@ -424,6 +426,7 @@ class crash_game:
 
             self.game_continue = False
             self.multiplier_colour = setting.bright_red
+            self.small_screen_outline_count = 0
 
     def rocket_countdown_logic(self, surface):
         countdown_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
@@ -444,7 +447,43 @@ class crash_game:
 
         self.rocket_countdown -= 1/60
 
+    def small_screen_outline_change(self, colour):
+        if self.small_screen_outline_count == 0:
+            colour_compare = colour
+            self.colour_steps = []
+            for i in range(3):
+                colour_step_value = (self.small_screen_outline_colour[i] - colour_compare[i])/5
+                self.colour_steps.append(colour_step_value)
+            if len(self.colour_steps) == 4:
+                self.colour_steps = self.colour_steps[:3]
+
+        elif self.small_screen_outline_count == 15:
+            self.colour_steps = []
+            for i in range(3):
+                colour_step_value = (self.small_screen_outline_colour[i] - 255)/44
+                self.colour_steps.append(colour_step_value)
+            if len(self.colour_steps) == 4:
+                self.colour_steps = self.colour_steps[:3]
+
+        if self.small_screen_outline_count < 5 or 15 < self.small_screen_outline_count <= 60:
+            for index_var, _ in enumerate(self.small_screen_outline_colour):
+                self.small_screen_outline_colour[index_var] -= self.colour_steps[index_var]
+                if self.small_screen_outline_colour[index_var] > 255:
+                    self.small_screen_outline_colour[index_var] = 255
+        
+        self.small_screen_outline_count += 1
+
     def game_display(self, surface, dt):
+        if self.small_screen_outline_count != 60:
+            if self.cashout_conditioning and self.lose_conditioning:
+                self.small_screen_outline_change(setting.highlight_yellow)
+            elif self.cashout_conditioning:
+                self.small_screen_outline_change(setting.bright_green)
+            elif self.lose_conditioning:
+                self.small_screen_outline_change(setting.bright_red)
+        else:
+            self.glow_active = False
+
         self.page_display(surface)
         self.betting_control_trigger()
         self.game_controls(surface)
