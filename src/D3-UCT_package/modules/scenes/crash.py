@@ -18,7 +18,7 @@ class crash_game:
         self.game_frame_time = 0
         self.game_time = self.game_frame_time/60
 
-        self.game_multipler = math.floor(math.exp(0.17661 * self.game_time)*100)/100
+        self.game_multipler = math.floor(math.exp(math.log(200) * (self.game_time/30) ** 1.5)*100)/100
 
         self.lose_conditioning = False
         self.cashout_conditioning = False
@@ -315,6 +315,7 @@ class crash_game:
         self.plus_trace_list = [[251, 599]]
         self.minus_trace_list = [[249, 601]]
         self.game_time = 0
+        self.game_frame_time = 0
         animation.GA.current_animation = animation.GA.fly_frames
         animation.GA.loop = True
 
@@ -325,21 +326,20 @@ class crash_game:
     def page_border(self, surface):
         pygame.draw.rect(surface, setting.dirty_white, (45, 85, 1110, 575), 10, 25)
 
-    def game_rocket_roll(self):
+    def game_rocket_roll_step(self):
         roll = random.random()
-        if roll < chance[int(self.game_time//1)]:
-            print("PASS")
-            pass
-        else:
-            print("WARNING")
-            decimal_place_value = float(f"{random.random():.2f}")
-            self.lose_warning = True
-            self.losing_time = self.game_time//1 + decimal_place_value
+        if self.game_time >= 1:
+            if roll < chance[int(self.game_time//1)]:
+                pass
+            else:
+                decimal_place_value = float(f"{random.random():.2f}")
+                self.lose_warning = True
+                self.losing_time = self.game_time//1 + decimal_place_value
 
 
     def game_logic(self):
         self.game_time = self.game_frame_time/60
-        self.game_multipler = math.exp(math.log(200) * (self.game_time/30) ** 1.5)
+        self.game_multipler = math.floor(math.exp(math.log(200) * (self.game_time/30) ** 1.5)*100)/100
 
         if self.game_multipler >= 200:
             self.game_multipler = 200.00
@@ -383,9 +383,9 @@ class crash_game:
         self.game_frame_time += 1
 
         if self.game_time >= self.losing_time and self.lose_warning == True:
-            print("LOSE")
             self.lose_conditioning = True
             animation.GA.current_animation = animation.GA.expload_frames
+            animation.GA.duck_index = 0
             animation.GA.loop = False
             index.game_running = False
             index.betting = True
@@ -396,7 +396,7 @@ class crash_game:
         self.game_controls(surface)
         if index.game_running:
             if self.game_time%1 == 0:
-                self.game_rocket_roll()
+                self.game_rocket_roll_step()
             self.game_logic()
         if self.lose_conditioning or self.cashout_conditioning or index.game_running:
             pygame.draw.aalines(surface, setting.white, False, self.plus_trace_list, 5)
