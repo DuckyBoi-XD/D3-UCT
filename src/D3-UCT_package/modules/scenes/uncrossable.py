@@ -74,7 +74,7 @@ class uncrossable_game:
 
         wallet = index.bet_simplificator(str(savefile.GLOBAL_STATS["money"]))
 
-        text = setting.p1_game_font.render(f"Money: {wallet}", True, setting.dirty_white)
+        text = setting.p1_game_font.render(f"Money: ${wallet}", True, setting.dirty_white)
         text_rect = text.get_rect(midleft=(280, 140))
         surface.blit(text, text_rect)
 
@@ -120,7 +120,7 @@ class uncrossable_game:
             index.outcome_bet = "0.00"
 
         if index.outcome_bet == "___" or index.outcome_bet[-1].isalpha():
-            text = setting.p1_game_font.render(f"{index.outcome_bet}", True, setting.bright_green)
+            text = setting.p1_game_font.render(f"${index.outcome_bet}", True, setting.bright_green)
         else:
             text = setting.p1_game_font.render(f"{index.bet_simplificator(index.outcome_bet)}", True, setting.bright_green)
         text_rect = text.get_rect(center=(600, 230))

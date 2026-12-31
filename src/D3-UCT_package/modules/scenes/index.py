@@ -233,7 +233,11 @@ def page_display_stats(surface):
         surface.blit(text, text_box)
 
         for indexb, ib in enumerate(stats_list):
-            text = setting.p1_casino_font.render(stats_names[indexb] + str(ia[1][ib]), True, setting.white)
+            number = f"{(ia[1][ib]):,.2f}"
+            if indexb >= 3:
+                text = setting.p1_casino_font.render(stats_names[indexb]+ " $" + number, True, setting.white)
+            else:
+                text = setting.p1_casino_font.render(stats_names[indexb] + number, True, setting.white)
             text_box = text.get_rect(midleft=display_pos[indexa][indexb+1])
             surface.blit(text, text_box)   
 

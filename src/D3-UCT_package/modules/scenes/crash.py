@@ -55,7 +55,7 @@ class crash_game:
 
         wallet = index.bet_simplificator(str(savefile.GLOBAL_STATS["money"]))
 
-        text = setting.p1_game_font.render(f"Money: {wallet}", True, setting.dirty_white)
+        text = setting.p1_game_font.render(f"Money: ${wallet}", True, setting.dirty_white)
         text_rect = text.get_rect(midleft=(280, 140))
         surface.blit(text, text_rect)
 
@@ -64,11 +64,11 @@ class crash_game:
         surface.blit(text, text_rect)
 
         if self.cashout_conditioning:
-            text = setting.p1_game_font.render(f"Multiplier: {self.game_multipler_cashout}", True, setting.dirty_white)
+            text = setting.p1_game_font.render(f"Multiplier: {self.game_multipler_cashout}x", True, setting.dirty_white)
             text_rect = text.get_rect(midright=(920, 140))
             surface.blit(text, text_rect)
 
-            text = setting.p1_game_font.render(f"Outcome: {self.game_outcome_bet}", True, setting.dirty_white)
+            text = setting.p1_game_font.render(f"Outcome: ${self.game_outcome_bet}", True, setting.dirty_white)
             text_rect = text.get_rect(midright=(920, 170))
             surface.blit(text, text_rect)
 
@@ -110,9 +110,9 @@ class crash_game:
             index.outcome_bet = "0.00"
 
         if index.outcome_bet == "___" or index.outcome_bet[-1].isalpha():
-            text = setting.p1_game_font.render(f"{index.outcome_bet}", True, setting.bright_green)
+            text = setting.p1_game_font.render(f"${index.outcome_bet}", True, setting.bright_green)
         else:
-            text = setting.p1_game_font.render(f"{index.bet_simplificator(index.outcome_bet)}", True, setting.bright_green)
+            text = setting.p1_game_font.render(f"${index.bet_simplificator(index.outcome_bet)}", True, setting.bright_green)
         text_rect = text.get_rect(center=(600, 230))
         surface.blit(text, text_rect)
 
@@ -283,7 +283,7 @@ class crash_game:
                             self.multiplier_colour = setting.highlight_yellow
 
                             self.game_multipler_cashout = self.game_multipler
-                            self.game_outcome_bet = index.outcome_bet
+                            self.game_outcome_bet = index.bet_simplificator(index.outcome_bet)
                             savefile.save_game()
                             
                 elif (i == 1 or i == 2 or i == 3 or i == 4) and index.betting:
