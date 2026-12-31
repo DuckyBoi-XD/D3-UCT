@@ -99,7 +99,7 @@ class crash_game:
         if index.outcome_bet == "___" or index.outcome_bet[-1].isalpha():
             text = setting.p1_game_font.render(f"{index.outcome_bet}", True, setting.bright_green)
         else:
-            text = setting.p1_game_font.render(f"{math.floor(float(index.outcome_bet)*100)/100:.2f}", True, setting.bright_green)
+            text = setting.p1_game_font.render(f"{index.bet_simplificator(index.outcome_bet)}", True, setting.bright_green)
         text_rect = text.get_rect(center=(600, 230))
         surface.blit(text, text_rect)
 
