@@ -127,7 +127,7 @@ class pygame_function:
             index.game_option_buttons(GV.display)
             
         elif GV.gamemode == "tower":
-            tower.page_display(GV.display)
+            tower.TG.game_display(GV.display, self.dt)
             index.game_option_buttons(GV.display)
 
         pygame.display.flip()
