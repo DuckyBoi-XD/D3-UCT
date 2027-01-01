@@ -50,7 +50,7 @@ class crash_game:
         pygame.draw.rect(rect_surface, (0, 0, 0), (10, 10, 1180, 680))
         surface.blit(rect_surface, (0, 0))
 
-        pygame.draw.rect(surface, setting.space_black, (45, 85, 1110, 575))
+        pygame.draw.rect(surface, setting.space_black, (45, 85, 1110, 575), 0, 20)
 
         pygame.draw.rect(surface, setting.soft_black, (250, 110, 700, 150), 0, 20)
         pygame.draw.rect(surface, self.small_screen_outline_colour, (250, 110, 700, 150), 5, 20)

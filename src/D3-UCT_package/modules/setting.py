@@ -20,6 +20,8 @@ gold = (255, 195, 0)
 
 soft_black = (10, 10, 10)
 space_black = (10, 10, 30)
+mid_grey = (163, 163, 163)
+dark_grey = (36, 36, 36)
 
 sea_mist = (166, 220, 239)
 tropical_blue = (120, 200, 232)

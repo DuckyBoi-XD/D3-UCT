@@ -24,13 +24,15 @@ class tower_game:
 
         self.small_screen_outline_count = 60
 
+        self.game_squares = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
+
     def page_display(self, surface):
         rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
         rect_surface.set_alpha(75)
         pygame.draw.rect(rect_surface, (0, 0, 0), (10, 10, 1180, 680))
         surface.blit(rect_surface, (0, 0))
 
-        pygame.draw.rect(surface, setting.space_black, (45, 85, 1110, 575))
+        pygame.draw.rect(surface, setting.mid_grey, (45, 85, 1110, 575), 0, 20)
 
         pygame.draw.rect(surface, setting.soft_black, (250, 110, 700, 150), 0, 20)
         pygame.draw.rect(surface, self.small_screen_outline_colour, (250, 110, 700, 150), 5, 20)
@@ -89,7 +91,25 @@ class tower_game:
         text_rect = text.get_rect(center=(600, 230))
         surface.blit(text, text_rect)
 
+    def game_logic(self):
+        pass
+
+    def game_working_display(self, surface):
+        pygame.draw.rect(surface, setting.dark_grey, (330, 300, 540, 330), 0, 10)
+
+        for indexa, ia in enumerate(self.game_squares):
+            for indexb, ib in enumerate (ia):
+                x_value = (indexa*70) + ((indexa*2)*10) + 10 + 330
+                y_value = (indexb*70) + (indexb*10) + 10 + 300
+                pygame.draw.rect(surface, setting.dirty_white, (x_value, y_value, 70, 70), 0, 5)
+
+    def page_border(self, surface):
+        pygame.draw.rect(surface, setting.dirty_white, (45, 85, 1110, 575), 10, 25)
+
     def game_display(self, surface, dt):
         self.page_display(surface)
+        self.game_working_display(surface)
+        self.page_border(surface)
+
 
 TG = tower_game()
