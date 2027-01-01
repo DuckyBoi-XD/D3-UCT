@@ -356,6 +356,11 @@ class crash_game:
         self.cooldown_end_game_start = False
         self.multiplier_colour = setting.dirty_white
 
+        self.small_screen_outline_colour = [255, 255, 255]
+        self.small_screen_outline_count = 60
+        self.glow_active = False
+        self.colour_steps = []
+
         index.bet_overflow_checker()
 
     def page_border(self, surface):
@@ -395,7 +400,7 @@ class crash_game:
                 savefile.GLOBAL_STATS["money peak"] = savefile.GLOBAL_STATS["money"]
             savefile.GLOBAL_STATS["money peak"] += 1
             savefile.save_game()
-            
+
         x_value = 250 + (self.game_time/12.5) * 650
         
         if self.game_time > 12.5:
@@ -429,7 +434,6 @@ class crash_game:
         self.game_frame_time += 1
 
         if self.game_time >= self.losing_time and self.lose_warning == True:
-            self.lose_conditioning = True
             animation.GA.current_animation = animation.GA.expload_frames
             animation.GA.duck_index = 0
             animation.GA.loop = False
@@ -437,15 +441,23 @@ class crash_game:
             index.betting = True
 
             self.game_continue = False
-            self.multiplier_colour = setting.bright_red
-            self.small_screen_outline_count = 0
 
-            savefile.CRASH_STATS["loses"] += 1
-            savefile.CRASH_STATS["rounds"] += 1
-            savefile.CRASH_STATS["money profit"] -= float(index.original_bet)
+            if not self.cashout_conditioning:
+                self.lose_conditioning = True
+                self.multiplier_colour = setting.bright_red 
+                self.small_screen_outline_count = 0
+                savefile.GLOBAL_STATS["loses"] += 1
+                savefile.CRASH_STATS["loses"] += 1
+                savefile.CRASH_STATS["rounds"] += 1
+                savefile.UNCROSSABLE_STATS["money profit"] -= float(index.original_bet)
+            else:
+                self.lose_conditioning = True
+                self.multiplier_colour = setting.highlight_yellow
+                self.small_screen_outline_count = 0
+                self.colour_steps = []
 
-            savefile.GLOBAL_STATS["loses"] += 1
             savefile.save_game()
+
 
     def rocket_countdown_logic(self, surface):
         countdown_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
@@ -496,10 +508,14 @@ class crash_game:
         if self.small_screen_outline_count != 60:
             if self.cashout_conditioning and self.lose_conditioning:
                 self.small_screen_outline_change(setting.highlight_yellow)
-            elif self.cashout_conditioning:
-                self.small_screen_outline_change(setting.bright_green)
             elif self.lose_conditioning:
                 self.small_screen_outline_change(setting.bright_red)
+            elif self.cashout_conditioning:
+                self.small_screen_outline_change(setting.bright_green)
+            elif self.glow_active:
+                self.small_screen_outline_change(setting.highlight_yellow)
+            else:
+                self.small_screen_outline_change((255, 255, 255))
         else:
             self.glow_active = False
 

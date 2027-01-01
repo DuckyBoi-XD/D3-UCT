@@ -48,7 +48,8 @@ class uncrossable_game:
         self.lose_conditioning = False
         self.cashout_conditioning = False
 
-        self.step_check_process = False        
+        self.step_check_process = False     
+        self.lose_glow_started = False   
     def page_display(self, surface):
         rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
         rect_surface.set_alpha(75)
@@ -396,6 +397,13 @@ class uncrossable_game:
         animation.GA.current_animation = animation.GA.float_frames
         animation.GA.duck_index = 0
 
+        self.small_screen_outline_colour = [255, 255, 255]
+        self.small_screen_outline_count = 60
+        self.glow_active = False
+        self.colour_steps = []
+
+        self.lose_glow_started = False
+
         index.bet_overflow_checker()
 
     def button_action_logic(self):
@@ -461,13 +469,12 @@ class uncrossable_game:
             self.fall_values = (duck_game_pos[self.game_stage][1])
             self.lose_conditioning = True
             self.float_pass_tracker = False
-            self.small_screen_outline_count = 0
+            self.lose_glow_started
 
+            savefile.GLOBAL_STATS["loses"] += 1
             savefile.UNCROSSABLE_STATS["loses"] += 1
             savefile.UNCROSSABLE_STATS["rounds"] += 1
             savefile.UNCROSSABLE_STATS["money profit"] -= float(index.original_bet)
-
-            savefile.GLOBAL_STATS["loses"] += 1
             savefile.save_game()
 
 
@@ -525,13 +532,21 @@ class uncrossable_game:
             self.glow_active = True
             self.small_screen_outline_count = 0
 
+        if self.lose_conditioning and fall_stepping and not stepping and not self.lose_glow_started:
+            self.lose_glow_started = True
+            self.glow_active = False
+            self.small_screen_outline_count = 0
+            self.colour_steps = []
+
         if self.small_screen_outline_count != 60:
             if self.cashout_conditioning:
                 self.small_screen_outline_change(setting.bright_green)
             elif self.lose_conditioning and fall_stepping and not stepping:
                 self.small_screen_outline_change(setting.bright_red)
-            elif self.glow_active and not self.lose_conditioning:
+            elif self.glow_active:
                 self.small_screen_outline_change(setting.highlight_yellow)
+            else:
+                self.small_screen_outline_change((255, 255, 255))
         else:
             self.glow_active = False
         
