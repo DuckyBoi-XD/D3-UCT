@@ -7,7 +7,7 @@ pygame.font.init()
 
 class tower_game:
     def __init__(self):
-        self.multiplier_list = (1.5, 1.75, 3.5, 7, 28, 112)
+        self.multiplier_list = (1, 1.5, 2, 4, 10, 40, 120)
 
         self.small_screen_outline_colour = [255, 255, 255]
         self.confimation_colour = setting.dirty_white
@@ -190,6 +190,12 @@ class tower_game:
 
                     if not button_hover_change:
                         self.game_button_hover = 4
+                        for indexa, _ in enumerate(self.game_squares[self.game_stage]):
+                            self.game_squares[self.game_stage][indexa] = 2
+                else:
+                    self.game_button_hover = 4
+                    for indexa, _ in enumerate(self.game_squares[self.game_stage]):
+                        self.game_squares[self.game_stage][indexa] = 2
 
         else:
             if index.bet_overflow:
@@ -311,8 +317,12 @@ class tower_game:
             for i in self.game_button_seed[self.game_stage]:
                 if self.game_button_hover == i:
                     self.lose_conditioning = True
+                    for indexa, ia in enumerate(self.game_button_seed):
+                        for _, ib in enumerate(ia):
+                            self.game_squares[indexa][ib] = 4
                     break
             if not self.lose_conditioning:
+                self.game_squares[self.game_stage][self.game_button_hover] = 3
                 self.game_stage += 1
                 self.game_multipler = self.multiplier_list[self.game_stage]
 
@@ -398,12 +408,14 @@ class tower_game:
                         self.game_squares[self.game_stage][indexa] = 2
 
             for indexa in range(self.game_stage+1, 6):
-                for indexb, _ in enumerate(self.game_squares[indexa]):
-                    self.game_squares[indexa][indexb] = 0
+                for indexb, ia in enumerate(self.game_squares[indexa]):
+                    if ia != 3 and ia != 4:
+                        self.game_squares[indexa][indexb] = 0
 
             for indexa in range(self.game_stage):
-                for indexb, _ in enumerate(self.game_squares[indexa]):
-                    self.game_squares[indexa][indexb] = 5
+                for indexb, ia in enumerate(self.game_squares[indexa]):
+                    if ia != 3 and ia != 4:
+                        self.game_squares[indexa][indexb] = 5
 
     def game_working_display(self, surface):
         pygame.draw.rect(surface, setting.dark_grey, (320, 280, 560, 350), 0, 10)
@@ -415,14 +427,16 @@ class tower_game:
                 if ib == 0: # Rest
                     pygame.draw.rect(surface, setting.dirty_white, (x_value, y_value, 70, 70), 0, 5)
                 elif ib == 1: # Highlight-Option
-                    pygame.draw.rect(surface, setting.green_colour, (x_value, y_value, 70, 70), 0, 5)
+                    pygame.draw.rect(surface, setting.selecting_yellow, (x_value, y_value, 70, 70), 0, 5)
                 elif ib == 2: # Highlight-Row
                     pygame.draw.rect(surface, setting.yellow_colour, (x_value, y_value, 70, 70), 0, 5)
                 elif ib == 3: # Correct-Guess
                     pygame.draw.rect(surface, setting.bright_green, (x_value, y_value, 70, 70), 0, 5)
-                elif ib == 4: # Wrong-Guess
+                elif ib == 4: # Losing-Squares
                     pygame.draw.rect(surface, setting.bright_red, (x_value, y_value, 70, 70), 0, 5)
                 elif ib == 5: # Past
+                    pygame.draw.rect(surface, setting.oblivious_grey, (x_value, y_value, 70, 70), 0, 5)
+                elif ib == 6: # Wrong-Square
                     pygame.draw.rect(surface, setting.oblivious_grey, (x_value, y_value, 70, 70), 0, 5)
 
     def page_border(self, surface):
