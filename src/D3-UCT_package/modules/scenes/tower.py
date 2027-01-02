@@ -27,6 +27,7 @@ class tower_game:
         self.hover_square_row_values = (340, 430, 520, 610, 700, 790)
         self.game_roll_start = False
         self.game_button_seed = ([0], [0], [0, 0], [0, 0], [0, 0, 0], [0, 0, 0])
+        self.game_button_hover = 4
 
     def page_display(self, surface):
         rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
@@ -156,23 +157,39 @@ class tower_game:
                         self.bet_control_colours[0] = setting.green_colour
                         self.bet_control[0] = False
 
+                button_hover_change = False
                 pos_x_value = self.hover_square_row_values[self.game_stage]
                 if pos_x_value < mousePos_x < pos_x_value+70:
                     if 300 < mousePos_y < 370:
                         self.game_squares[self.game_stage][0] = 1
-                    else: self.game_squares[self.game_stage][0] = 2
+                        self.game_button_hover = 0
+                        button_hover_change = True
+                    else: 
+                        self.game_squares[self.game_stage][0] = 2
 
                     if 380 < mousePos_y < 450:
                         self.game_squares[self.game_stage][1] = 1
-                    else: self.game_squares[self.game_stage][1] = 2
+                        self.game_button_hover = 1
+                    else: 
+                        self.game_squares[self.game_stage][1] = 2
+                        button_hover_change = True
 
                     if 460 < mousePos_y < 530:
                         self.game_squares[self.game_stage][2] = 1
-                    else: self.game_squares[self.game_stage][2] = 2
+                        self.game_button_hover = 2
+                    else: 
+                        self.game_squares[self.game_stage][2] = 2
+                        button_hover_change = True
 
                     if 540 < mousePos_y < 610:
                         self.game_squares[self.game_stage][3] = 1
-                    else: self.game_squares[self.game_stage][3] = 2
+                        self.game_button_hover = 3
+                    else: 
+                        self.game_squares[self.game_stage][3] = 2
+                        button_hover_change = True
+
+                    if not button_hover_change:
+                        self.game_button_hover = 4
 
         else:
             if index.bet_overflow:
@@ -289,7 +306,19 @@ class tower_game:
                     elif i == 4:
                         index.original_bet = str(f"{math.floor((savefile.GLOBAL_STATS['money']/50)*100)/100:.2f}")
                     
-                    self.bet_pass()      
+                    self.bet_pass()
+
+        if self.game_button_hover != 4:
+            print("TRIGGER")
+            for i in self.game_button_seed[self.game_stage]:
+                if self.game_button_hover == i:
+                    print("LOSE")
+                    self.lose_conditioning = True
+                    break
+            if not self.lose_conditioning:
+                print("WIN")
+                self.game_stage += 1
+                self.game_multipler = self.multiplier_list[self.game_stage]
 
     def bet_pass(self):
         if not index.bet_overflow:
@@ -324,7 +353,7 @@ class tower_game:
             index.outcome_bet = index.bet_simplificator(index.outcome_bet)
 
     def game_reset_var_assignment(self):
-        self.game_stage = 3
+        self.game_stage = 0
 
         self.lose_conditioning = False
         self.cashout_conditioning = False
@@ -346,6 +375,8 @@ class tower_game:
 
     def game_logic(self):
         if index.game_running:
+
+            '''game seed roll'''
             if self.game_roll_start:
                 self.game_roll_start = False
 
@@ -361,6 +392,8 @@ class tower_game:
                                 self.game_button_seed[indexa][indexb] = random_number
                                 break
                 print(self.game_button_seed)
+
+            '''colouring the squares'''   
             if 2 in self.game_squares[self.game_stage]:
                 pass
             else:
@@ -386,7 +419,7 @@ class tower_game:
                 if ib == 0: # Rest
                     pygame.draw.rect(surface, setting.dirty_white, (x_value, y_value, 70, 70), 0, 5)
                 elif ib == 1: # Highlight-Option
-                    pygame.draw.rect(surface, setting.highlight_yellow, (x_value, y_value, 70, 70), 0, 5)
+                    pygame.draw.rect(surface, setting.green_colour, (x_value, y_value, 70, 70), 0, 5)
                 elif ib == 2: # Highlight-Row
                     pygame.draw.rect(surface, setting.yellow_colour, (x_value, y_value, 70, 70), 0, 5)
                 elif ib == 3: # Correct-Guess
