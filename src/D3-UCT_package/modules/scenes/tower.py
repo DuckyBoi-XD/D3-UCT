@@ -26,7 +26,7 @@ class tower_game:
         self.game_squares = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
         self.hover_square_row_values = (340, 430, 520, 610, 700, 790)
         self.game_roll_start = False
-        self.game_button_seed = ([0], [0], [0, 0], [0, 0], [0, 0, 0], [0, 0, 0])
+        self.game_button_seed = ([4], [4], [4, 4], [4, 4], [4, 4, 4], [4, 4, 4])
         self.game_button_hover = 4
 
     def page_display(self, surface):
@@ -298,6 +298,15 @@ class tower_game:
                         self.glow_active = True
                         self.small_screen_outline_count = 0
                         index.game_running = False
+                        index.betting = True
+
+                        for indexa, ia in enumerate(self.game_button_seed):
+                            for _, ib in enumerate(ia):
+                                self.game_squares[indexa][ib] = 4
+                        for indexa, ia in enumerate(self.game_squares):
+                            for indexb, ib in enumerate(ia):
+                                if ib not in (3, 4, 6):
+                                    self.game_squares[indexa][indexb] = 5
 
                         savefile.save_game()
                             
@@ -316,15 +325,25 @@ class tower_game:
         if self.game_button_hover != 4:
             for i in self.game_button_seed[self.game_stage]:
                 if self.game_button_hover == i:
+                    self.game_squares[self.game_stage][self.game_button_hover] = 6
                     self.lose_conditioning = True
+                    index.betting = True
+
                     for indexa, ia in enumerate(self.game_button_seed):
                         for _, ib in enumerate(ia):
-                            self.game_squares[indexa][ib] = 4
+                            if self.game_squares[indexa][ib] != 6:
+                                self.game_squares[indexa][ib] = 4
+                    for indexa, ia in enumerate(self.game_squares):
+                        for indexb, ib in enumerate(ia):
+                            if ib not in (3, 4, 6):
+                                self.game_squares[indexa][indexb] = 5
                     break
             if not self.lose_conditioning:
                 self.game_squares[self.game_stage][self.game_button_hover] = 3
                 self.game_stage += 1
                 self.game_multipler = self.multiplier_list[self.game_stage]
+
+                index.outcome_bet = str(self.multiplier_list[self.game_stage] * float(index.original_bet))
 
     def bet_pass(self):
         if not index.bet_overflow:
@@ -377,10 +396,14 @@ class tower_game:
         self.glow_active = False
         self.colour_steps = []
 
+        self.game_squares = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
+        self.game_button_seed = ([4], [4], [4, 4], [4, 4], [4, 4, 4], [4, 4, 4])
+        self.game_button_hover = 4
+
         index.bet_overflow_checker()
 
     def game_logic(self):
-        if index.game_running:
+        if index.game_running and not self.lose_conditioning:
 
             '''game seed roll'''
             if self.game_roll_start:
@@ -437,7 +460,7 @@ class tower_game:
                 elif ib == 5: # Past
                     pygame.draw.rect(surface, setting.oblivious_grey, (x_value, y_value, 70, 70), 0, 5)
                 elif ib == 6: # Wrong-Square
-                    pygame.draw.rect(surface, setting.oblivious_grey, (x_value, y_value, 70, 70), 0, 5)
+                    pygame.draw.rect(surface, setting.red_colour, (x_value, y_value, 70, 70), 0, 5)
 
     def page_border(self, surface):
         pygame.draw.rect(surface, setting.dirty_white, (45, 85, 1110, 575), 10, 25)
