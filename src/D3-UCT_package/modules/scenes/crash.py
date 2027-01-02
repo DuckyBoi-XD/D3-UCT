@@ -337,7 +337,6 @@ class crash_game:
         self.lose_conditioning = False
         self.cashout_conditioning = False
 
-        animation.GA.current_animation = animation.GA.fly_frames
         animation.GA.duck_index = 0
 
         self.rocket_point = ()

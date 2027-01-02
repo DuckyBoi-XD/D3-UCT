@@ -111,6 +111,8 @@ class pygame_function:
                         uncrossable.UG.button_action_logic()
                     elif GV.gamemode == "crash":
                         crash.CG.button_action_logic()
+                    elif GV.gamemode == "tower":
+                        tower.TG.button_action_logic()
                                     
                     
     def on_render(self):
