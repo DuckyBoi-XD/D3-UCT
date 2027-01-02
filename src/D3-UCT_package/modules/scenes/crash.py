@@ -271,23 +271,22 @@ class crash_game:
         for i, value in enumerate(self.bet_control):
             if value:
                 if i == 0:
-                    if i == 0:
-                        if index.betting:
-                            self.bet_pass()
-                        elif index.game_running and not self.lose_conditioning and not self.cashout_conditioning:
-                            savefile.GLOBAL_STATS["money"] += float(math.floor((float(index.original_bet) * self.game_multipler)*100)/100)
-                            self.cashout_conditioning = True
-                            self.glow_active = True
-                            self.small_screen_outline_count = 0
-                            index.game_running = False
+                    if index.betting:
+                        self.bet_pass()
+                    elif index.game_running and not self.lose_conditioning and not self.cashout_conditioning:
+                        savefile.GLOBAL_STATS["money"] += float(math.floor((float(index.original_bet) * self.game_multipler)*100)/100)
+                        self.cashout_conditioning = True
+                        self.glow_active = True
+                        self.small_screen_outline_count = 0
+                        index.game_running = False
 
-                            self.game_continue = True
-                            self.multiplier_colour = setting.highlight_yellow
+                        self.game_continue = True
+                        self.multiplier_colour = setting.highlight_yellow
 
-                            self.game_multipler_cashout = self.game_multipler
-                            self.game_outcome_bet = index.bet_simplificator(index.outcome_bet)
-                            savefile.save_game()
-                            
+                        self.game_multipler_cashout = self.game_multipler
+                        self.game_outcome_bet = index.bet_simplificator(index.outcome_bet)
+                        savefile.save_game()
+                        
                 elif (i == 1 or i == 2 or i == 3 or i == 4) and index.betting:
                     if i == 1:
                         index.original_bet = str(f"{math.floor(savefile.GLOBAL_STATS['money']*100)/100:.2f}")

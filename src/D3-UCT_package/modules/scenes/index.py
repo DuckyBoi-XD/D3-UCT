@@ -53,32 +53,6 @@ def bet_simplificator(ob):
         else:
             if len(value) == 3 or len(value) == 2 or len(value) == 1:
                 return f"{float(math.floor(float(ob)*100)/100):.2f}"
-        '''
-        simplified_value = ob.replace(".", "")
-        if len(simplified_value) >= 6:
-            
-        if "." in ob:
-            if len(value) <= 3:
-                if len(decimal_value) != 2:
-                    amount_decimal_factor = len(decimal_value) - 2
-                    if amount_decimal_factor > 0:
-                        pass #remove
-                    elif amount_decimal_factor < 0:
-                        for i in range(abs(amount_decimal_factor)):
-                            pass #add
-                    
-                    if adding_decimal_point > 0:
-                        decimal_value = decimal_value[:2]
-                    elif adding_decimal_point < 0:
-                        for i in range(abs(adding_decimal_point)):
-                            decimal_value += "0"
-                    
-            return 
-        else:
-            value = ob
-            decimal_value = "00"
-
-        '''
 
 def bet_overflow_checker():
     global original_bet, bet_overflow, bet_indicating_colour

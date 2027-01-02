@@ -284,17 +284,16 @@ class tower_game:
         for i, value in enumerate(self.bet_control):
             if value:
                 if i == 0:
-                    if i == 0:
-                        if index.betting:
-                            self.bet_pass()
-                        elif index.game_running and not self.lose_conditioning and not self.cashout_conditioning:
-                            savefile.GLOBAL_STATS["money"] += float(math.floor((float(index.original_bet) * self.game_multipler)*100)/100)
-                            self.cashout_conditioning = True
-                            self.glow_active = True
-                            self.small_screen_outline_count = 0
-                            index.game_running = False
+                    if index.betting:
+                        self.bet_pass()
+                    elif index.game_running and not self.lose_conditioning and not self.cashout_conditioning:
+                        savefile.GLOBAL_STATS["money"] += float(math.floor((float(index.original_bet) * self.game_multipler)*100)/100)
+                        self.cashout_conditioning = True
+                        self.glow_active = True
+                        self.small_screen_outline_count = 0
+                        index.game_running = False
 
-                            savefile.save_game()
+                        savefile.save_game()
                             
                 elif (i == 1 or i == 2 or i == 3 or i == 4) and index.betting:
                     if i == 1:
@@ -309,14 +308,11 @@ class tower_game:
                     self.bet_pass()
 
         if self.game_button_hover != 4:
-            print("TRIGGER")
             for i in self.game_button_seed[self.game_stage]:
                 if self.game_button_hover == i:
-                    print("LOSE")
                     self.lose_conditioning = True
                     break
             if not self.lose_conditioning:
-                print("WIN")
                 self.game_stage += 1
                 self.game_multipler = self.multiplier_list[self.game_stage]
 
