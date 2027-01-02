@@ -95,12 +95,24 @@ class tower_game:
         pass
 
     def game_working_display(self, surface):
-        pygame.draw.rect(surface, setting.dark_grey, (330, 300, 540, 330), 0, 10)
+        pygame.draw.rect(surface, setting.dark_grey, (320, 280, 560, 350), 0, 10)
 
         for indexa, ia in enumerate(self.game_squares):
             for indexb, ib in enumerate (ia):
-                x_value = (indexa*70) + ((indexa*2)*10) + 10 + 330
-                y_value = (indexb*70) + (indexb*10) + 10 + 300
+                x_value = (indexa*70) + ((indexa*2)*10) + 20 + 320
+                y_value = (indexb*70) + (indexb*10) + 20 + 280
+                if ib == 0: # Rest
+                    pygame.draw.rect(surface, setting.dirty_white, (x_value, y_value, 70, 70), 0, 5)
+                elif ib == 1: # Highlight-Option
+                    pygame.draw.rect(surface, setting.highlight_yellow, (x_value, y_value, 70, 70), 0, 5)
+                elif ib == 2: # Highlight-Row
+                    pygame.draw.rect(surface, setting.yellow_colour, (x_value, y_value, 70, 70), 0, 5)
+                elif ib == 3: # Correct-Guess
+                    pygame.draw.rect(surface, setting.bright_green, (x_value, y_value, 70, 70), 0, 5)
+                elif ib == 4: # Wrong-Guess
+                    pygame.draw.rect(surface, setting.bright_red, (x_value, y_value, 70, 70), 0, 5)
+                elif ib == 5: # Past
+                    pygame.draw.rect(surface, setting.oblivious_grey, (x_value, y_value, 70, 70), 0, 5)
                 pygame.draw.rect(surface, setting.dirty_white, (x_value, y_value, 70, 70), 0, 5)
 
     def page_border(self, surface):
