@@ -13,6 +13,7 @@ class tower_game:
         self.confimation_colour = setting.dirty_white
         self.bet_indicating_colour = setting.dirty_white
 
+        self.game_stage = 0
         self.game_multipler = 0
         self.lose_conditioning = False
         self.cashout_conditioning = False
@@ -23,7 +24,7 @@ class tower_game:
         self.small_screen_outline_count = 60
 
         self.game_squares = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
-
+        self.hover_square_row_values = (340, 430, 520, 610, 700, 790)
     def page_display(self, surface):
         rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
         rect_surface.set_alpha(75)
@@ -151,6 +152,25 @@ class tower_game:
                     else:
                         self.bet_control_colours[0] = setting.green_colour
                         self.bet_control[0] = False
+
+                pos_x_value = self.hover_square_row_values[self.game_stage]
+                if pos_x_value < mousePos_x < pos_x_value+70:
+                    if 300 < mousePos_y < 370:
+                        self.game_squares[self.game_stage][0] = 1
+                    else: self.game_squares[self.game_stage][0] = 2
+
+                    if 380 < mousePos_y < 450:
+                        self.game_squares[self.game_stage][1] = 1
+                    else: self.game_squares[self.game_stage][1] = 2
+
+                    if 460 < mousePos_y < 530:
+                        self.game_squares[self.game_stage][2] = 1
+                    else: self.game_squares[self.game_stage][2] = 2
+
+                    if 540 < mousePos_y < 610:
+                        self.game_squares[self.game_stage][3] = 1
+                    else: self.game_squares[self.game_stage][3] = 2
+
         else:
             if index.bet_overflow:
                 if self.bet_control_colours[0] == setting.red_colour: pass
@@ -300,7 +320,7 @@ class tower_game:
             index.outcome_bet = index.bet_simplificator(index.outcome_bet)
 
     def game_reset_var_assignment(self):
-        self.game_stage = 0
+        self.game_stage = 3
 
         self.lose_conditioning = False
         self.cashout_conditioning = False
@@ -321,7 +341,21 @@ class tower_game:
         index.bet_overflow_checker()
 
     def game_logic(self):
-        pass
+        if index.game_running:
+            if 2 in self.game_squares[self.game_stage]:
+                pass
+            else:
+                for indexa, i in enumerate(self.game_squares[self.game_stage]):
+                    if i != 1:
+                        self.game_squares[self.game_stage][indexa] = 2
+
+            for indexa in range(self.game_stage+1, 6):
+                for indexb, _ in enumerate(self.game_squares[indexa]):
+                    self.game_squares[indexa][indexb] = 0
+
+            for indexa in range(self.game_stage):
+                for indexb, _ in enumerate(self.game_squares[indexa]):
+                    self.game_squares[indexa][indexb] = 5
 
     def game_working_display(self, surface):
         pygame.draw.rect(surface, setting.dark_grey, (320, 280, 560, 350), 0, 10)
@@ -342,15 +376,15 @@ class tower_game:
                     pygame.draw.rect(surface, setting.bright_red, (x_value, y_value, 70, 70), 0, 5)
                 elif ib == 5: # Past
                     pygame.draw.rect(surface, setting.oblivious_grey, (x_value, y_value, 70, 70), 0, 5)
-                pygame.draw.rect(surface, setting.dirty_white, (x_value, y_value, 70, 70), 0, 5)
 
     def page_border(self, surface):
         pygame.draw.rect(surface, setting.dirty_white, (45, 85, 1110, 575), 10, 25)
 
     def game_display(self, surface, dt):
         self.page_display(surface)
-        self.game_working_display(surface)
         self.betting_control_trigger()
+        self.game_logic()
+        self.game_working_display(surface)
         self.game_controls(surface)
         self.page_border(surface)
 
