@@ -25,6 +25,9 @@ class tower_game:
 
         self.game_squares = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
         self.hover_square_row_values = (340, 430, 520, 610, 700, 790)
+        self.game_roll_start = False
+        self.game_button_seed = ([0], [0], [0, 0], [0, 0], [0, 0, 0], [0, 0, 0])
+
     def page_display(self, surface):
         rect_surface = pygame.Surface((1200, 700), pygame.SRCALPHA)
         rect_surface.set_alpha(75)
@@ -294,6 +297,7 @@ class tower_game:
 
             index.betting = False
             index.game_running = True
+            self.game_roll_start = True
             index.simplified_bet = index.bet_simplificator(index.original_bet)
             
             if index.original_bet == "":
@@ -342,6 +346,21 @@ class tower_game:
 
     def game_logic(self):
         if index.game_running:
+            if self.game_roll_start:
+                self.game_roll_start = False
+
+                self.game_button_seed = ([4], [4], [4, 4], [4, 4], [4, 4, 4], [4, 4, 4]) # 4 for blank
+
+                for indexa, ia in enumerate(self.game_button_seed):
+                    for indexb in range(len(ia)):
+                        while True:
+                            random_number = random.randint(0, 3)
+                            if random_number in ia:
+                                continue
+                            else:
+                                self.game_button_seed[indexa][indexb] = random_number
+                                break
+                print(self.game_button_seed)
             if 2 in self.game_squares[self.game_stage]:
                 pass
             else:
