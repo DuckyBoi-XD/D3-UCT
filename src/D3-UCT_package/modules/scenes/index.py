@@ -208,7 +208,7 @@ def page_display_stats(surface):
 
         for indexb, ib in enumerate(stats_list):
             if indexb >= 3:
-                number = f"{(ia[1][ib]):,.2f}"
+                number = bet_simplificator(str(ia[1][ib]))
                 text = setting.p1_casino_font.render(stats_names[indexb]+ " $" + number, True, setting.white)
             else:
                 number = f"{ia[1][ib]}"
